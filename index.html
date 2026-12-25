@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Deník malých okamžiků</title>
-<meta name="description" content="Vyberte vazbu, stránky čtyř výměnných sešitů a nakonec barvu a materiál obalu.">
+<title>Deník malých okamžiků - mléčné gumičkové vazby</title>
+<meta name="description" content="Deset vyrobitelných variant mléčného obalu s gumičkami a návrhy vnitřků čtyř výměnných sešitů.">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:site_name" content="Deník malých okamžiků">
 <meta property="og:url" content="https://mini4824.github.io/denik-malych-okamziku/">
-<meta property="og:title" content="Deník malých okamžiků - návrhy k výběru">
-<meta property="og:description" content="Jeden obal a čtyři výměnné sešity. Porovnejte vazby, vyberte si stránky a slaďte barvy.">
+<meta property="og:title" content="Deník malých okamžiků - 10 mléčných variant s gumičkami">
+<meta property="og:description" content="Porovnejte deset vyrobitelných gumičkových vazeb na mléčném obalu a vyberte vnitřky sešitů.">
 <meta property="og:image" content="https://mini4824.github.io/denik-malych-okamziku/img/og-preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Deník ve světlém lnu s malinovým rukopisem a čtyřmi sešity">
+<meta property="og:image:alt" content="Mléčný poloprůhledný obal s malinovým rukopisem a gumičkami">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,7 +91,7 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
 #selection.filled #count { background: var(--berry); color: #FFFFFF; }
 .steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   position: sticky;
   top: 0;
   z-index: 2;
@@ -126,7 +126,7 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
   justify-content: space-between;
   gap: 12px;
 }
-.toolbar { margin: 38px 0 28px; }
+.toolbar { margin: 38px 0 28px; flex-wrap: wrap; }
 .segment {
   display: inline-flex;
   padding: 3px;
@@ -134,6 +134,7 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
   background: var(--subtle);
   border: 1px solid var(--line);
   border-radius: 4px;
+  flex-wrap: wrap;
 }
 .segment :is(a, button) { color: var(--muted); min-height: 34px; border-radius: 2px; }
 .segment :is([aria-current], [aria-pressed=true]) {
@@ -175,9 +176,17 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
   border-right: 1px solid var(--line-strong);
   padding-right: 10px;
 }
-.compare { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; min-height: 36px; }
+.compare { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; min-height: 36px; flex: none; }
 .compare input { accent-color: var(--ink); width: 15px; height: 15px; margin: 0; cursor: pointer; }
 .description { color: var(--muted); font-size: 13px; max-width: 62ch; }
+.catalog-line {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--ink);
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.catalog-line span { color: var(--muted); }
 .bindings article { display: flex; flex-direction: column; }
 .bindings .description { flex: 1; }
 .actions { margin-top: 14px; flex-wrap: wrap; }
@@ -192,7 +201,27 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
   margin-top: 10px;
 }
 .note:focus { outline: none; border-color: var(--ink); }
-footer { margin-top: 52px; border-top: 1px solid var(--line); padding: 24px 0 48px; }
+.production-box {
+  margin-top: 44px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--subtle);
+}
+.production-box h3 {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 10px;
+}
+.production-box p {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.production-box b { font-weight: 500; color: var(--ink); }
+footer { margin-top: 44px; border-top: 1px solid var(--line); padding: 24px 0 48px; }
 #pending {
   position: fixed;
   inset: auto 0 max(14px, env(safe-area-inset-bottom));
@@ -223,7 +252,7 @@ footer { margin-top: 52px; border-top: 1px solid var(--line); padding: 24px 0 48
 }
 body:has(#pending:not([hidden])) { padding-bottom: 120px; }
 .compare-grid { row-gap: 0; }
-.compare-grid article { display: grid; grid-row: span 6; grid-template-rows: subgrid; }
+.compare-grid article { display: grid; grid-row: span 7; grid-template-rows: subgrid; }
 .compare-grid select {
   width: 100%;
   padding: 9px 10px;
@@ -241,7 +270,7 @@ body:has(#pending:not([hidden])) { padding-bottom: 120px; }
   margin: 28px 0 30px;
   gap: 8px;
 }
-.books a, .palette a {
+.books a {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -252,7 +281,7 @@ body:has(#pending:not([hidden])) { padding-bottom: 120px; }
   background: var(--surface);
   color: var(--muted);
 }
-.books [aria-current], .palette [aria-current] {
+.books [aria-current] {
   background: var(--blush);
   border-color: var(--berry);
   color: var(--ink);
@@ -278,14 +307,8 @@ body:has(#pending:not([hidden])) { padding-bottom: 120px; }
 .spreads [aria-current] { background: var(--blush); border-color: var(--berry); color: var(--ink); }
 .extra { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 22px; }
 .extra h3 { margin-bottom: 14px; font-size: 15px; font-weight: 400; }
-.material { scroll-margin-top: 68px; }
-.material .photo img { aspect-ratio: 4/3; }
-.material [data-photo=hero] img { aspect-ratio: 3/2; }
-.palette { display: flex; flex-direction: column; gap: 6px; }
-.palette a { padding: 8px 12px; }
-.swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.14); flex-shrink: 0; }
 @media (hover: hover) {
-  .pill:hover, .votes button:hover, .books a:hover, .palette a:hover { border-color: var(--ink); color: var(--ink); }
+  .pill:hover, .votes button:hover, .books a:hover { border-color: var(--ink); color: var(--ink); }
   .segment :is(a, button):hover:not([aria-current], [aria-pressed=true]) { background: var(--surface); color: var(--ink); }
   .link:hover, .steps a:hover, .compare:hover, .spreads a:hover { color: var(--berry); }
   .primary:hover { background: var(--berry); border-color: var(--berry); }
@@ -335,7 +358,7 @@ dialog::backdrop { background: rgba(14, 14, 14, 0.62); }
 @media (max-width: 940px) {
   .grid { column-gap: 24px; }
   .studio { gap: 24px; grid-template-columns: 1.45fr 1fr; }
-  .books a, .palette a { font-size: 12px; gap: 8px; padding: 9px; }
+  .books a { font-size: 12px; gap: 8px; padding: 9px; }
   .segment a, .segment button { font-size: 11.5px; padding: 7px 10px; }
   .caption h3 { font-size: 14.5px; }
   .caption { gap: 8px; }
@@ -347,10 +370,12 @@ dialog::backdrop { background: rgba(14, 14, 14, 0.62); }
   header { flex-wrap: wrap; padding: 12px 0 12px; gap: 6px; }
   h1 { width: 108px; }
   header p { order: 1; font-size: 11.5px; flex-basis: 100%; }
-  .steps a { font-size: 11px; letter-spacing: .04em; padding: 12px 2px 10px; }
-  .steps span { font-size: 10px; margin-right: 3px; }
+  .steps a { font-size: 11.5px; letter-spacing: .04em; padding: 12px 4px 10px; }
+  .steps span { font-size: 10.5px; margin-right: 4px; }
   .toolbar { flex-direction: column-reverse; gap: 14px; align-items: stretch; margin: 16px 0 14px; }
-  .segment a, .segment button { flex: 1 0 auto; padding: 7px 6px; }
+  .segment { display: grid; grid-template-columns: 1fr 1fr; }
+  .segment a, .segment button { padding: 7px 6px; text-align: center; }
+  .styles, .layouts { display: flex; }
   .styles a, .layouts a { flex: 1; }
   .grid, .studio { grid-template-columns: 1fr; row-gap: 32px; }
   .caption { margin-top: 11px; }
@@ -361,11 +386,12 @@ dialog::backdrop { background: rgba(14, 14, 14, 0.62); }
   .pill, .primary, .votes button { padding: 7px 12px; font-size: 12px; }
   .photo::after { bottom: 8px; right: 8px; }
   .mobile { display: flex; }
-  .compare-head, .material-head { flex-direction: row; align-items: center; }
+  .compare-head { flex-direction: row; align-items: center; }
   .compare-head h2 { font-size: 19px; }
   .compare-grid article { display: block; }
   .compare-grid article:not(.visible) { display: none; }
-  #pair { margin-bottom: 14px; }
+  #pair { display: flex; margin-bottom: 14px; }
+  #pair button { flex: 1; }
   .books { grid-template-columns: 1fr 1fr; margin: 15px 0 18px; gap: 6px; }
   .books a { font-size: 11.5px; padding: 8px; line-height: 1.3; min-height: 40px; }
   .spreads { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
@@ -375,9 +401,7 @@ dialog::backdrop { background: rgba(14, 14, 14, 0.62); }
   .book-intro { margin-bottom: 14px; }
   .studio aside:has(.extra) { display: flex; flex-direction: column-reverse; gap: 26px; }
   .extra { margin: 0; }
-  .palette { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-  .palette a { font-size: 11.5px; padding: 8px; line-height: 1.35; min-height: 46px; }
-  .swatch { width: 16px; height: 16px; }
+  .production-box { padding: 16px; }
   footer { margin-top: 28px; }
   #summary { padding: 16px; }
   #summary .actions { display: grid; grid-template-columns: 1fr 1fr; }
@@ -387,7 +411,7 @@ dialog::backdrop { background: rgba(14, 14, 14, 0.62); }
 }
 @media (max-width: 370px) {
   .pill, .primary, .votes button, .segment a { font-size: 11px; padding: 6px 8px; }
-  .steps a { font-size: 10px; }
+  .steps a { font-size: 10.5px; }
   .caption h3 { font-size: 14px; }
   .code, .compare { font-size: 11px; }
   .viewer-controls button, #viewer .votes button { padding-inline: 6px; }
@@ -403,7 +427,7 @@ dialog::backdrop { background: rgba(14, 14, 14, 0.62); }
 <div class="wrap">
   <header>
     <h1><img src="img/miska-titulek.png" alt="Deník malých okamžiků" width="920" height="484" style="height:auto"></h1>
-    <p>Vyberte vazbu, potom sešity a nakonec potah.</p>
+    <p>Mléčný poloprůhledný obal a 10 variant gumiček. Nejdřív vazba, potom vnitřky.</p>
     <button class="pill" id="selection"><span>Můj výběr</span><span id="count" aria-live="polite">0</span></button>
   </header>
   <nav class="steps" aria-label="Kroky výběru"></nav>
@@ -454,89 +478,82 @@ dialog::backdrop { background: rgba(14, 14, 14, 0.62); }
 </dialog>
 <script>
 const groups = {
-  pevne: { title: 'Pevné vazby', tab: 'Pevné' },
-  gumickove: { title: 'Gumičkové a měkké vazby', tab: 'Gumičkové a měkké' },
-  dalsi: { title: 'Další zkoušené principy', tab: 'Další' }
+  vse: { title: 'Mléčné s gumičkami', tab: 'Vše (10)' },
+  hrbet: { title: 'Hřbetové gumičky', tab: 'Hřbetové (4)' },
+  vysek: { title: 'Chytrý výsek a skryté', tab: 'Výsek a skryté (3)' },
+  zavirani: { title: 'Zavírání a pero', tab: 'Zavírání a pero (3)' }
 };
 
 const bindings = [
   {
-    key: 'p1', group: 'pevne', name: 'Skrytá struna',
-    description: 'Čtyři ploché struny drží sešity na vyjímatelné liště uvnitř hřbetu. Zvenku je vidět jen hladký len a krátká klopička.',
-    plus: 'Pevné desky poslouží jako podložka na klíně. Lištu lze po letech vyměnit.',
-    minus: 'Lišta potřebuje uvnitř hřbetu trochu místa navíc.'
+    key: 'm01', group: 'hrbet', name: 'Čtyři katalogové závlačky',
+    description: 'Čtyři samostatné kulaté gumičky s kovovými závlačkami procházejí osmi otvory ve hřbetu. Stejná svislá gumička na závlačkách zavírá pravý okraj.',
+    catalog: 'Priplak 0,8 mm (výsek) + 5 hotových gumiček se závlačkou SPRINTIS / Hasslers.',
+    plus: 'Rychlá ruční montáž bez uzlů a šití, každá gumička jde snadno vyměnit.',
+    minus: 'Zvenku na hřbetu jsou vidět drobné kovové závlačky a uvnitř kulatý profil 1,8 mm.'
   },
   {
-    key: 'p2', group: 'pevne', name: 'Křídlo',
-    description: 'Otočný lněný list tvoří čtyři kapsy. Do každé stačí zasunout jednu stranu obálky sešitu.',
-    plus: 'Při psaní uprostřed sešitu nepřekáží gumička ani kov.',
-    minus: 'Čtyři vrstvy kapes přidají deníku na tloušťce.'
+    key: 'm02', group: 'hrbet', name: 'Ploché struny ve výsecích (bez kovu)',
+    description: 'Čtyři ploché 4mm pruženky protažené skrz osm výsekových štěrbin v mléčném obalu a plochá 6,5mm zavírací guma na okraji. Bez jediného kovového dílu.',
+    catalog: 'Priplak 0,8 mm (1 výseková forma) + metráž plochých pruženek PEGA sešitá do smyček.',
+    plus: 'Plochá pruženka nedělá hrbol pod rukou, 100 % plast a textil bez kovu.',
+    minus: 'Konce plochých pruženek se musí přesně sešít do nekonečné smyčky na požadovaný obvod.'
   },
   {
-    key: 'p3', group: 'pevne', name: 'Okno ve hřbetu',
-    description: 'Sešity drží na skryté liště. Výřez ve hřbetu nechává vyniknout barevné nitě, kterými jsou sešité.',
-    plus: 'Už z poličky poznáte, které sešity jsou uvnitř.',
-    minus: 'Okraje výřezu se musí pečlivě potáhnout lnem.'
+    key: 'm03', group: 'hrbet', name: 'Jedna šňůra a spojovací kroužky',
+    description: 'Princip Traveler: jedna hlavní pruženka prochází dvěma 4mm mosaznými očky ve hřbetu (uvnitř se uváže a dvěma párovacími kroužky drží sešity po dvojicích), zavírá vodorovná gumička s mosazným korálkem pod nápisem.',
+    catalog: 'Priplak 0,8 mm + 3 mosazná očka 4 mm (Waldes) + pruženka a párovací kroužky na míru.',
+    plus: 'Nejméně děr v obalu i nejméně kování, osvědčený princip pro 4 sešity.',
+    minus: 'Při výměně jednoho sešitu z páru musíte sejmout párovací kroužek a uzel uvnitř hřbetu zabírá trochu místa.'
   },
   {
-    key: 'p4', group: 'pevne', name: 'Zapuštěné mosazné tyčky',
-    description: 'Každým sešitem prochází tenká mosazná tyčka. Ploché hlavičky jsou zapuštěné do hřbetu.',
-    plus: 'Tyčky se nevytahají a zespodu nevyčnívají. Deník stojí rovně na poličce.',
-    minus: 'Tyčky musí přesně sedět, aby při nošení nevyklouzly.'
+    key: 'm04', group: 'hrbet', name: 'Okno ve hřbetu a 4 pastelové gumičky',
+    description: 'Oválný výřez v mléčném hřbetu ukazuje prošité pastelové hřbety všech čtyř sešitů. Nad a pod oknem vedou čtyři barevně sladěné gumičky v drobných očkách (nebo čistých otvorech).',
+    catalog: 'Priplak 0,8 mm (výsek s oknem) + miniaturní kaletnická očka Ø 4 mm (nebo čistý výsek bez oček) + 4 barvy pruženek PEGA.',
+    plus: 'Hned poznáte všechny čtyři sešity a každá barva gumičky jasně ukazuje své místo.',
+    minus: 'Běžná 7,5mm očka Waldes se při rozteči 4 až 5 mm vedle sebe nevejdou - nutné miniaturní očka, cik-cak rozložení nebo otvory bez oček.'
   },
   {
-    key: 'g1', group: 'gumickove', name: 'Čtyři malinové struny',
-    description: 'Čtyři ploché gumičky vedou v drážkách po celé délce hřbetu. Pátá na pravém okraji drží deník zavřený.',
-    plus: 'Ploché gumičky pod rukou téměř neucítíte. Barevně ladí s nápisem.',
-    minus: 'Gumičky jsou vidět i zvenku a časem bude potřeba je vyměnit.'
+    key: 'm05', group: 'vysek', name: 'Skládané PP kapsy a dvě gumičky',
+    description: 'Z jediného archu mléčného PP jsou ohnuté dvě boční kapsy na zámečky (bez lepení) pro krajní sešity 01 a 04. Uprostřed stačí jen dvě ploché gumičky.',
+    catalog: '1 větší výsek z Priplaku 0,8 mm (kartonážní zámky) + 3 ploché pruženky PEGA.',
+    plus: 'Krajní sešity drží za obálku bez gumičky uprostřed, polovina gumiček ve hřbetu.',
+    minus: 'Větší spotřeba archu PP na jeden obal kvůli bočním chlopním.'
   },
   {
-    key: 'g2', group: 'gumickove', name: 'Skryté napínání se stuhou',
-    description: 'Středem každého sešitu vede pastelová stuha. Ve štěrbině hřbetu se napojuje na schovanou gumičku.',
-    plus: 'Zvenku je hřbet hladký, uvnitř barvy stuh odlišují sešity.',
-    minus: 'Dutý hřbet s úzkými štěrbinami se hůř šije.'
+    key: 'm06', group: 'vysek', name: 'Skrytý vnitřní PP pásek a patentka',
+    description: 'Zvenku úplně hladký mléčný hřbet bez děr na gumičky. Čtyři ploché gumičky drží na samostatném vnitřním mléčném pásku chyceném dvěma rozebíratelnými šroubky či patenty, zavírá boční patentka.',
+    catalog: 'Priplak 0,8 mm (obal + úzký pásek) + 2 rozebíratelné knihařské šroubky a boční patentka Waldes + pruženky PEGA.',
+    plus: 'Gumičky jen měkce prosvítají skrz hladký hřbet, vnitřní pásek lze po letech odšroubovat a vyměnit.',
+    minus: 'Dva výsekové díly a montáž šroubků i boční patentky navíc.'
   },
   {
-    key: 'g3', group: 'gumickove', name: 'Hybrid - kapsy a dvě struny',
-    description: 'Krajní sešity drží za obálku v rohových kapsách. Dva prostřední se navléknou na ploché struny.',
-    plus: 'Krajní sešity můžete otevřít naplocho a snadno je vyměnit.',
-    minus: 'Když vezmete jen krajní sešity, zůstanou uvnitř dvě prázdné struny.'
+    key: 'm07', group: 'zavirani', name: 'Rohové gumičky (architektonické desky)',
+    description: 'Uvnitř čtyři jemné krémové gumičky ve hřbetu, zvenku dvě diagonální malinové gumičky přes pravé rohy jako u klasických spisových desek. Nápis zůstává zcela volný.',
+    catalog: 'Priplak 0,8 mm + rohové gumičky se závlačkou SPRINTIS + vnitřní gumičky bez oček nebo v cik-cak miniaturních očkách.',
+    plus: 'Pružný polypropylen drží v kabelce dokonale zavřený přes oba rohy, rutinní výroba.',
+    minus: 'Při otevírání přetahujete dvě rohové gumičky a otvory ve hřbetu vyžadují cik-cak rozložení nebo čistý výsek bez oček.'
   },
   {
-    key: 'g4', group: 'gumickove', name: 'Měkký obal s klopičkou a stuhou',
-    description: 'Krátká klopička chrání hrany stránek. Tkaná stuha se zavazuje stranou, aby nápis zůstal vidět.',
-    plus: 'Klopička se při psaní rozloží naplocho a pod rukou nic netlačí.',
-    minus: 'Otevřený deník zabere na stole asi o tři centimetry víc do šířky.'
+    key: 'm08', group: 'vysek', name: 'Zářezy ve hřbetu, smyčky a břišní páska',
+    description: 'Místo děr má horní a dolní hrana hřbetu čtyři hladké výsekové zářezy, do kterých se snadno zaháknou čtyři smyčky. Zavírá široká snímatelná břišní páska.',
+    catalog: 'Priplak 0,8 až 1,0 mm (výsek se zářezy) + na míru šité smyčky (~350 mm, PEGA nebo zakázková délka SPRINTIS; skladová 410 mm je na B6 volná).',
+    plus: 'Výměna gumičky bez nářadí a bez kovu, pásku můžete kdykoliv sundat nebo obměnit.',
+    minus: 'Snímatelnou pásku lze odložením ztratit a tenké můstky PP mezi zářezy je nutné ověřit na fyzickém vzorku proti natržení.'
   },
   {
-    key: 'x_klipy', group: 'dalsi', code: 'D1', name: 'Kovové klipy',
-    description: 'Každý sešit se samostatně zacvakne do klipu ve hřbetu.',
-    plus: 'Sešit vyjmete jediným pohybem.',
-    minus: 'Drát uprostřed překáží při psaní a klipy rozšiřují hřbet.'
+    key: 'm09', group: 'zavirani', name: 'Mléčná klopička 32 mm a tenká gumička',
+    description: 'Jednodílný mléčný obal prodloužený o 32mm přehýbanou klopičku přes pravou hranu stránek. Tenká malinová gumička drží klopičku zavřenou, po otevření se klopička vyklápí stranou.',
+    catalog: 'Priplak 0,8 mm (teplé rýhování dvou ohybů klopičky) + ploché pruženky PEGA + zavírací gumička.',
+    plus: 'Chrání hrany všech čtyř sešitů v kabelce proti ohnutí a špíně.',
+    minus: 'Polypropylen má tvarovou paměť - jak ploše klopička zůstane ležet po otevření, ověří až fyzický vzorek po teplém rýhování.'
   },
   {
-    key: 'x_magnet', group: 'dalsi', code: 'D2', name: 'Magnetický hřbet',
-    description: 'Magnet v deskách přitáhne kovový proužek na hřbetu sešitu.',
-    plus: 'Sešit stačí přiložit, střed stránek zůstává volný.',
-    minus: 'Každý nový sešit potřebuje kovový proužek. Při nošení může sklouznout.'
-  },
-  {
-    key: 'x_lista', group: 'dalsi', code: 'D3', name: 'Ocelová pružinová lišta',
-    description: 'Hřbety sešitů drží v drážkách tenké ocelové lišty.',
-    plus: 'Deník zůstává tenký a otevírá se naplocho.',
-    minus: 'Sešity potřebují speciálně upravené hřbety.'
-  },
-  {
-    key: 'x_srouby', group: 'dalsi', code: 'D4', name: 'Mosazné šrouby',
-    description: 'Otevřený hřbet stahují dva knihařské šrouby.',
-    plus: 'Z boku je vidět pořadí a barvy všech sešitů.',
-    minus: 'Při výměně jediného sešitu se musí rozebrat celá vazba.'
-  },
-  {
-    key: 'x_krouzky', group: 'dalsi', code: 'D5', name: 'Tenké kroužky',
-    description: 'Listy jsou navlečené na drobných kroužcích o průměru 11 mm.',
-    plus: 'Jednotlivé stránky můžete kdykoliv přeskupit.',
-    minus: 'Dopsané stránky se nedají vyjmout jako jeden šitý sešit.'
+    key: 'm10', group: 'zavirani', name: 'Gumičky v očkách a poutko na pero',
+    description: 'Čtyři malinové gumičky procházejí osmi střídavě posunutými mosaznými očky ve hřbetu. Svislá 7mm zavírací pruženka zavírá desky a samostatné boční textilní poutko ve štěrbině drží pero těsně u ořízky.',
+    catalog: 'Priplak 0,8 mm + 8 miniaturních oček Ø 4 mm (cik-cak rozložení) + 7mm pruženka PEGA + šité boční poutko na pero.',
+    plus: 'Pero máte vždycky po ruce pro rychlý zápis, boční poutko lze snadno ušít ze stejné metráže.',
+    minus: 'Poutko vyžaduje samostatné ušití a při nošení bez pera vyčnívá z pravé hrany.'
   }
 ];
 
@@ -568,23 +585,10 @@ const books = {
 };
 const styles = {a: 'Poetický editorial', b: 'Japonský klid'};
 const layouts = {chlivecky: 'Chlívečky 1:1', bento: '12 velkých karet'};
-const materials = [
-  {id: 'M_LEN', key: 'hero', color: '#e5d7bb', name: 'Přírodní len', description: 'Světlý len s malinovým rukopisem a čtyřmi pastelovými sešity.'},
-  {id: 'M_RUZE', key: 'm_ruze', color: '#cda39e', name: 'Starorůžové plátno', description: 'Matné plátno v barvě sušených růží s krémovou ražbou.'},
-  {id: 'M_SALVEJ', key: 'm_salvej', color: '#96a48e', name: 'Šalvějová složka', description: 'Tlumená zelená s vytlačeným nápisem a šňůrkou na knoflíky.'},
-  {id: 'M_KRAFT', key: 'm_kraft', color: '#b88a5b', name: 'Kraft a karmín', description: 'Omyvatelný papír s barevnými gumičkami podle Miščiny původní skici.'},
-  {id: 'M_MODRY', key: 'm_modry', color: '#627891', name: 'Modrý archiv', description: 'Modré desky s bílým hřbetem a papírovou páskou.'},
-  {id: 'M_KONAK', key: 'm_konak', color: '#985832', name: 'Koňaková kůže', description: 'Měkká kůže, která používáním postupně získává patinu.'},
-  {id: 'M_TERAKOTA', key: 'm_terakota', color: '#bd684e', name: 'Terakotová kůže', description: 'Cihlově červená kůže s krémovou ražbou a pastelovými hranami sešitů.'},
-  {id: 'M_CERNY', key: 'm_cerny', color: '#322f30', name: 'Černá kůže', description: 'Matný černý obal s jemnou zlatou ražbou.'},
-  {id: 'M_MDE', key: 'm_mlecny', color: '#f7f5eb', name: 'Mléčný obal', description: 'Pod matným průsvitným povrchem prosvítají barevné obálky sešitů.'},
-  {id: 'M_ARCHIV', key: 'm_archiv', color: '#c5b39a', name: 'Archivační kazeta', description: 'Krabička, do které si můžete ukládat dopsané sešity.'},
-  {id: 'M_VECER', key: 'm_vecer', color: '#713143', name: 'Vínové plátno', description: 'Tmavě vínové plátno se zlatou ražbou a čtyřmi sešity.'}
-];
 
-const steps = {vazby: 'Vazby', vnitrky: 'Vnitřky', materialy: 'Materiály'};
-const routes = {vazby: 'vazby/pevne', vnitrky: 'vnitrky/01', materialy: 'materialy'};
-const choices = {vazby: {}, vnitrky: {}, materialy: {}};
+const steps = {vazby: 'Vazby (mléčné)', vnitrky: 'Vnitřky'};
+const routes = {vazby: 'vazby/vse', vnitrky: 'vnitrky/01'};
+const choices = {vazby: {}, vnitrky: {}};
 const photos = {};
 const main = document.querySelector('main');
 const pending = document.querySelector('#pending');
@@ -602,7 +606,7 @@ function register(section, key, id, label) {
 
 for (const item of bindings) {
   item.id = item.key.toUpperCase();
-  item.code ??= item.id;
+  item.code = item.id;
   register('vazby', item.key, item.id, `${item.code} ${item.name}`);
 }
 
@@ -623,10 +627,6 @@ register('vnitrky', 'a_03_bento', 'DIAR_2', '03 Diář za měsícem - ' + layout
 register('vnitrky', 'a_04_obsah', 'a_04_obsah', '04 Volný sešit - obsah a čistá strana');
 choices.vnitrky.INT_A = 'Styl A - ' + styles.a;
 choices.vnitrky.INT_B = 'Styl B - ' + styles.b;
-
-for (const item of materials) {
-  register('materialy', item.key, item.id, item.name);
-}
 
 let state;
 let shared;
@@ -675,14 +675,14 @@ function tabs(items, selected, path, label, className = '') {
 }
 
 function showBindings(group) {
-  const items = bindings.filter(item => item.group === group);
+  const items = group === 'vse' ? bindings : bindings.filter(item => item.group === group);
   gallery = items.map(item => item.key);
   route = 'vazby/' + group;
   const labels = Object.fromEntries(Object.entries(groups).map(([key, value]) => [key, value.tab]));
   main.innerHTML = `
     <div class="toolbar">
       <h2>${groups[group].title}</h2>
-      ${tabs(labels, group, key => 'vazby/' + key, 'Druh vazby')}
+      ${tabs(labels, group, key => 'vazby/' + key, 'Druh gumičkové vazby')}
     </div>
     <div class="grid bindings">
       ${items.map(item => `<article>
@@ -692,16 +692,24 @@ function showBindings(group) {
           <label class="compare"><input type="checkbox" value="${item.key}" aria-label="Srovnat - ${item.name}">Srovnat</label>
         </div>
         <p class="description">${item.description}</p>
+        <p class="catalog-line"><span>Katalog: </span>${item.catalog}</p>
         ${controls(item.key)}
       </article>`).join('')}
-    </div>`;
+    </div>
+    <aside class="production-box">
+      <h3>Navržení dodavatelé v ČR a EU - ověření před vzorkem</h3>
+      <p><b>Obal:</b> mléčný polypropylen Antalis Priplak Opaline 0,8 mm (dostupnost v ČR ověříme poptávkou), zakázkový výsek, teplé rýhování a sítotisk rukopisu (navržení zpracovatelé např. QPV nebo R.A.P. plast).</p>
+      <p><b>Gumičky a kování:</b> hotové gumičky s kovovou závlačkou a zakázkové délky smyček SPRINTIS / Hasslers, metráž plochých pruženek PEGA (Krnov), patenty, cvočky a 4mm očka Waldes / Koh-i-noor (pro rozteč 4 až 5 mm nutné miniaturní očka Ø 4 mm, cik-cak rozložení nebo otvory bez oček).</p>
+      <p><b>Praktický detail pro výrobu:</b> pod přední mléčnou desku doporučujeme vložit čistý starorůžový předsádkový list (nebo nechat titulku 1. sešitu čistou), aby přes průsvitný plast neprosvítal druhý nápis pod Miščiným rukopisem.</p>
+    </aside>`;
   updateComparison();
 }
 
 function bindingOptions(excluded, selected) {
-  return Object.entries(groups).map(([group, item]) => {
+  const subGroups = ['hrbet', 'vysek', 'zavirani'];
+  return subGroups.map(group => {
     const options = bindings.filter(option => option.group === group && option.key !== excluded);
-    return `<optgroup label="${item.title}">` + options.map(option =>
+    return `<optgroup label="${groups[group].title}">` + options.map(option =>
       `<option value="${option.key}" ${option.key === selected ? 'selected' : ''}>${photos[option.key].label}</option>`
     ).join('') + '</optgroup>';
   }).join('');
@@ -725,8 +733,8 @@ function showComparison(pair) {
   route = 'vazby/srovnani/' + gallery.join('/');
   main.innerHTML = `
     <div class="toolbar compare-head">
-      <h2>Srovnání vazeb</h2>
-      ${link('vazby/' + pair[0].group, 'Zpět na vazby', false, 'pill')}
+      <h2>Srovnání gumičkových vazeb</h2>
+      ${link('vazby/vse', 'Zpět na vazby', false, 'pill')}
     </div>
     <div class="segment mobile" id="pair" aria-label="Zobrazená vazba">
       ${pair.map((item, index) => `<button data-side="${index}" aria-pressed="${index === 0}">${index ? 'B' : 'A'} / ${item.code}</button>`).join('')}
@@ -738,6 +746,7 @@ function showComparison(pair) {
         </select>
         ${photo(item.key)}
         <p class="fact"><b>Jak funguje</b>${item.description}</p>
+        <p class="fact"><b>Katalog a výroba</b>${item.catalog}</p>
         <p class="fact"><b>Výhoda</b>${item.plus}</p>
         <p class="fact"><b>Na co myslet</b>${item.minus}</p>
         ${controls(item.key)}
@@ -833,30 +842,9 @@ function showBook(number, style, variant) {
     </div>`;
 }
 
-function showMaterial(key) {
-  const item = materials.find(option => option.key === key) || materials[0];
-  gallery = materials.map(option => option.key);
-  route = item === materials[0] ? 'materialy' : 'materialy/' + item.key;
-  main.innerHTML = `
-    <div class="toolbar material-head"><h2>Materiály a barvy</h2></div>
-    <div class="studio material">
-      <article>
-        ${photo(item.key)}
-        <div class="caption"><h3>${item.name}</h3></div>
-        <p class="description">${item.description}</p>
-        ${controls(item.key)}
-      </article>
-      <nav class="palette" aria-label="Potahy a doplňky">
-        ${materials.map(option => link('materialy/' + option.key,
-          `<span class="swatch" style="background:${option.color}"></span>${option.name}`, option === item)).join('')}
-      </nav>
-    </div>`;
-}
-
 function renderPage() {
   const [path, token] = location.hash.slice(1).replace(/^v=/, '?v=').split('?v=');
-  const oldPaths = {pevne: 'vazby/pevne', gumickove: 'vazby/gumickove'};
-  const current = Object.hasOwn(oldPaths, path) ? oldPaths[path] : path.replace(/^sesit-/, 'vnitrky/');
+  const current = path.replace(/^sesit-/, 'vnitrky/');
   const [step, group, variant, detail] = current.split('/');
   const section = Object.hasOwn(steps, step) ? step : 'vazby';
 
@@ -877,18 +865,15 @@ function renderPage() {
   if (comparing) {
     showComparison(pair);
   } else if (section === 'vazby') {
-    showBindings(Object.hasOwn(groups, group) ? group : 'pevne');
-  } else if (section === 'vnitrky') {
-    showBook(Object.hasOwn(books, group) ? group : '01', variant === 'b' ? 'b' : 'a', detail);
+    showBindings(Object.hasOwn(groups, group) ? group : 'vse');
   } else {
-    showMaterial(group);
+    showBook(Object.hasOwn(books, group) ? group : '01', variant === 'b' ? 'b' : 'a', detail);
   }
 
   routes[section] = route;
   document.querySelector('.steps').innerHTML = Object.entries(steps).map(([key, name], index) =>
     link(routes[key], `<span>${index + 1}.</span> ${name}`, key === section)).join('');
-  const next = section === 'vazby' ? 'vnitrky' : 'materialy';
-  const footer = section === 'materialy' ? '' : link(routes[next], 'Dál na ' + steps[next].toLowerCase(), false, 'pill');
+  const footer = section === 'vazby' ? link(routes.vnitrky, 'Dál na vnitřky', false, 'pill') : link(routes.vazby, 'Zpět na vazby', false, 'pill');
   document.querySelector('footer').innerHTML = footer + '<button class="primary" data-summary>Poslat výběr</button>';
 
   for (const input of document.querySelectorAll('.note')) {
@@ -908,7 +893,7 @@ function loadSelection(token) {
       const bytes = Uint8Array.from(atob(decodeURIComponent(token)), char => char.charCodeAt(0));
       saved = JSON.parse(new TextDecoder().decode(bytes));
     } else {
-      saved = JSON.parse(localStorage.getItem('dmo_share_v2'));
+      saved = JSON.parse(localStorage.getItem('dmo_share_v3') || localStorage.getItem('dmo_share_v2'));
     }
 
     if (!saved) return result;
@@ -936,7 +921,7 @@ function loadSelection(token) {
 function saveSelection() {
   if (!shared) {
     try {
-      localStorage.setItem('dmo_share_v2', JSON.stringify(state));
+      localStorage.setItem('dmo_share_v3', JSON.stringify(state));
     } catch {
       document.querySelector('#selection span').textContent = 'Výběr do zavření';
     }
@@ -1143,8 +1128,6 @@ window.addEventListener('hashchange', () => {
 
   if (step !== oldStep || step === 'vazby' || group !== oldGroup && step === 'vnitrky') {
     window.scrollTo(0, 0);
-  } else if (step === 'materialy' && window.innerWidth <= 740) {
-    main.querySelector('.material').scrollIntoView({block: 'start'});
   }
 });
 
