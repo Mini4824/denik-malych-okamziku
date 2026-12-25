@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Deník malých okamžiků - mléčné gumičkové vazby</title>
-<meta name="description" content="Deset vyrobitelných variant mléčného obalu s gumičkami a návrhy vnitřků čtyř výměnných sešitů.">
+<title>Deník malých okamžiků - 120 x 155 mm</title>
+<meta name="description" content="Mléčný gumičkový obal M04 ve formátu 120 x 155 mm, 12 minimalistických variant vnitřků v JetBrains Mono a 10 variant gumiček.">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:site_name" content="Deník malých okamžiků">
 <meta property="og:url" content="https://mini4824.github.io/denik-malych-okamziku/">
-<meta property="og:title" content="Deník malých okamžiků - 10 mléčných variant s gumičkami">
-<meta property="og:description" content="Porovnejte deset vyrobitelných gumičkových vazeb na mléčném obalu a vyberte vnitřky sešitů.">
+<meta property="og:title" content="Deník malých okamžiků - M04 120 x 155 mm a 12 variant vnitřků">
+<meta property="og:description" content="Detail mléčné vazby M04 ve formátu 120 x 155 mm a dvanáct minimalistických variant vnitřků pro čtyři sešity.">
 <meta property="og:image" content="https://mini4824.github.io/denik-malych-okamziku/img/og-preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mléčný poloprůhledný obal s malinovým rukopisem a gumičkami">
+<meta property="og:image:alt" content="Deník malých okamžiků - mléčný obal M04 ve formátu 120 x 155 mm na tmavém dubu">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,9 +26,9 @@
 :root {
   --paper: #FFFFFF;
   --surface: #FFFFFF;
-  --subtle: #F6F6F6;
+  --subtle: #F7F7F7;
   --ink: #141414;
-  --muted: #6B6B6B;
+  --muted: #666666;
   --line: #E6E6E6;
   --line-strong: #CCCCCC;
   --berry: #B02E55;
@@ -48,8 +48,8 @@ body {
 }
 h1, h2, h3, p { margin: 0; }
 h2, h3 { font-family: var(--mono); font-weight: 400; letter-spacing: -.02em; text-wrap: balance; }
-h2 { font-size: clamp(20px, 2.2vw, 28px); line-height: 1.25; font-weight: 300; }
-h3 { font-size: 16px; line-height: 1.35; }
+h2 { font-size: clamp(20px, 2.2vw, 27px); line-height: 1.25; font-weight: 300; }
+h3 { font-size: 15.5px; line-height: 1.35; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { color: inherit; font: inherit; }
 button, select, label { cursor: pointer; }
@@ -57,7 +57,7 @@ button { padding: 0; background: none; border: 0; }
 input, textarea, select { font-size: 13.5px; }
 img { display: block; width: 100%; }
 :focus-visible { outline: 1.5px solid var(--berry); outline-offset: 2px; }
-.wrap { width: min(1140px, 92%); margin: auto; }
+.wrap { width: min(1160px, 92%); margin: auto; }
 header { display: flex; gap: 28px; align-items: center; padding: 20px 0 18px; }
 h1 { width: 140px; flex: none; }
 header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing: .01em; }
@@ -94,7 +94,7 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
   grid-template-columns: repeat(3, 1fr);
   position: sticky;
   top: 0;
-  z-index: 2;
+  z-index: 3;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -104,7 +104,7 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
   text-align: center;
   padding: 15px 8px 13px;
   font: 400 12.5px/1.2 var(--mono);
-  letter-spacing: .06em;
+  letter-spacing: .05em;
   text-transform: uppercase;
   color: var(--muted);
   position: relative;
@@ -126,7 +126,20 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
   justify-content: space-between;
   gap: 12px;
 }
-.toolbar { margin: 38px 0 28px; flex-wrap: wrap; }
+.toolbar { margin: 34px 0 20px; flex-wrap: wrap; }
+.subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 26px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--subtle);
+}
+.subbar-label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .segment {
   display: inline-flex;
   padding: 3px;
@@ -136,13 +149,15 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
   border-radius: 4px;
   flex-wrap: wrap;
 }
-.segment :is(a, button) { color: var(--muted); min-height: 34px; border-radius: 2px; }
+.subbar .segment { background: var(--surface); }
+.segment :is(a, button) { color: var(--muted); min-height: 33px; border-radius: 2px; }
 .segment :is([aria-current], [aria-pressed=true]) {
   color: #FFFFFF;
   background: var(--ink);
 }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 46px 36px; }
-.grid > *, .studio > * { min-width: 0; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 34px; }
+.grid > * { min-width: 0; }
+.covers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 34px; }
 .photo {
   position: relative;
   display: block;
@@ -154,6 +169,9 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
   cursor: zoom-in;
 }
 .photo img { object-fit: contain; aspect-ratio: 8/5; }
+.photo.sheet img { aspect-ratio: 3/4; background: #FFFFFF; }
+.photo.spread img { aspect-ratio: 240/155; background: #FFFFFF; }
+.photo.cover img { aspect-ratio: 120/155; background: #FFFFFF; }
 .photo::after {
   content: "ZVĚTŠIT";
   position: absolute;
@@ -167,8 +185,9 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
   letter-spacing: .06em;
   padding: 6px 9px;
 }
-.caption { margin: 14px 0 8px; }
-.caption h3 { display: flex; align-items: center; gap: 10px; }
+.covers-grid .photo::after { content: none; }
+.caption { margin: 14px 0 8px; align-items: baseline; }
+.caption h3 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .code {
   font: 500 12px var(--mono);
   color: var(--berry);
@@ -176,9 +195,35 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
   border-right: 1px solid var(--line-strong);
   padding-right: 10px;
 }
-.compare { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; min-height: 36px; flex: none; }
+.score-pill {
+  font: 500 11px/1 var(--mono);
+  color: var(--ink);
+  background: var(--subtle);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  padding: 4px 7px;
+}
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin: 6px 0 8px;
+}
+.swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid var(--line-strong);
+  vertical-align: -1px;
+  margin-right: 4px;
+}
+.compare { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; min-height: 34px; flex: none; }
 .compare input { accent-color: var(--ink); width: 15px; height: 15px; margin: 0; cursor: pointer; }
-.description { color: var(--muted); font-size: 13px; max-width: 62ch; }
+.description { color: var(--muted); font-size: 13px; max-width: 66ch; }
 .catalog-line {
   margin-top: 8px;
   font-size: 11.5px;
@@ -187,11 +232,11 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
   border-top: 1px solid var(--line);
 }
 .catalog-line span { color: var(--muted); }
-.bindings article { display: flex; flex-direction: column; }
-.bindings .description { flex: 1; }
+.bindings article, .interiors-grid article { display: flex; flex-direction: column; }
+.bindings .description, .interiors-grid .description { flex: 1; }
 .actions { margin-top: 14px; flex-wrap: wrap; }
 .votes { display: flex; gap: 6px; }
-.link { font-size: 12px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; min-height: 36px; }
+.link { font-size: 12px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; min-height: 36px; display: inline-flex; align-items: center; }
 .note {
   background: var(--surface);
   width: 100%;
@@ -201,47 +246,28 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
   margin-top: 10px;
 }
 .note:focus { outline: none; border-color: var(--ink); }
-.production-box {
-  margin-top: 44px;
+.production-box, .m04-card {
   padding: 20px 22px;
   border: 1px solid var(--line);
   border-radius: 3px;
   background: var(--subtle);
 }
-.production-box h3 {
+.production-box { margin-top: 44px; }
+.production-box h3, .m04-card h3 {
   font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: .06em;
   margin-bottom: 10px;
 }
-.production-box p {
-  font-size: 12.5px;
-  color: var(--muted);
-  margin-top: 6px;
-}
-.production-box b { font-weight: 500; color: var(--ink); }
+.production-box p, .m04-card p { font-size: 12.5px; color: var(--muted); margin-top: 7px; }
+.production-box b, .m04-card b { font-weight: 500; color: var(--ink); }
 .m04-spec {
   margin-top: 38px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
 }
-.m04-card {
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 20px 22px;
-  background: var(--subtle);
-}
-.m04-card h3 {
-  font-size: 12px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  margin-bottom: 12px;
-}
-.m04-card p { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
-.m04-card b { font-weight: 500; color: var(--ink); }
 .table-wrap { overflow-x: auto; margin-top: 10px; }
 .cost-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 440px; }
 .cost-table th, .cost-table td {
@@ -252,16 +278,30 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
 .cost-table th { font-weight: 500; color: var(--ink); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
 .cost-table td { color: var(--muted); }
 .cost-table tr.total td { color: var(--ink); font-weight: 500; border-top: 1px solid var(--line-strong); }
-@media (max-width: 820px) {
-  .m04-spec { grid-template-columns: 1fr; }
+.section-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+  margin: 28px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.detail-head {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--subtle);
+  margin-bottom: 24px;
 }
 footer { margin-top: 44px; border-top: 1px solid var(--line); padding: 24px 0 48px; }
 #pending {
   position: fixed;
   inset: auto 0 max(14px, env(safe-area-inset-bottom));
-  z-index: 3;
+  z-index: 4;
   margin: auto;
-  width: min(94%, 540px);
+  width: min(94%, 560px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -298,53 +338,10 @@ body:has(#pending:not([hidden])) { padding-bottom: 120px; }
 .fact { border-bottom: 1px solid var(--line); padding-block: 14px; color: var(--muted); font-size: 13px; }
 .fact b { display: block; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--ink); margin-bottom: 5px; }
 .mobile { display: none; }
-.books {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin: 28px 0 30px;
-  gap: 8px;
-}
-.books a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  font-size: 12.5px;
-  background: var(--surface);
-  color: var(--muted);
-}
-.books [aria-current] {
-  background: var(--blush);
-  border-color: var(--berry);
-  color: var(--ink);
-  font-weight: 400;
-}
-.studio { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 40px; }
-.studio .photo img { aspect-ratio: 2560/1802; }
-.book-intro { margin-bottom: 20px; }
-.book-intro h2 { font-size: 24px; margin-bottom: 8px; }
-.context { display: grid; grid-template-columns: 2.11fr 1fr; gap: 12px; }
-@media (min-width: 741px) {
-  aside:not(:has(.extra)) .context { grid-template-columns: 1fr; gap: 22px; }
-  aside:not(:has(.extra)) .context .cover { width: 42%; }
-}
-.context .photo img { aspect-ratio: 3/2; height: 100%; }
-.context .cover img { aspect-ratio: 960/1351; }
-.context .photo::after { content: none; }
-.context p { font-size: 11.5px; color: var(--muted); margin-top: 6px; letter-spacing: .02em; }
-.styles, .layouts { display: flex; margin-bottom: 14px; }
-.styles a, .layouts a { flex: 1; text-align: center; }
-.spreads { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
-.spreads a { padding: 7px 11px; font-size: 12px; border: 1px solid transparent; border-radius: 3px; color: var(--muted); }
-.spreads [aria-current] { background: var(--blush); border-color: var(--berry); color: var(--ink); }
-.extra { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 22px; }
-.extra h3 { margin-bottom: 14px; font-size: 15px; font-weight: 400; }
 @media (hover: hover) {
-  .pill:hover, .votes button:hover, .books a:hover { border-color: var(--ink); color: var(--ink); }
+  .pill:hover, .votes button:hover { border-color: var(--ink); color: var(--ink); }
   .segment :is(a, button):hover:not([aria-current], [aria-pressed=true]) { background: var(--surface); color: var(--ink); }
-  .link:hover, .steps a:hover, .compare:hover, .spreads a:hover { color: var(--berry); }
+  .link:hover, .steps a:hover, .compare:hover { color: var(--berry); }
   .primary:hover { background: var(--berry); border-color: var(--berry); }
 }
 body:has(dialog[open]) { overflow: hidden; }
@@ -387,33 +384,31 @@ dialog::backdrop { background: rgba(14, 14, 14, 0.62); }
 #full { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 #viewer .votes button { background: transparent; border-color: rgba(255, 255, 255, 0.42); color: #FFFFFF; }
 #viewer .votes [aria-pressed=true] { background: #FFFFFF; border-color: #FFFFFF; color: #0F0F0F; }
-#caption { text-align: center; font: 300 14px/1.35 var(--mono); padding: 10px 14px 2px; color: rgba(255, 255, 255, 0.9); }
+#caption { text-align: center; font: 300 13.5px/1.35 var(--mono); padding: 10px 14px 2px; color: rgba(255, 255, 255, 0.9); }
 .viewer-controls:last-child { justify-content: center; gap: 28px; }
 @media (max-width: 940px) {
-  .grid { column-gap: 24px; }
-  .studio { gap: 24px; grid-template-columns: 1.45fr 1fr; }
-  .books a { font-size: 12px; gap: 8px; padding: 9px; }
-  .segment a, .segment button { font-size: 11.5px; padding: 7px 10px; }
+  .grid { column-gap: 22px; }
+  .m04-spec { grid-template-columns: 1fr; }
+  .segment a, .segment button { font-size: 11.5px; padding: 6px 9px; }
   .caption h3 { font-size: 14.5px; }
-  .caption { gap: 8px; }
-  .layouts a { padding-inline: 5px; }
 }
 @media (max-width: 740px) {
   .wrap { width: calc(100% - 28px); }
   input, textarea, select { font-size: 16px; }
-  header { flex-wrap: wrap; padding: 12px 0 12px; gap: 6px; }
+  header { flex-wrap: wrap; padding: 12px 0; gap: 6px; }
   h1 { width: 108px; }
   header p { order: 1; font-size: 11.5px; flex-basis: 100%; }
-  .steps a { font-size: 11.5px; letter-spacing: .04em; padding: 12px 4px 10px; }
-  .steps span { font-size: 10.5px; margin-right: 4px; }
-  .toolbar { flex-direction: column-reverse; gap: 14px; align-items: stretch; margin: 16px 0 14px; }
-  .segment { display: grid; grid-template-columns: 1fr 1fr; }
-  .segment a, .segment button { padding: 7px 6px; text-align: center; }
-  .styles, .layouts { display: flex; }
-  .styles a, .layouts a { flex: 1; }
-  .grid, .studio { grid-template-columns: 1fr; row-gap: 32px; }
+  .steps a { font-size: 11px; letter-spacing: .03em; padding: 12px 4px 10px; }
+  .steps span { font-size: 10px; margin-right: 3px; }
+  .toolbar { flex-direction: column; gap: 12px; align-items: stretch; margin: 18px 0 14px; }
+  .subbar { padding: 8px; }
+  .segment { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; }
+  .segment.pages-seg { grid-template-columns: repeat(2, 1fr); }
+  .segment a, .segment button { padding: 7px 6px; text-align: center; font-size: 11px; min-width: 0; }
+  .grid { grid-template-columns: 1fr; row-gap: 32px; }
+  .covers-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .caption { margin-top: 11px; }
-  .caption h3 { font-size: 15px; gap: 8px; }
+  .caption h3 { font-size: 14.5px; gap: 8px; }
   .code { padding-right: 8px; }
   .description { font-size: 12.5px; }
   .actions { margin-top: 12px; gap: 7px; }
@@ -421,34 +416,22 @@ dialog::backdrop { background: rgba(14, 14, 14, 0.62); }
   .photo::after { bottom: 8px; right: 8px; }
   .mobile { display: flex; }
   .compare-head { flex-direction: row; align-items: center; }
-  .compare-head h2 { font-size: 19px; }
+  .compare-head h2 { font-size: 18px; }
   .compare-grid article { display: block; }
   .compare-grid article:not(.visible) { display: none; }
   #pair { display: flex; margin-bottom: 14px; }
   #pair button { flex: 1; }
-  .books { grid-template-columns: 1fr 1fr; margin: 15px 0 18px; gap: 6px; }
-  .books a { font-size: 11.5px; padding: 8px; line-height: 1.3; min-height: 40px; }
-  .spreads { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-  .spreads a { text-align: center; padding: 9px 4px; }
-  .books .code { font-size: 11px; padding-right: 6px; }
-  .book-intro h2 { font-size: 20px; }
-  .book-intro { margin-bottom: 14px; }
-  .studio aside:has(.extra) { display: flex; flex-direction: column-reverse; gap: 26px; }
-  .extra { margin: 0; }
-  .production-box { padding: 16px; }
+  .production-box, .m04-card { padding: 16px; }
   footer { margin-top: 28px; }
   #summary { padding: 16px; }
   #summary .actions { display: grid; grid-template-columns: 1fr 1fr; }
   .viewer-controls, .viewer-controls:last-child { padding: 8px; gap: 6px; }
   .viewer-controls button, #viewer .votes button { padding: 6px 8px; font-size: 11.5px; }
-  #caption { font-size: 12.5px; }
+  #caption { font-size: 12px; }
 }
 @media (max-width: 370px) {
-  .pill, .primary, .votes button, .segment a { font-size: 11px; padding: 6px 8px; }
-  .steps a { font-size: 10.5px; }
-  .caption h3 { font-size: 14px; }
-  .code, .compare { font-size: 11px; }
-  .viewer-controls button, #viewer .votes button { padding-inline: 6px; }
+  .pill, .primary, .votes button, .segment a { font-size: 10.5px; padding: 6px 6px; }
+  .steps a { font-size: 10px; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .viewer-controls, .viewer-controls:last-child { padding: 0 10px; }
@@ -461,7 +444,7 @@ dialog::backdrop { background: rgba(14, 14, 14, 0.62); }
 <div class="wrap">
   <header>
     <h1><img src="img/miska-titulek.png" alt="Deník malých okamžiků" width="920" height="484" style="height:auto"></h1>
-    <p>Mléčný poloprůhledný obal a 10 variant gumiček. Nejdřív vazba, potom vnitřky.</p>
+    <p>Formát 120 x 155 mm. Mléčný obal M04, 12 minimalistických variant vnitřků a 10 variant gumiček.</p>
     <button class="pill" id="selection"><span>Můj výběr</span><span id="count" aria-live="polite">0</span></button>
   </header>
   <nav class="steps" aria-label="Kroky výběru"></nav>
@@ -471,7 +454,7 @@ dialog::backdrop { background: rgba(14, 14, 14, 0.62); }
 <aside id="pending" hidden>
   <div>
     <span></span>
-    <select aria-label="Druhá vazba ke srovnání"></select>
+    <select aria-label="Druhá varianta ke srovnání"></select>
   </div>
   <button class="link" id="cancel">Zrušit</button>
 </aside>
@@ -511,6 +494,42 @@ dialog::backdrop { background: rgba(14, 14, 14, 0.62); }
   </div>
 </dialog>
 <script>
+const interiors = [{"code": "A1", "key": "a1", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v3/astra/a1", "name": "Hladina", "paper": "#FDFDFC", "paperLabel": "#FDFDFC", "idea": "Slunce na čtyřech obálkách postupuje zleva doprava po jedné hladině.", "booklets": {"01": "Slunce u prvního ze čtyř zápisů se vrací nad dvojverším na růžovém listu.", "02": "Pod místem na vlastní nadpis mají první tři úkoly z šestnácti teplejší kolečka a malý odstup.", "03": "Šest týdnů na krátkých linkách má za nedělí stejně široké místo na poznámky.", "04": "Pod společnou hladinou navazuje každá druhá řada teček vlevo na linku vpravo."}, "score": 9.73, "scores": {"opus": 9.6, "astra": 9.8, "neon": 9.8}}, {"code": "A4", "key": "a4", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v3/astra/a4", "name": "Mezi listy", "paper": "#F8F6F1", "paperLabel": "#F8F6F1", "idea": "Čtyři botanické kresby mají uvnitř každého sešitu drobný protějšek v přirozené pauze před psaním.", "booklets": {"01": "Vlevo je místo pro delší vzpomínku, vpravo pro dvě kratší. Na růžovém listu přistává javorová vrtulka.", "02": "Pod stéblem ovsa je místo na vlastní téma, čtyři samostatné úkoly a dalších jedenáct řádků.", "03": "Šest týdnů oddělují mezery mezi řadami a na další dvoustraně z polí zůstávají jen rohy.", "04": "Vlevo jsou jemné tečky po 3,5 mm, na čisté pravé stránce je jen větvička bambusu."}, "score": 9.73, "scores": {"opus": 9.6, "astra": 9.8, "neon": 9.8}}, {"code": "O4", "key": "o4", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v3/opus/o4", "name": "Rohy", "paper": "#F8F6F1", "paperLabel": "#F8F6F1", "idea": "Místo rámečků jen čtyři malé rohy, které vymezí prázdné místo, a vše leží na modulu 3,5 mm. Na obálce rohy drží název a jejich tvar odpovídá sešitu: nízké pole pro okamžik, úzký sloupec pro úkoly, široký pás pro diář a celá plocha pro volný sešit.", "booklets": {"01": "Na stránce jsou dvě pole, vlevo dvě stejná a vpravo krátké s dlouhým, tečkované řádky vedou přes celou šířku 98 mm.", "02": "Čtyři rohy ohraničí první tři důležité úkoly a pod nimi je třináct dalších tečkovaných řádků, kolečka i řádky lícují s hranou rohů.", "03": "Měsíc vyznačují jen křížky v průsečících a rohy na krajích, šest týdnů má 18,7 mm výšky, víkend má bledé šalvějové pole a další dvoustrana opakuje stejné značky beze slov.", "04": "Vlevo je prázdná stránka se čtyřmi rohy, vpravo stejné rohy s bledými křížky po 7 mm, které ustoupí tužce."}, "score": 9.71, "scores": {"opus": 9.7, "astra": 9.73, "neon": 9.7}}, {"code": "A3", "key": "a3", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v3/astra/a3", "name": "Stehy", "paper": "#FFFFFF", "paperLabel": "#FFFFFF", "idea": "Čtyři vzory inspirované japonskou výšivkou sašiko se uvnitř rozpadají na jednotlivé stehy.", "booklets": {"01": "Na každé stránce jsou tři zápisy po pěti tečkovaných řádcích. První na dvoustraně označuje křížek.", "02": "Tři skupiny po pěti úkolech dělí volný řádek. První pětice má barvu medové nitě.", "03": "Křížky vyznačují rohy dnů a víkend spojuje souvislá plocha v barvě šalvěje.", "04": "Po osmi tečkách se opakuje drobný steh ve stejném odstínu."}, "score": 9.7, "scores": {"opus": 9.6, "astra": 9.8, "neon": 9.7}}, {"code": "N4", "key": "n4", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v3/neon/n4", "name": "Kaze / Tichá obloha", "paper": "#F8F6F1", "paperLabel": "#F8F6F1 (teplý přírodní papír washi)", "idea": "Sjednocený klidný horní prostor (Ma) napříč všemi čtyřmi sešity, spodně ukotvené obálky bez duplicitního číslování a posílený tiskový kontrast na teplém papíru.", "booklets": {"01": "Dva vzdušné 6řádkové bloky pod tichou horní oblohou, čistá linka českého data se dvěma tečkami, dny 2,80 mm a zjednodušená dvouřádková myšlenka o chlebu na starorůžovém listu.", "02": "15 řádků pod tichou horní linkou na obou stranách s čistou pauzou a teplou barvou obálky 02 u prvních tří priorit bez nadbytečné pomlčky.", "03": "Zvýšené 6týdenní pásy v šalvějové paletě obálky 03 bez spodního pruhu (spodní okraj 12,4 mm), jemně odlišený 8. sloupec na poznámky a zřetelná beztextová tečková dvoustrana.", "04": "Klidná horní obloha navazující na ostatní sešity, 4,0mm čtvercový rastr s křížky výhradně na přesných polovinách a třetinách a velkorysým odstupem čísla strany."}, "score": 9.7, "scores": {"opus": 9.6, "astra": 9.8, "neon": 9.7}}, {"code": "O2", "key": "o2", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v3/opus/o2", "name": "Obzor", "paper": "#FAF8F4", "paperLabel": "#FAF8F4", "idea": "Vodorovná linka zhruba ve čtvrtině výšky je obzor, nad ním zůstává prázdná obloha a pod ním se píše. Před hřbetem na obou stranách končí. Na obálkách kruh postupně vychází, stoupá a na čtvrtém sešitu z něj zbude jen obrys.", "booklets": {"01": "Dny i datum sedí přímo na obzoru a pod ním je patnáct linek. Prostřední linka nese plné zkratky dnů i místo na datum, takže tam může začít druhý zápis, nebo se přes ni prostě píše dál.", "02": "Větší teplé kolečko hned pod obzorem patří hlavnímu úkolu, pod ním je čtrnáct běžných řádků, celkem tedy patnáct na stránku.", "03": "Šest týdnů po 18,6 mm tvoří jen vodorovné linky s krátkými ryskami mezi dny, prosinec je klidný na obloze a na další dvoustraně zůstane stejná osnova beze slov.", "04": "Nad obzorem jsou světlé tečky na kreslení a pod ním čtrnáct linek na psaní, tečky i linky drží stejný rytmus."}, "score": 9.7, "scores": {"opus": 9.6, "astra": 9.7, "neon": 9.8}}, {"code": "O3", "key": "o3", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v3/opus/o3", "name": "Hrana", "paper": "#FDFDFC", "paperLabel": "#FDFDFC", "idea": "Orientace je přenesená na vnější hranu papíru, kde jsou jen krátké rysky a barevné proužky až do ořízky. Pruhy na čtyřech obálkách dohromady pokryjí celou hranu.", "booklets": {"01": "Na stránce jsou dva zápisy po sedmi linkách. Dny stojí dvanáct milimetrů od okraje a každý blok na hraně jemně vymezuje jen horní a dolní ryska.", "02": "Patnáct úkolů je ve třech skupinách po pěti a každou skupinu drží na hraně jeden bledý proužek.", "03": "Každý den otevírá jediný roh jako japonská uvozovka a celý měsíc zavírá roh vpravo dole. Rejstřík dvanácti měsíců je jen na hraně měsíční dvoustrany, další dvoustrana má stejné rohy a nic dalšího.", "04": "Vlevo linky, vpravo tečky po 3,5 mm, obojí končí před okrajem. Na hraně zůstává pět krátkých rysek pro vlastní rejstřík témat."}, "score": 9.7, "scores": {"opus": 9.6, "astra": 9.7, "neon": 9.8}}, {"code": "A2", "key": "a2", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v3/astra/a2", "name": "Záložka", "paper": "#FAF8F4", "paperLabel": "#FAF8F4", "idea": "Zalomený okraj v barvě sešitu klesá s každým dalším číslem o stejný krok.", "booklets": {"01": "Tři data s výběrem dne leží ve vnějších okrajích vedle souvislých řádků pro libovolně dlouhý zápis.", "02": "První tři úkoly z patnácti mají medová kolečka. Vedle každého řádku je místo na termín.", "03": "Čtyři sloupce na každé straně nechávají za nedělí volný pruh na poznámky k týdnu.", "04": "Vlevo je celá stránka teček, vpravo zůstává volné místo na kresbu."}, "score": 9.63, "scores": {"opus": 9.5, "astra": 9.7, "neon": 9.7}}, {"code": "N1", "key": "n1", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v3/neon/n1", "name": "Ma / Křížová osnova", "paper": "#FFFFFF", "paperLabel": "#FFFFFF (čistá galerijní bílá)", "idea": "Architektonická osnova z tichých křížků (+) bez těžkých rámečků, dýchající obálky bez podtitulu a přesně zrcadlené tiskové proporce.", "booklets": {"01": "Dva vzdušné nedatované bloky po 7 linkách s výrazným rozestupem mezi bloky, dny 2,85 mm, dvěma českými tečkami data a starorůžovým listem se dvěma klidnými řádky o kávě.", "02": "15 řádků sjednocených horní linkou na obou stranách, čistá prázdná kolečka s top 3 v teplé hnědo-taupe obálky 02 a jemnou pauzou bez nadbytečné svislice.", "03": "Nedatovaný 6řádkový měsíc z křížků v čisté šalvějové paletě obálky 03, tečkovaný 8. sloupec na poznámky a silnější beztextová křížková dvoustrana.", "04": "Bez horního nápisu, 3,5mm tečkovaný rastr s křížky přesně na polovinách a třetinách a přesnou návazností na 7,0mm linky vpravo."}, "score": 9.6, "scores": {"opus": 9.6, "astra": 9.6, "neon": 9.6}}, {"code": "N3", "key": "n3", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v3/neon/n3", "name": "Shiori / Hmatový okraj", "paper": "#FDFDFC", "paperLabel": "#FDFDFC (čistá minerální bílá)", "idea": "Klidná středová monografie s jemným 2mm ořízkovým proužkem, výraznějšími tečkovanými linkami a vyváženou 12měsíční stupnicí na obou vnějších okrajích diáře.", "booklets": {"01": "Dva bloky s čistou linkou pro české datum (dvě tečky), dny 2,80 mm, jemným 2mm ořízkovým proužkem a starorůžovým pastelovým listem bez rohového čísla.", "02": "14 vzdušných tečkovaných řádků s teplým béžovým okrajem z obálky 02, top 3 prioritami v teplé hnědé a sjednocenou horní linkou obou stran.", "03": "Čistě šalvějová otevřená mřížka bez nadbytečných vnitřních linek se symetrickou 12měsíční stupnicí na obou okrajích a vzdušnou beztextovou dvoustranou jen s levým horním a pravým dolním rohem buňky.", "04": "Vzdušná 5,0mm japonská přerušovaná síť s krátkými jemnými úsečkami vlevo a čistá strana s rohovými značkami a přesnými středovými ryskami vpravo."}, "score": 9.59, "scores": {"opus": 9.5, "astra": 9.58, "neon": 9.7}}, {"code": "N2", "key": "n2", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v3/neon/n2", "name": "Sen / Vertikální osa", "paper": "#FAF8F4", "paperLabel": "#FAF8F4 (jemně teplá bavlněná bílá)", "idea": "Jedna průběžná vertikální osa odděluje tichá metadata (české datum se dvěma tečkami, dny, kolečka, týdenní poznámky) od pohodlné 75mm plochy na psaní.", "booklets": {"01": "Sjednocený 10mm vnější okraj, zrcadlený 19,5mm sloupec metadat s 6,8mm linkami data, zkratky dnů 2,75 mm na přesném 7,0mm účaří psacích linek (šířka 75 mm) a starorůžový pastelový list podle obálky 01.", "02": "15 řádků rozdělených svislou osou s top 3 prioritami v teplé barvě obálky 02 a psacími linkami začínajícími až za osou.", "03": "Rozvržení 3 + 4 s tichým levým pomocným sloupcem, šalvějovým víkendem a beztextovou dvoustranou se sjednocenými výraznými svislými předěly a shodnou šířkou buněk.", "04": "Osy posunuté o 10,5 mm k ořízce, vlevo čistá plocha jen s tichou středovou ryskou, vpravo rozšířený 3,5mm tečkovaný rastr (80,5 mm)."}, "score": 9.58, "scores": {"opus": 9.6, "astra": 9.55, "neon": 9.6}}, {"code": "O1", "key": "o1", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v3/opus/o1", "name": "Osa", "paper": "#FFFFFF", "paperLabel": "#FFFFFF", "idea": "Jedna svislá linka vede od horní k dolní ořízce, uvnitř vždy při vnějším okraji a na pravé straně zrcadlově, takže celých 80 mm směrem ke hřbetu zůstává na psaní. Drobné kroužky na ní jsou jako korálky na niti.", "booklets": {"01": "Den se vybírá vybarvením korálku na ose, datum má vlastní řádek nad zápisem, vlevo jsou dva krátké zápisy a vpravo jeden dlouhý.", "02": "Šestnáct koleček na ose, první tři mají teplou barvu obálky a vedle sebe krátkou linku na termín, takže je jasné, co je dnes nejdřív.", "03": "Měsíc drží jen svislice s korálkem pro každý den a 6mm vodorovnými ryskami, které drží týdny ve stejné výšce i přes hřbet. Prosinec visí nahoře na první niti stejně jako název na obálce, víkend je bledá šalvějová plocha přes so a ne a na další dvoustraně zůstanou jen nitě a korálky.", "04": "Osa ustoupí až k okraji a korálky jsou řídké po 14 mm. Vlevo je díky tomu skoro celá stránka čistá, vpravo mají linky 89 mm."}, "score": 9.57, "scores": {"opus": 9.5, "astra": 9.6, "neon": 9.6}}];
+
+const interiorPages = [
+  {key: 'sheet', label: 'Přehled', kind: 'sheet'},
+  {key: '01_okamziky', label: '01 Zápisy', kind: 'spread'},
+  {key: '01_pastel', label: '01 Pastel', kind: 'spread'},
+  {key: '02_ukolovnik', label: '02 Úkoly', kind: 'spread'},
+  {key: '03_diar_mesic', label: '03 Diář', kind: 'spread'},
+  {key: '03_diar_volny', label: '03 Volná', kind: 'spread'},
+  {key: '04_volny', label: '04 Volný', kind: 'spread'},
+  {key: 'cov_01', label: 'Obálka 01', kind: 'cover'}
+];
+
+const detailSpreads = [
+  {key: '01_okamziky', book: '01', title: '01 / Deník malých okamžiků - zápisy'},
+  {key: '01_pastel', book: '01', title: '01 / Deník malých okamžiků - pastelová myšlenka'},
+  {key: '02_ukolovnik', book: '02', title: '02 / Úkolovník'},
+  {key: '03_diar_mesic', book: '03', title: '03 / Nedatovaný měsíční diář'},
+  {key: '03_diar_volny', book: '03', title: '03 / Volná dvoustrana za měsícem'},
+  {key: '04_volny', book: '04', title: '04 / Volný sešit'}
+];
+
+const coverLabels = [
+  {key: 'cov_01', title: '01 / deník malých okamžiků'},
+  {key: 'cov_02', title: '02 / úkolovník'},
+  {key: 'cov_03', title: '03 / diář'},
+  {key: 'cov_04', title: '04 / volný sešit'}
+];
+
+const creatorTabs = {
+  vse: 'Vše (12)',
+  astra: 'Astra (4)',
+  opus: 'Opus (4)',
+  neon: 'Neon (4)'
+};
+
 const groups = {
   vse: { title: 'Mléčné s gumičkami', tab: 'Vše (10)' },
   hrbet: { title: 'Hřbetové gumičky', tab: 'Hřbetové (4)' },
@@ -542,10 +561,10 @@ const bindings = [
   },
   {
     key: 'm04', group: 'hrbet', name: 'Okno ve hřbetu a 4 pastelové gumičky',
-    description: 'Oválný výřez v mléčném hřbetu ukazuje prošité pastelové hřbety všech čtyř sešitů. Nad a pod oknem vedou čtyři barevně sladěné gumičky v drobných očkách (nebo čistých otvorech).',
-    catalog: 'Priplak 0,8 mm (výsek s oknem) + miniaturní kaletnická očka Ø 4 mm (nebo čistý výsek bez oček) + 4 barvy pruženek PEGA.',
+    description: 'Oválný výřez v mléčném hřbetu ukazuje prošité pastelové hřbety všech čtyř sešitů. Nad a pod oknem vedou čtyři barevně sladěné gumičky ve střídavě posunutých mikroočkách Ø 3,8 mm.',
+    catalog: 'Priplak 0,8 mm (výsek s oknem 96 mm) + 8 mosazných mikrooček Ø 3,8 mm (cik-cak) + 4 barvy pruženek PEGA.',
     plus: 'Hned poznáte všechny čtyři sešity a každá barva gumičky jasně ukazuje své místo.',
-    minus: 'Běžná 7,5mm očka Waldes se při rozteči 4 až 5 mm vedle sebe nevejdou - nutné miniaturní očka, cik-cak rozložení nebo otvory bez oček.'
+    minus: 'Vyžaduje přesné cik-cak rozložení mikrooček (nebo čisté otvory bez oček) a teplé rýhování ohybů.'
   },
   {
     key: 'm05', group: 'vysek', name: 'Skládané PP kapsy a dvě gumičky',
@@ -571,16 +590,16 @@ const bindings = [
   {
     key: 'm08', group: 'vysek', name: 'Zářezy ve hřbetu, smyčky a břišní páska',
     description: 'Místo děr má horní a dolní hrana hřbetu čtyři hladké výsekové zářezy, do kterých se snadno zaháknou čtyři smyčky. Zavírá široká snímatelná břišní páska.',
-    catalog: 'Priplak 0,8 až 1,0 mm (výsek se zářezy) + na míru šité smyčky (~350 mm, PEGA nebo zakázková délka SPRINTIS; skladová 410 mm je na B6 volná).',
+    catalog: 'Priplak 0,8 až 1,0 mm (výsek se zářezy) + na míru šité smyčky (PEGA nebo zakázková délka SPRINTIS).',
     plus: 'Výměna gumičky bez nářadí a bez kovu, pásku můžete kdykoliv sundat nebo obměnit.',
-    minus: 'Snímatelnou pásku lze odložením ztratit a tenké můstky PP mezi zářezy je nutné ověřit na fyzickém vzorku proti natržení.'
+    minus: 'Snímatelnou pásku lze odložením ztratit a tenké můstky PP mezi zářezy je nutné ověřit na fyzickém vzorku.'
   },
   {
     key: 'm09', group: 'zavirani', name: 'Mléčná klopička 32 mm a tenká gumička',
     description: 'Jednodílný mléčný obal prodloužený o 32mm přehýbanou klopičku přes pravou hranu stránek. Tenká malinová gumička drží klopičku zavřenou, po otevření se klopička vyklápí stranou.',
     catalog: 'Priplak 0,8 mm (teplé rýhování dvou ohybů klopičky) + ploché pruženky PEGA + zavírací gumička.',
     plus: 'Chrání hrany všech čtyř sešitů v kabelce proti ohnutí a špíně.',
-    minus: 'Polypropylen má tvarovou paměť - jak ploše klopička zůstane ležet po otevření, ověří až fyzický vzorek po teplém rýhování.'
+    minus: 'Polypropylen má tvarovou paměť - jak ploše klopička zůstane ležet po otevření, ověří až fyzický vzorek.'
   },
   {
     key: 'm10', group: 'zavirani', name: 'Gumičky v očkách a poutko na pero',
@@ -591,46 +610,17 @@ const bindings = [
   }
 ];
 
-const books = {
-  '01': {
-    name: 'Deník malých okamžiků',
-    description: '64 stran na krátké i delší zápisy. Mezi nimi tři pastelové listy s místem na fotku nebo lístek.',
-    a: {a_01_ruze: 'Růžový list', a_01_salvej: 'Šalvějový list', a_01_modra: 'Modrý list', a_01_cisty: 'Čistá dvoustrana'},
-    b: {b_01: 'Volné řádky se třemi značkami'}
-  },
-  '02': {
-    name: 'Úkolovník',
-    description: '48 stran na úkoly. Nahoře je místo na tři nejdůležitější, pod nimi na všechno ostatní.',
-    a: {a_02: 'Zvýrazněné priority'},
-    b: {b_02: 'Číslované priority'}
-  },
-  '03': {
-    name: 'Nedatovaný diář',
-    description: '56 stran na celý rok. Za každým měsícem následuje volná dvoustrana na poznámky.',
-    a: {a_03_mesic: 'Měsíc v šesti řádcích'},
-    b: {b_03: 'Měsíc s jemnými křížky'}
-  },
-  '04': {
-    name: 'Volný sešit',
-    description: '48 stran s čísly v rozích. Na začátku je místo na vlastní obsah, dál můžete psát i kreslit.',
-    a: {a_04_tecky: 'Tečky a linky'},
-    b: {b_04: 'Tečky na obou stranách'}
-  }
-};
-const styles = {a: 'Poetický editorial', b: 'Japonský klid'};
-const layouts = {chlivecky: 'Chlívečky 1:1', bento: '12 velkých karet'};
-
 const m04Shots = [
-  {key: 'm04_01', title: '01 / Izometrický pohled', caption: 'Architektonický 3/4 pohled na tmavém olejovaném dubu: okno ve hřbetu, 4 pastelové šité hřbety, střídavá 3,8mm mosazná mikroočka a čistý mléčný obal.'},
-  {key: 'm04_02', title: '02 / Makro detail hřbetu a oček', caption: 'Pohled 1:1 na zkosenou hranu výsekového okna v 0,8mm Priplaku, barevné nitě sešitů, opletené pastelové gumičky a střídavě posunutá mikroočka.'},
-  {key: 'm04_03', title: '03 / Přední a zadní strana s ořízkou', caption: 'Vlevo líc s malinovým rukopisem a pastelovou ořízkou, vpravo čistý mléčný rub s modrým sešitem 04 a dvěma oválnými očky pro krémovou zavírací gumičku.'},
-  {key: 'm04_04', title: '04 / Otevřený při psaní (180 stupňů)', caption: 'Sešit 01 otevřený naplocho na lince a myšlence. Růžová gumička vede podél šití ve skladu a nepřekáží ruce.'},
-  {key: 'm04_05', title: '05 / Jak funguje výměna sešitu', caption: 'Sešit 02 úkolovník je vysunutý mimo deník, krémová gumička zůstává napnutá přes otevřené okno a zbylé tři sešity drží na svých místech.'},
-  {key: 'm04_06', title: '06 / Nízký boční pohled a tloušťka', caption: 'Celková tloušťka cca 20 mm. Gumičky zapadají do mělkých zářezů na hraně hřbetu, nic zespodu nevyčnívá a u sešitu 01 prosvítají 3 pastelové listy.'}
+  {key: 'm04_01', title: '01 / Izometrický pohled (120 x 155 mm)', caption: 'Přesný 35,3° izometrický pohled na kompaktní formát 125 x 162 mm (sešity 120 x 155 mm) na tmavém olejovaném dubu s perem pro měřítko.'},
+  {key: 'm04_02', title: '02 / Makro detail hřbetu a oček', caption: 'Detail 96mm oválného okna v 0,8mm Priplaku, 4 pastelových šitých hřbetů, pletených gumiček v zářezech a cik-cak mosazných mikrooček Ø 3,8 mm.'},
+  {key: 'm04_03', title: '03 / Přední a zadní strana s ořízkou', caption: 'Vlevo líc s malinovým rukopisem a pastelovou ořízkou, vpravo čistý mléčný rub se sešitem 04 a dvěma oválnými očky pro krémovou gumičku.'},
+  {key: 'm04_04', title: '04 / Otevřený při psaní (A1 Hladina)', caption: 'Otevřená dvoustrana 240 x 155 mm v čistém JetBrains Mono (A1 Hladina, 9,73/10). Růžová gumička vede podél šití a všechna 4 očka sedí čistě pod oknem.'},
+  {key: 'm04_05', title: '05 / Jak funguje výměna sešitu', caption: 'Vyndaný 120 x 155 mm sešit 02 úkolovník v minimalistickém obalu JetBrains Mono leží vedle otevřeného deníku; krémová gumička zůstává napnutá přes okno.'},
+  {key: 'm04_06', title: '06 / Nízký boční pohled a tloušťka', caption: 'Celková tloušťka ~20 mm při kapesních rozměrech 125 x 162 mm. Pletené gumičky zapadají do mělkých zářezů a u sešitu 01 prosvítají 3 pastelové listy.'}
 ];
 
-const steps = {m04: 'Detail M04', vazby: 'Vazby (10)', vnitrky: 'Vnitřky'};
-const routes = {m04: 'm04', vazby: 'vazby/vse', vnitrky: 'vnitrky/01'};
+const steps = {m04: 'Detail M04', vnitrky: 'Vnitřky (12)', vazby: 'Vazby (10)'};
+const routes = {m04: 'm04', vnitrky: 'vnitrky/vse/sheet', vazby: 'vazby/vse'};
 const choices = {vazby: {}, vnitrky: {}};
 const photos = {};
 const main = document.querySelector('main');
@@ -641,6 +631,14 @@ const statusText = document.querySelector('#status');
 const viewer = document.querySelector('#viewer');
 const stage = document.querySelector('#stage');
 const full = document.querySelector('#full');
+
+function formatScore(value) {
+  return value.toFixed(2).replace('.', ',');
+}
+
+function formatJudge(value) {
+  return value.toFixed(1).replace('.', ',');
+}
 
 function register(section, key, id, label) {
   choices[section][id] = label;
@@ -657,29 +655,24 @@ for (const shot of m04Shots) {
   photos[shot.key] = {key: shot.key, id: 'M04', label: `M04 - ${shot.title}`};
 }
 
-for (const [number, book] of Object.entries(books)) {
-  const title = `${number} ${book.name}`;
-  register('vnitrky', 'i' + number, 'i' + number, title + ' - na stole');
-  register('vnitrky', 'cov' + number, 'cov' + number, title + ' - obálka');
+for (const item of interiors) {
+  choices.vnitrky[item.code] = `${item.code} ${item.name} (${item.creatorLabel}, ${formatScore(item.score)})`;
 
-  for (const [style, name] of Object.entries(styles)) {
-    for (const [key, spread] of Object.entries(book[style])) {
-      register('vnitrky', key, key, `${title} - styl ${style.toUpperCase()} (${name}), ${spread}`);
-    }
+  for (const page of [...interiorPages, {key: 'cov_02', label: 'Obálka 02'}, {key: 'cov_03', label: 'Obálka 03'}, {key: 'cov_04', label: 'Obálka 04'}]) {
+    const photoKey = `v3_${item.key}_${page.key}`;
+    photos[photoKey] = {
+      key: photoKey,
+      id: item.code,
+      label: `${item.code} ${item.name} - ${page.label}`
+    };
   }
 }
-
-register('vnitrky', 'a_03_chlivecky', 'DIAR_1', '03 Diář za měsícem - ' + layouts.chlivecky);
-register('vnitrky', 'a_03_bento', 'DIAR_2', '03 Diář za měsícem - ' + layouts.bento);
-register('vnitrky', 'a_04_obsah', 'a_04_obsah', '04 Volný sešit - obsah a čistá strana');
-choices.vnitrky.INT_A = 'Styl A - ' + styles.a;
-choices.vnitrky.INT_B = 'Styl B - ' + styles.b;
 
 let state;
 let shared;
 let route;
 let gallery;
-let firstBinding;
+let pendingCompare = null;
 let photoIndex;
 let shareText;
 
@@ -694,7 +687,7 @@ function link(path, label, active = false, className = '') {
 function photo(key, className = '') {
   const label = photos[key].label;
   return `<button class="photo ${className}" data-photo="${key}" aria-label="Zvětšit - ${label}">
-    <img src="img/thumbs/${key}.webp" alt="${label}">
+    <img src="img/thumbs/${key}.webp" alt="${label}" loading="lazy" decoding="async">
   </button>`;
 }
 
@@ -705,12 +698,13 @@ function votes(id) {
   </div>`;
 }
 
-function controls(key) {
+function controls(key, extraHtml = '') {
   const {id, label} = photos[key];
   return `<div>
     <div class="actions">
       ${votes(id)}
       <button class="link" data-note="${id}" aria-controls="note-${id}" aria-expanded="${!!state.notes[id]}">Poznámka</button>
+      ${extraHtml}
     </div>
     <input class="note" type="text" id="note-${id}" data-id="${id}" placeholder="Co byste změnili?" aria-label="Poznámka - ${label}" ${state.notes[id] ? '' : 'hidden'}>
   </div>`;
@@ -719,6 +713,193 @@ function controls(key) {
 function tabs(items, selected, path, label, className = '') {
   return `<nav class="segment ${className}" aria-label="${label}">` +
     Object.entries(items).map(([key, name]) => link(path(key), name, key === selected)).join('') + '</nav>';
+}
+
+function showM04Detail() {
+  gallery = m04Shots.map(shot => shot.key);
+  route = 'm04';
+  main.innerHTML = `
+    <div class="toolbar">
+      <h2>M04 - Okno ve hřbetu (120 x 155 mm)</h2>
+      ${link('vnitrky/vse/sheet', 'Projít 12 vnitřků', false, 'primary')}
+    </div>
+    <p class="description" style="margin-bottom:24px; max-width:76ch;">Vítězná mléčná vazba M04 přerenderovaná do nového kapesního formátu 120 x 155 mm (vnější mléčné desky 125 x 162 mm) na tmavém olejovaném dubu s novými čistými JetBrains Mono vnitřky A1 Hladina. Kliknutím na libovolnou fotku otevřete plné rozlišení 2560 px s přiblížením.</p>
+    <div class="grid bindings">
+      ${m04Shots.map(shot => `<article>
+        ${photo(shot.key)}
+        <div class="caption"><h3>${shot.title}</h3></div>
+        <p class="description">${shot.caption}</p>
+      </article>`).join('')}
+    </div>
+    <div class="m04-spec">
+      <section class="m04-card">
+        <h3>Konstrukce a parametry (120 x 155 mm)</h3>
+        <p><b>Formát:</b> 4 šité sešity 120 x 155 mm (otevřená dvoustrana 240 x 155 mm), vnější mléčný obal Antalis Priplak Opaline 0,8 mm o rozměru 125 x 162 mm (přesah 5 mm na ořízce, 3,5 mm nahoře a dole).</p>
+        <p><b>Hřbet a okno:</b> šířka hřbetu ~20 mm, oválný výsek okna 15,6 x 96 mm s 33mm pevnou plochou nad i pod oknem. Vyžaduje teplé rýhování ohybů, aby PP nepraskal.</p>
+        <p><b>Kování a výměna:</b> 8 mosazných mikrooček Ø 3,8 mm v cik-cak rozložení (diagonální rozteč 7,04 mm, pevný můstek 3,24 mm) + 4 barevné opletené gumičky 1,6 mm (PEGA) + 4,5mm krémová zavírací gumička. Při výměně sešitu se jen natáhne jeho vlastní gumička, ostatní 3 drží dál.</p>
+        <p><b>Krycí list:</b> čistý starorůžový předsádkový list pod přední mléčnou deskou brání prosvítání titulky 1. sešitu pod Miščiným sítotiskem.</p>
+      </section>
+      <section class="m04-card">
+        <h3>Orientační výrobní cena v ČR (bez DPH / 1 ks)</h3>
+        <div class="table-wrap">
+          <table class="cost-table">
+            <thead>
+              <tr><th>Položka</th><th>100 ks</th><th>300 ks</th><th>500 ks</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Mléčný PP Priplak 0,8 mm (125 x 162 mm) + výsek + rýhování</td><td>52 Kč</td><td>30 Kč</td><td>22 Kč</td></tr>
+              <tr><td>1bar. malinový sítotisk na PP + příprava</td><td>34 Kč</td><td>18 Kč</td><td>13 Kč</td></tr>
+              <tr><td>5 gumiček (4 barvy + zavírací) + mikroočka / koncovky</td><td>26 Kč</td><td>19 Kč</td><td>16 Kč</td></tr>
+              <tr><td>Ruční osazení oček / navlečení a kompletace</td><td>35 Kč</td><td>24 Kč</td><td>19 Kč</td></tr>
+              <tr class="total"><td>Samotný obal M04 (komplet)</td><td>147 Kč</td><td>91 Kč</td><td>70 Kč</td></tr>
+              <tr><td>4x šitý sešit 120 x 155 mm (100g papír + 3 pastely + nit)</td><td>198 Kč</td><td>138 Kč</td><td>115 Kč</td></tr>
+              <tr><td>Krycí růžový list + přebal / sáček</td><td>15 Kč</td><td>12 Kč</td><td>10 Kč</td></tr>
+              <tr class="total"><td>Celý deník (obal M04 + 4 sešity)</td><td>360 Kč</td><td>241 Kč</td><td>195 Kč</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Fixní náklady rozpočítané v tabulce: výseková forma ~3 500 Kč, sítotisk ~900 Kč. Před tiskem přidáme jednotnou 3mm spadávku do tiskového PDF.</p>
+        <p><b>Doporučená prodejní cena:</b> 790 až 890 Kč s DPH (náhradní sešit 129 až 149 Kč). Série dává dobrý ekonomický smysl od 300 ks výš.</p>
+      </section>
+    </div>
+    <div style="margin-top:26px;">
+      ${controls('m04')}
+    </div>`;
+}
+
+function showInteriors(creator, pageKey) {
+  const activeCreator = Object.hasOwn(creatorTabs, creator) ? creator : 'vse';
+  const activePage = interiorPages.find(page => page.key === pageKey) || interiorPages[0];
+  const items = activeCreator === 'vse' ? interiors : interiors.filter(item => item.creator === activeCreator);
+  gallery = items.map(item => `v3_${item.key}_${activePage.key}`);
+  route = `vnitrky/${activeCreator}/${activePage.key}`;
+  const pageMap = Object.fromEntries(interiorPages.map(page => [page.key, page.label]));
+
+  main.innerHTML = `
+    <div class="toolbar">
+      <h2>Vnitřky 120 x 155 mm - Japonský klid</h2>
+      ${tabs(creatorTabs, activeCreator, key => `vnitrky/${key}/${activePage.key}`, 'Filtr podle tvůrce')}
+    </div>
+    <p class="description" style="margin:-8px 0 18px; max-width:78ch;">Všech 12 variant (100 % JetBrains Mono, čistě bílý až jemně teplý papír) prošlo 4 koly tříčlenného Councilu (Opus 5.6, Astra 6.3, Neon) s hodnocením 9,57 až 9,73 z 10 na každém sešitu. Přepněte níže libovolnou dvoustranu pro přímé srovnání všech 12 návrhů najednou.</p>
+    <div class="subbar">
+      <span class="subbar-label">Strana na kartách</span>
+      ${tabs(pageMap, activePage.key, key => `vnitrky/${activeCreator}/${key}`, 'Zobrazená stránka', 'pages-seg')}
+    </div>
+    <div class="grid interiors-grid">
+      ${items.map(item => {
+        const photoKey = `v3_${item.key}_${activePage.key}`;
+        return `<article>
+          ${photo(photoKey, activePage.kind)}
+          <div class="caption">
+            <h3>
+              <span class="code">${item.code}</span>
+              <span>${item.name}</span>
+              <span class="score-pill">${formatScore(item.score)} / 10</span>
+            </h3>
+            <label class="compare"><input type="checkbox" data-kind="vnitrky" value="${item.key}" aria-label="Srovnat - ${item.code} ${item.name}">Srovnat</label>
+          </div>
+          <div class="meta-row">
+            <span>${item.creatorLabel}</span>
+            <span><i class="swatch" style="background:${item.paper}"></i>${item.paper}</span>
+            <span>Council: Opus ${formatJudge(item.scores.opus)} / Astra ${formatJudge(item.scores.astra)} / Neon ${formatJudge(item.scores.neon)}</span>
+          </div>
+          <p class="description">${item.idea}</p>
+          ${controls(photoKey, link(`vnitrky/detail/${item.key}`, 'Všech 10 stran', false, 'pill'))}
+        </article>`;
+      }).join('')}
+    </div>`;
+  updateComparison();
+}
+
+function showInteriorDetail(variantKey) {
+  const item = interiors.find(entry => entry.key === variantKey) || interiors[0];
+  const index = interiors.indexOf(item);
+  const prevItem = interiors[(index - 1 + interiors.length) % interiors.length];
+  const nextItem = interiors[(index + 1) % interiors.length];
+  gallery = [
+    ...coverLabels.map(cover => `v3_${item.key}_${cover.key}`),
+    ...detailSpreads.map(spread => `v3_${item.key}_${spread.key}`),
+    `v3_${item.key}_sheet`
+  ];
+  route = `vnitrky/detail/${item.key}`;
+
+  main.innerHTML = `
+    <div class="toolbar">
+      <h2><span class="code" style="margin-right:10px">${item.code}</span>${item.name}</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        ${link(`vnitrky/detail/${prevItem.key}`, prevItem.code, false, 'pill')}
+        ${link(`vnitrky/detail/${nextItem.key}`, nextItem.code, false, 'pill')}
+        ${link('vnitrky/vse/sheet', 'Všech 12 vnitřků', false, 'pill')}
+      </div>
+    </div>
+    <div class="detail-head">
+      <div class="meta-row" style="margin-top:0">
+        <span class="score-pill">${formatScore(item.score)} / 10</span>
+        <span>${item.creatorLabel}</span>
+        <span><i class="swatch" style="background:${item.paper}"></i>Papír ${item.paperLabel}</span>
+        <span>Council: Opus ${formatJudge(item.scores.opus)} / Astra ${formatJudge(item.scores.astra)} / Neon ${formatJudge(item.scores.neon)}</span>
+      </div>
+      <p class="description" style="margin-top:8px; color:var(--ink);">${item.idea}</p>
+      ${controls(`v3_${item.key}_sheet`)}
+    </div>
+    <h3 class="section-label">Vnitřní obálky 4 sešitů (120 x 155 mm)</h3>
+    <div class="covers-grid">
+      ${coverLabels.map(cover => `<div>
+        ${photo(`v3_${item.key}_${cover.key}`, 'cover')}
+        <p class="description" style="font-size:11.5px; margin-top:7px;">${cover.title}</p>
+      </div>`).join('')}
+    </div>
+    <h3 class="section-label">Dvoustrany všech 4 sešitů (240 x 155 mm, 300 DPI)</h3>
+    <div class="grid">
+      ${detailSpreads.map(spread => `<article>
+        ${photo(`v3_${item.key}_${spread.key}`, 'spread')}
+        <div class="caption"><h3>${spread.title}</h3></div>
+        <p class="description">${item.booklets[spread.book]}</p>
+      </article>`).join('')}
+    </div>
+    <h3 class="section-label">Kompletní kontaktní arch</h3>
+    <div style="max-width:680px;">
+      ${photo(`v3_${item.key}_sheet`, 'sheet')}
+    </div>`;
+}
+
+function interiorOptions(excluded, selected) {
+  return interiors.filter(option => option.key !== excluded).map(option =>
+    `<option value="${option.key}" ${option.key === selected ? 'selected' : ''}>${option.code} ${option.name} (${formatScore(option.score)})</option>`
+  ).join('');
+}
+
+function showInteriorComparison(pair, pageKey) {
+  const activePage = interiorPages.find(page => page.key === pageKey) || interiorPages[1];
+  gallery = pair.map(item => `v3_${item.key}_${activePage.key}`);
+  route = `vnitrky/srovnani/${pair[0].key}/${pair[1].key}/${activePage.key}`;
+  const pageMap = Object.fromEntries(interiorPages.map(page => [page.key, page.label]));
+
+  main.innerHTML = `
+    <div class="toolbar compare-head">
+      <h2>Srovnání vnitřků 120 x 155 mm</h2>
+      ${link('vnitrky/vse/sheet', 'Zpět na vnitřky', false, 'pill')}
+    </div>
+    <div class="subbar">
+      <span class="subbar-label">Porovnávaná strana</span>
+      ${tabs(pageMap, activePage.key, key => `vnitrky/srovnani/${pair[0].key}/${pair[1].key}/${key}`, 'Porovnávaná strana', 'pages-seg')}
+    </div>
+    <div class="segment mobile" id="pair" aria-label="Zobrazená varianta">
+      ${pair.map((item, index) => `<button data-side="${index}" aria-pressed="${index === 0}">${index ? 'B' : 'A'} / ${item.code}</button>`).join('')}
+    </div>
+    <div class="grid compare-grid">
+      ${pair.map((item, index) => `<article class="${index ? '' : 'visible'}">
+        <select data-slot="${index}" data-kind="vnitrky" data-page="${activePage.key}" aria-label="Varianta ${index ? 'B' : 'A'}">
+          ${interiorOptions(pair[1 - index].key, item.key)}
+        </select>
+        ${photo(`v3_${item.key}_${activePage.key}`, activePage.kind)}
+        <p class="fact"><b>Hodnocení Councilu</b>${formatScore(item.score)} / 10 (Opus ${formatJudge(item.scores.opus)} / Astra ${formatJudge(item.scores.astra)} / Neon ${formatJudge(item.scores.neon)})</p>
+        <p class="fact"><b>Koncept a papír</b>${item.idea} Papír ${item.paperLabel}.</p>
+        <p class="fact"><b>01 Deník a 02 Úkolovník</b>${item.booklets['01']} ${item.booklets['02']}</p>
+        <p class="fact"><b>03 Diář a 04 Volný sešit</b>${item.booklets['03']} ${item.booklets['04']}</p>
+        ${controls(`v3_${item.key}_${activePage.key}`, link(`vnitrky/detail/${item.key}`, 'Detail varianty', false, 'pill'))}
+      </article>`).join('')}
+    </div>`;
 }
 
 function showBindings(group) {
@@ -736,7 +917,7 @@ function showBindings(group) {
         ${photo(item.key)}
         <div class="caption">
           <h3><span class="code">${item.code}</span>${item.name}</h3>
-          <label class="compare"><input type="checkbox" value="${item.key}" aria-label="Srovnat - ${item.name}">Srovnat</label>
+          <label class="compare"><input type="checkbox" data-kind="vazby" value="${item.key}" aria-label="Srovnat - ${item.name}">Srovnat</label>
         </div>
         <p class="description">${item.description}</p>
         <p class="catalog-line"><span>Katalog: </span>${item.catalog}</p>
@@ -745,9 +926,9 @@ function showBindings(group) {
     </div>
     <aside class="production-box">
       <h3>Navržení dodavatelé v ČR a EU - ověření před vzorkem</h3>
-      <p><b>Obal:</b> mléčný polypropylen Antalis Priplak Opaline 0,8 mm (dostupnost v ČR ověříme poptávkou), zakázkový výsek, teplé rýhování a sítotisk rukopisu (navržení zpracovatelé např. QPV nebo R.A.P. plast).</p>
-      <p><b>Gumičky a kování:</b> hotové gumičky s kovovou závlačkou a zakázkové délky smyček SPRINTIS / Hasslers, metráž plochých pruženek PEGA (Krnov), patenty, cvočky a 4mm očka Waldes / Koh-i-noor (pro rozteč 4 až 5 mm nutné miniaturní očka Ø 4 mm, cik-cak rozložení nebo otvory bez oček).</p>
-      <p><b>Praktický detail pro výrobu:</b> pod přední mléčnou desku doporučujeme vložit čistý starorůžový předsádkový list (nebo nechat titulku 1. sešitu čistou), aby přes průsvitný plast neprosvítal druhý nápis pod Miščiným rukopisem.</p>
+      <p><b>Obal:</b> mléčný polypropylen Antalis Priplak Opaline 0,8 mm, zakázkový výsek, teplé rýhování a sítotisk rukopisu (navržení zpracovatelé např. QPV nebo R.A.P. plast).</p>
+      <p><b>Gumičky a kování:</b> hotové gumičky s kovovou závlačkou a zakázkové délky smyček SPRINTIS / Hasslers, metráž plochých pruženek PEGA (Krnov), patenty, cvočky a mikroočka Waldes / Koh-i-noor.</p>
+      <p><b>Praktický detail pro výrobu:</b> pod přední mléčnou desku doporučujeme vložit čistý starorůžový předsádkový list, aby přes průsvitný plast neprosvítal druhý nápis pod Miščiným rukopisem.</p>
     </aside>`;
   updateComparison();
 }
@@ -763,19 +944,25 @@ function bindingOptions(excluded, selected) {
 }
 
 function updateComparison() {
-  pending.hidden = !firstBinding;
+  pending.hidden = !pendingCompare;
 
-  if (firstBinding) {
-    pending.querySelector('span').textContent = photos[firstBinding].label;
-    pending.querySelector('select').innerHTML = '<option value="" disabled selected>Vyberte druhou vazbu</option>' + bindingOptions(firstBinding);
+  if (pendingCompare) {
+    if (pendingCompare.kind === 'vazby') {
+      pending.querySelector('span').textContent = photos[pendingCompare.key].label;
+      pending.querySelector('select').innerHTML = '<option value="" disabled selected>Vyberte druhou vazbu</option>' + bindingOptions(pendingCompare.key);
+    } else {
+      const item = interiors.find(entry => entry.key === pendingCompare.key);
+      pending.querySelector('span').textContent = `${item.code} ${item.name}`;
+      pending.querySelector('select').innerHTML = '<option value="" disabled selected>Vyberte druhou variantu vnitřků</option>' + interiorOptions(pendingCompare.key);
+    }
   }
 
   for (const input of document.querySelectorAll('.compare input')) {
-    input.checked = input.value === firstBinding;
+    input.checked = !!pendingCompare && pendingCompare.kind === input.dataset.kind && pendingCompare.key === input.value;
   }
 }
 
-function showComparison(pair) {
+function showBindingComparison(pair) {
   gallery = pair.map(item => item.key);
   route = 'vazby/srovnani/' + gallery.join('/');
   main.innerHTML = `
@@ -788,7 +975,7 @@ function showComparison(pair) {
     </div>
     <div class="grid compare-grid">
       ${pair.map((item, index) => `<article class="${index ? '' : 'visible'}">
-        <select data-slot="${index}" aria-label="Vazba ${index ? 'B' : 'A'}">
+        <select data-slot="${index}" data-kind="vazby" aria-label="Vazba ${index ? 'B' : 'A'}">
           ${bindingOptions(pair[1 - index].key, item.key)}
         </select>
         ${photo(item.key)}
@@ -812,11 +999,18 @@ function showSide(side) {
 }
 
 pending.querySelector('select').onchange = event => {
-  location.hash = getHash('vazby/srovnani/' + firstBinding + '/' + event.target.value);
+  if (!pendingCompare) return;
+
+  if (pendingCompare.kind === 'vazby') {
+    location.hash = getHash(`vazby/srovnani/${pendingCompare.key}/${event.target.value}`);
+  } else {
+    const activePage = route.split('/')[2] || '01_okamziky';
+    location.hash = getHash(`vnitrky/srovnani/${pendingCompare.key}/${event.target.value}/${activePage}`);
+  }
 };
 
 document.querySelector('#cancel').onclick = () => {
-  firstBinding = null;
+  pendingCompare = null;
   updateComparison();
 };
 
@@ -824,127 +1018,40 @@ main.addEventListener('change', event => {
   const input = event.target;
 
   if (input.matches('.compare input')) {
-    if (input.checked && firstBinding) {
-      location.hash = getHash('vazby/srovnani/' + firstBinding + '/' + input.value);
+    const kind = input.dataset.kind;
+
+    if (input.checked && pendingCompare && pendingCompare.kind === kind) {
+      if (kind === 'vazby') {
+        location.hash = getHash(`vazby/srovnani/${pendingCompare.key}/${input.value}`);
+      } else {
+        const activePage = route.split('/')[2] || '01_okamziky';
+        location.hash = getHash(`vnitrky/srovnani/${pendingCompare.key}/${input.value}/${activePage}`);
+      }
     } else {
-      firstBinding = input.checked ? input.value : null;
+      pendingCompare = input.checked ? {kind, key: input.value} : null;
       updateComparison();
     }
   }
 
   if (input.matches('[data-slot]')) {
-    const pair = gallery.slice();
-    pair[input.dataset.slot] = input.value;
-    location.hash = getHash('vazby/srovnani/' + pair.join('/'));
+    const kind = input.dataset.kind;
+
+    if (kind === 'vazby') {
+      const pair = gallery.slice();
+      pair[input.dataset.slot] = input.value;
+      location.hash = getHash('vazby/srovnani/' + pair.join('/'));
+    } else {
+      const parts = route.split('/');
+      const pair = [parts[2], parts[3]];
+      pair[input.dataset.slot] = input.value;
+      location.hash = getHash(`vnitrky/srovnani/${pair[0]}/${pair[1]}/${input.dataset.page}`);
+    }
   }
 });
 
-function showBook(number, style, variant) {
-  const book = books[number];
-  const spreads = book[style];
-  const spread = Object.hasOwn(spreads, variant) ? variant : Object.keys(spreads)[0];
-  const layout = Object.hasOwn(layouts, variant) ? variant : 'chlivecky';
-  const base = `vnitrky/${number}/${style}`;
-  const extra = number === '03' ? 'a_03_' + layout : number === '04' ? 'a_04_obsah' : null;
-  gallery = [...Object.keys(spreads), 'i' + number, 'cov' + number];
-
-  if (extra) gallery.push(extra);
-
-  route = base;
-
-  if (number === '03') route += '/' + layout;
-  if (Object.keys(spreads).length > 1) route += '/' + spread;
-
-  const styleLabels = {a: 'Styl A: ' + styles.a, b: 'Styl B: ' + styles.b};
-  const layoutPath = number === '03' ? '/' + layout : '';
-  const bookLinks = Object.entries(books).map(([key, item]) =>
-    link(`vnitrky/${key}/${style}`, `<span class="code">${key}</span>${item.name}`, key === number));
-  main.innerHTML = `
-    <nav class="books" aria-label="Sešity">${bookLinks.join('')}</nav>
-    <div class="studio">
-      <section>
-        <div class="book-intro">
-          <h2>${book.name}</h2>
-          <p class="description">${book.description}</p>
-        </div>
-        ${tabs(styleLabels, style, key => `vnitrky/${number}/${key}${layoutPath}`, 'Styl stránek', 'styles')}
-        ${photo(spread)}
-        ${Object.keys(spreads).length > 1 ? `<nav class="spreads" aria-label="Dvoustrany">
-          ${Object.entries(spreads).map(([key, name]) => link(base + '/' + key, name, key === spread)).join('')}
-        </nav>` : `<p class="description" style="margin-top:10px">${spreads[spread]}</p>`}
-        ${controls(spread)}
-      </section>
-      <aside>
-        <div class="context">
-          <div>${photo('i' + number)}<p>Sešit na stole</p></div>
-          <div>${photo('cov' + number, 'cover')}<p>Obálka</p></div>
-        </div>
-        ${extra ? `<section class="extra">
-          <h3>${number === '03' ? 'Dvoustrana za měsícem' : 'Obsah a čistá strana'}</h3>
-          ${number === '03' ? tabs(layouts, layout, key => base + '/' + key, 'Dvoustrana za měsícem', 'layouts') : ''}
-          ${photo(extra)}
-          ${controls(extra)}
-        </section>` : ''}
-      </aside>
-    </div>`;
-}
-
-function showM04Detail() {
-  gallery = m04Shots.map(shot => shot.key);
-  route = 'm04';
-  main.innerHTML = `
-    <div class="toolbar">
-      <h2>M04 - Okno ve hřbetu (detail a kalkulace)</h2>
-      ${link('vazby/vse', 'Všech 10 variant', false, 'pill')}
-    </div>
-    <p class="description" style="margin-bottom:24px; max-width:74ch;">Rozpracování favorita M04 na tmavém olejovaném dubu ze všech stran včetně izometrie, makra hřbetu a reálné výměny sešitu. Kliknutím na libovolnou fotku otevřete plné rozlišení 2560 px s přiblížením.</p>
-    <div class="grid bindings">
-      ${m04Shots.map(shot => `<article>
-        ${photo(shot.key)}
-        <div class="caption"><h3>${shot.title}</h3></div>
-        <p class="description">${shot.caption}</p>
-      </article>`).join('')}
-    </div>
-    <div class="m04-spec">
-      <section class="m04-card">
-        <h3>Jak funguje a co hlídat ve výrobě</h3>
-        <p><b>Princip výměny:</b> čtyři samostatné barevné pruženky (1,6 mm) vedou vnitřkem každého sešitu, nad a pod oknem procházejí mikroočky, přes mělký zářez na okraji se vracejí dovnitř a končí v mosazné koncovce. Při výměně sešitu jen rozevřete jeho střed, natáhnete příslušnou gumičku o ~5 mm a nasadíte nový sešit. Ostatní tři sešity zůstávají netknuté.</p>
-        <p><b>Konstrukce okna v 0,8mm PP:</b> hřbet má šířku ~20 mm, oválné okno ~14,4 x 116 mm nechává u obou rýhovaných ohybů pevný okraj ~2,8 až 3,5 mm. Vyžaduje teplé rýhování (nikdy naříznutí nožem), aby PP v ohybu nepraskal.</p>
-        <p><b>Klíčový detail kování:</b> běžná 7,5mm očka Waldes se při rozteči 4,4 mm vedle sebe nevejdou. Řešením jsou buď střídavě (cik-cak) posunutá 3,8mm kaletnická mikroočka (na fotkách výše), nebo jednodušší varianta bez oček s katalogovými gumičkami se závlačkami (SPRINTIS / Hasslers) orientovanými svisle.</p>
-        <p><b>Krycí přední list:</b> za přední mléčnou deskou je vložený čistý starorůžový předsádkový list, aby se tisk 1. sešitu nebil s Miščiným malinovým sítotiskem.</p>
-      </section>
-      <section class="m04-card">
-        <h3>Orientační výrobní cena v ČR (bez DPH / 1 ks)</h3>
-        <div class="table-wrap">
-          <table class="cost-table">
-            <thead>
-              <tr><th>Položka</th><th>100 ks</th><th>300 ks</th><th>500 ks</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Mléčný PP Priplak 0,8 mm + výsek + rýhování</td><td>55 Kč</td><td>32 Kč</td><td>24 Kč</td></tr>
-              <tr><td>1bar. malinový sítotisk na PP + příprava</td><td>34 Kč</td><td>18 Kč</td><td>13 Kč</td></tr>
-              <tr><td>5 gumiček (4 barvy + zavírací) + očka / závlačky</td><td>26 Kč</td><td>19 Kč</td><td>16 Kč</td></tr>
-              <tr><td>Ruční osazení oček / navlečení a kompletace</td><td>35 Kč</td><td>24 Kč</td><td>19 Kč</td></tr>
-              <tr class="total"><td>Samotný obal M04 (komplet)</td><td>150 Kč</td><td>93 Kč</td><td>72 Kč</td></tr>
-              <tr><td>4x šitý B6 sešit (100g krémový + 3 pastely + nit)</td><td>215 Kč</td><td>150 Kč</td><td>125 Kč</td></tr>
-              <tr><td>Krycí růžový list + jednoduchý přebal / sáček</td><td>15 Kč</td><td>12 Kč</td><td>10 Kč</td></tr>
-              <tr class="total"><td>Celý deník (obal M04 + 4 sešity)</td><td>380 Kč</td><td>255 Kč</td><td>207 Kč</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Jednorázové fixní náklady rozpočítané v tabulce: výseková forma ~3 500 Kč, sítotisková šablona ~900 Kč. Ceny jsou orientační odhady podle českých ceníků (SPRINTIS, tiskárny V1/Singer, výsek PP) před finální poptávkou.</p>
-        <p><b>Doporučená prodejní cena:</b> 790 až 890 Kč s DPH (náhradní jednotlivý sešit 129 až 149 Kč). Ekonomicky dává dobrý smysl série od 300 ks výš.</p>
-      </section>
-    </div>
-    <div style="margin-top:26px;">
-      ${controls('m04')}
-    </div>`;
-}
-
 function renderPage() {
   const [path, token] = location.hash.slice(1).replace(/^v=/, '?v=').split('?v=');
-  const current = path.replace(/^sesit-/, 'vnitrky/');
-  const [step, group, variant, detail] = current.split('/');
+  const [step, a, b, c, d] = path.split('/');
   const section = Object.hasOwn(steps, step) ? step : 'm04';
 
   if (!state || shared !== token) {
@@ -953,28 +1060,40 @@ function renderPage() {
   }
 
   document.querySelector('#selection span').textContent = shared ? 'Sdílený výběr' : 'Můj výběr';
-  const pair = [variant, detail].map(key => bindings.find(item => item.key === key));
-  const comparing = section === 'vazby' && group === 'srovnani' && pair.every(Boolean) && variant !== detail;
 
-  if (section !== 'vazby' || comparing) {
-    firstBinding = null;
+  const bindingPair = [b, c].map(key => bindings.find(item => item.key === key));
+  const comparingBindings = section === 'vazby' && a === 'srovnani' && bindingPair.every(Boolean) && b !== c;
+
+  const interiorPair = [b, c].map(key => interiors.find(item => item.key === key));
+  const comparingInteriors = section === 'vnitrky' && a === 'srovnani' && interiorPair.every(Boolean) && b !== c;
+
+  if (comparingBindings || comparingInteriors || section === 'm04' || (section === 'vnitrky' && a === 'detail')) {
+    pendingCompare = null;
     updateComparison();
   }
 
-  if (comparing) {
-    showComparison(pair);
+  if (comparingBindings) {
+    showBindingComparison(bindingPair);
+  } else if (comparingInteriors) {
+    showInteriorComparison(interiorPair, d);
   } else if (section === 'm04') {
     showM04Detail();
   } else if (section === 'vazby') {
-    showBindings(Object.hasOwn(groups, group) ? group : 'vse');
+    showBindings(Object.hasOwn(groups, a) ? a : 'vse');
+  } else if (a === 'detail') {
+    showInteriorDetail(b);
   } else {
-    showBook(Object.hasOwn(books, group) ? group : '01', variant === 'b' ? 'b' : 'a', detail);
+    showInteriors(a, b);
   }
 
   routes[section] = route;
   document.querySelector('.steps').innerHTML = Object.entries(steps).map(([key, name], index) =>
     link(routes[key], `<span>${index + 1}.</span> ${name}`, key === section)).join('');
-  const nextMap = {m04: ['vazby', 'Všech 10 vazeb'], vazby: ['vnitrky', 'Dál na vnitřky'], vnitrky: ['m04', 'Zpět na detail M04']};
+  const nextMap = {
+    m04: ['vnitrky', 'Dál na 12 vnitřků'],
+    vnitrky: ['vazby', 'Všech 10 vazeb'],
+    vazby: ['m04', 'Zpět na detail M04']
+  };
   const [nextKey, nextLabel] = nextMap[section];
   document.querySelector('footer').innerHTML = link(routes[nextKey], nextLabel, false, 'pill') + '<button class="primary" data-summary>Poslat výběr</button>';
 
@@ -995,7 +1114,11 @@ function loadSelection(token) {
       const bytes = Uint8Array.from(atob(decodeURIComponent(token)), char => char.charCodeAt(0));
       saved = JSON.parse(new TextDecoder().decode(bytes));
     } else {
-      saved = JSON.parse(localStorage.getItem('dmo_share_v3') || localStorage.getItem('dmo_share_v2'));
+      saved = JSON.parse(
+        localStorage.getItem('dmo_share_v4')
+        || localStorage.getItem('dmo_share_v3')
+        || localStorage.getItem('dmo_share_v2')
+      );
     }
 
     if (!saved) return result;
@@ -1023,7 +1146,7 @@ function loadSelection(token) {
 function saveSelection() {
   if (!shared) {
     try {
-      localStorage.setItem('dmo_share_v3', JSON.stringify(state));
+      localStorage.setItem('dmo_share_v4', JSON.stringify(state));
     } catch {
       document.querySelector('#selection span').textContent = 'Výběr do zavření';
     }
@@ -1051,7 +1174,7 @@ function openPanel(panel) {
 }
 
 function showSummary() {
-  const lines = ['Deník malých okamžiků'];
+  const lines = ['Deník malých okamžiků (120 x 155 mm)'];
   const recap = document.querySelector('#recap');
   recap.replaceChildren();
   recap.hidden = false;
@@ -1060,8 +1183,9 @@ function showSummary() {
   const hasSelection = Object.keys(state.votes).length || Object.keys(state.notes).length;
 
   if (hasSelection) {
+    const sectionTitles = {vnitrky: 'Vnitřky (12 variant)', vazby: 'Vazby'};
+
     for (const [section, items] of Object.entries(choices)) {
-      lines.push('', steps[section]);
       const rows = [];
 
       for (const [id, label] of Object.entries(items)) {
@@ -1074,11 +1198,11 @@ function showSummary() {
         rows.push(`${prefix}: ${label}${note ? ' - ' + note : ''}`);
       }
 
-      if (!rows.length) rows.push('Zatím bez výběru');
+      if (!rows.length) continue;
 
-      lines.push(...rows);
+      lines.push('', sectionTitles[section], ...rows);
       const heading = document.createElement('h4');
-      heading.textContent = steps[section];
+      heading.textContent = sectionTitles[section];
       recap.append(heading);
 
       for (const row of rows) {
@@ -1220,15 +1344,17 @@ window.addEventListener('popstate', event => {
 });
 
 window.addEventListener('hashchange', () => {
-  const [oldStep, oldGroup] = route.split('/');
+  const oldStep = route.split('/')[0];
+  const oldSub = route.split('/')[1];
   const slot = main.querySelector('#pair [aria-pressed=true]')?.dataset.side;
   renderPage();
 
-  if (slot && route.startsWith('vazby/srovnani/')) showSide(Number(slot));
+  if (slot && route.includes('/srovnani/')) showSide(Number(slot));
 
-  const [step, group] = route.split('/');
+  const newStep = route.split('/')[0];
+  const newSub = route.split('/')[1];
 
-  if (step !== oldStep || step === 'vazby' || group !== oldGroup && step === 'vnitrky') {
+  if (newStep !== oldStep || newSub !== oldSub) {
     window.scrollTo(0, 0);
   }
 });
