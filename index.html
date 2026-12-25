@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Deník malých okamžiků - návrhy vazeb a vnitřních sešitů</title>
+<meta name="description" content="Jeden obal na roky a uvnitř čtyři výměnné šité sešity. Srovnání pevných a gumičkových vazeb i návrhy vnitřků k výběru.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deník malých okamžiků - návrhy k výběru">
+<meta property="og:description" content="Pevné i gumičkové vazby na stejném světlém lnu, vnitřky všech čtyř sešitů a výběr favoritů přímo v mobilu.">
+<meta property="og:image" content="https://mini4824.github.io/denik-malych-okamziku/img/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F3EC;
+    --paper-soft: #EFE9DF;
+    --surface: #FCF9F4;
+    --line: #E3DBD0;
+    --ink: #2B2724;
+    --muted: #6E665E;
+    --berry: #B02E55;
+    --berry-soft: #F6E6EB;
+    --maybe: #8A6B3E;
+    --maybe-soft: #F5EFE3;
+    --serif: "Newsreader", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 100px;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  /* Sticky minimalist chapter nav */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(247, 243, 236, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topnav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topnav-inner::-webkit-scrollbar { display: none; }
+  .nav-link {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .nav-link:hover {
+    background: var(--paper-soft);
+    color: var(--ink);
+  }
+  .nav-pick-pill {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--berry);
+    background: var(--berry-soft);
+    color: var(--berry);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 36px 0 44px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 32px;
+    align-items: center;
+  }
+  @media (max-width: 820px) {
+    .hero { padding: 24px 0 34px; }
+    .hero-top { grid-template-columns: 1fr; gap: 22px; }
+  }
+  .hero-title-img {
+    width: min(320px, 78%);
+    height: auto;
+    display: block;
+    margin-bottom: 18px;
+  }
+  .hero-lead {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 300;
+    line-height: 1.48;
+    color: var(--ink);
+    margin: 0 0 14px;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+  .hero-tip {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    padding: 9px 12px;
+    background: var(--paper-soft);
+    border-radius: 8px;
+    display: inline-block;
+  }
+  .photo-btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: zoom-in;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    text-align: left;
+  }
+  .photo-btn img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius);
+    transition: transform 0.25s ease;
+  }
+  .photo-btn:hover img {
+    transform: scale(1.012);
+  }
+  .zoom-tag {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(34, 30, 27, 0.74);
+    color: #F7F3EC;
+    backdrop-filter: blur(4px);
+  }
+
+  /* 4 booklet anatomy strip */
+  .anatomy {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 720px) {
+    .anatomy { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  }
+  @media (max-width: 540px) {
+    .anatomy { grid-template-columns: 1fr; gap: 8px; }
+    .wrap { padding: 0 14px; }
+    .fab-bar { left: 10px; right: 10px; padding: 8px 10px 8px 14px; gap: 8px; }
+    .fab-count { font-size: 11.5px; }
+    .fab-open { font-size: 11.5px; padding: 8px 12px; }
+    .hero-tip { display: block; }
+  }
+  .anatomy-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease;
+  }
+  .anatomy-item:hover { border-color: var(--berry); }
+  .anatomy-item img {
+    width: 44px;
+    height: 62px;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(43, 39, 36, 0.10);
+    flex-shrink: 0;
+  }
+  .anatomy-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--berry);
+  }
+  .anatomy-name {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  .anatomy-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Chapters */
+  section.chapter {
+    padding: 48px 0 36px;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 640px) {
+    section.chapter { padding: 34px 0 26px; }
+  }
+  .ch-kicker {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--berry);
+    margin: 0 0 6px;
+  }
+  .ch-title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(26px, 4vw, 34px);
+    line-height: 1.18;
+    margin: 0 0 10px;
+  }
+  .ch-intro {
+    font-size: 15.5px;
+    color: var(--muted);
+    max-width: 68ch;
+    margin: 0 0 28px;
+  }
+
+  /* Binding cards (2-col on desktop, 1-col full-width on mobile) */
+  .binding-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+  @media (max-width: 780px) {
+    .binding-grid { grid-template-columns: 1fr; gap: 30px; }
+  }
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .item-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.25;
+  }
+  .item-code {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-right: 6px;
+  }
+  .item-desc {
+    margin: 0;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .pros-cons {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    color: var(--muted);
+    padding-left: 12px;
+    border-left: 2px solid var(--line);
+  }
+  .pros-cons b {
+    font-family: var(--mono);
+    font-weight: 400;
+    color: var(--ink);
+    margin-right: 4px;
+  }
+
+  /* Vote & note controls (16px font prevents iOS Safari zoom bug!) */
+  .vote-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+  .vote-btn {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .vote-btn.yes.active {
+    background: var(--berry);
+    border-color: var(--berry);
+    color: #fff;
+  }
+  .vote-btn.maybe.active {
+    background: var(--maybe-soft);
+    border-color: var(--maybe);
+    color: var(--maybe);
+  }
+  .note-field {
+    flex: 1;
+    min-width: 170px;
+    font-family: var(--sans);
+    font-size: 16px;
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .note-field:focus {
+    outline: none;
+    border-color: var(--berry);
+    background: #fff;
+  }
+
+  /* Interior style switcher */
+  .style-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 26px;
+    padding: 12px 14px;
+    background: var(--paper-soft);
+    border-radius: var(--radius);
+  }
+  .style-bar-label {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  .style-pill {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .style-pill.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #FCF9F4;
+  }
+
+  /* Booklet interior blocks */
+  .booklet-list {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+  }
+  .booklet-block {
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .booklet-block:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+  .booklet-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .booklet-head h3 {
+    font-family: var(--serif);
+    font-size: 25px;
+    font-weight: 300;
+    margin: 0;
+  }
+  .booklet-meta {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .booklet-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    margin: 14px 0;
+  }
+  @media (max-width: 780px) {
+    .booklet-gallery { grid-template-columns: 1fr; }
+  }
+  .spread-subgrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 480px) {
+    .spread-subgrid { grid-template-columns: 1fr; }
+  }
+  .spread-caption {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+  .style-vote-box {
+    margin-top: 26px;
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .style-vote-box h4 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0;
+  }
+
+  /* Materials grid */
+  .mood-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 18px;
+  }
+  @media (max-width: 820px) {
+    .mood-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .mood-grid { grid-template-columns: 1fr; }
+  }
+  .mood-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    margin: 8px 0 3px;
+  }
+  .mood-sub {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+
+  /* Collapsible archive */
+  details.archive {
+    margin-top: 32px;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+  details.archive summary {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--muted);
+    cursor: pointer;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+  }
+  details.archive summary::-webkit-details-marker { display: none; }
+  details.archive[open] summary { color: var(--ink); border-color: var(--ink); margin-bottom: 20px; }
+
+  /* Sticky bottom selection bar */
+  .fab-bar {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    max-width: 680px;
+    margin: 0 auto;
+    background: rgba(43, 39, 36, 0.94);
+    color: #FCF9F4;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 999px;
+    padding: 10px 12px 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 14px 36px rgba(24, 20, 18, 0.28);
+    z-index: 40;
+  }
+  .fab-count {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .fab-open {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: none;
+    background: var(--berry);
+    color: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* Summary Drawer / Modal */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 20, 18, 0.56);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 80;
+    padding: 16px;
+  }
+  .drawer-backdrop.open { display: flex; }
+  .drawer {
+    background: var(--surface);
+    color: var(--ink);
+    width: 100%;
+    max-width: 600px;
+    max-height: 86vh;
+    overflow-y: auto;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+  .drawer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .drawer-head h3 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 400;
+    margin: 0;
+  }
+  .drawer-close {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .summary-box {
+    width: 100%;
+    min-height: 140px;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.45;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    resize: vertical;
+  }
+  .drawer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .act-primary {
+    flex: 1;
+    min-width: 150px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: none;
+    background: var(--berry);
+    color: #fff;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+  }
+  .act-sec {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .copy-status {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--berry);
+    margin-top: 8px;
+    min-height: 18px;
+  }
+
+  /* TRUE FULLSCREEN PINCH-TO-ZOOM LIGHTBOX (iPhone Safari + Desktop) */
+  .lb {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: #141210;
+    display: none;
+    flex-direction: column;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .lb.open { display: flex; }
+  .lb-top {
+    position: relative;
+    z-index: 5;
+    padding: max(12px, env(safe-area-inset-top)) 16px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: #F4EFE6;
+    background: linear-gradient(to bottom, rgba(20, 18, 16, 0.88), rgba(20, 18, 16, 0));
+  }
+  .lb-counter {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: rgba(244, 239, 230, 0.78);
+  }
+  .lb-top-btns {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .lb-btn {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(244, 239, 230, 0.24);
+    background: rgba(255, 255, 255, 0.08);
+    color: #F4EFE6;
+    cursor: pointer;
+  }
+  .lb-btn.active {
+    background: var(--berry);
+    border-color: var(--berry);
+    color: #fff;
+  }
+  .lb-stage {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+  }
+  .lb-stage img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transform-origin: center center;
+    will-change: transform;
+    pointer-events: none;
+    display: block;
+  }
+  .lb-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 6;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(244, 239, 230, 0.25);
+    background: rgba(20, 18, 16, 0.65);
+    color: #F4EFE6;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lb-arrow.prev { left: 14px; }
+  .lb-arrow.next { right: 14px; }
+  @media (max-width: 640px) {
+    .lb-arrow { display: none; }
+  }
+  .lb-bottom {
+    position: relative;
+    z-index: 5;
+    padding: 10px 18px max(16px, env(safe-area-inset-bottom));
+    color: #F4EFE6;
+    background: linear-gradient(to top, rgba(20, 18, 16, 0.90), rgba(20, 18, 16, 0));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .lb-cap {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .lb-cap small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: rgba(244, 239, 230, 0.66);
+    margin-top: 2px;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="nav-link" href="#pevne">Pevné vazby</a>
+    <a class="nav-link" href="#gumickove">Gumičkové vazby</a>
+    <a class="nav-link" href="#vnitrky">Vnitřky sešitů</a>
+    <a class="nav-link" href="#materialy">Materiály</a>
+    <button class="nav-pick-pill" id="nav-pick-btn" type="button">Můj výběr (0)</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <img class="hero-title-img" src="img/miska-titulek.png" alt="Deník malých okamžiků">
+        <p class="hero-lead">Jeden obal na roky a uvnitř čtyři tenké šité sešity, které vyměníte každý zvlášť, kdykoliv se zaplní.</p>
+        <p class="hero-sub">Všechny návrhy vazeb jsou na stejném světlém lnu a dubovém stole, abyste viděli čistě rozdíl v otevírání a výměně sešitů. Níže pak najdete návrhy vnitřních stránek ve dvou stylech.</p>
+        <div class="hero-tip">Tip: každou fotku zvětšíte kliknutím přes celou obrazovku (na mobilu přiblížíte dvěma prsty).</div>
+      </div>
+      <div>
+        <button class="photo-btn" type="button" data-zoom-key="hero" data-zoom-title="Deník malých okamžiků - jeden obal a čtyři výměnné sešity" data-zoom-sub="Přírodní světlý len s ručním rukopisem a 4 šité pastelové sešity uvnitř">
+          <img src="img/thumbs/hero.webp" alt="Deník malých okamžiků na dubovém stole">
+          <span class="zoom-tag">Zvětšit</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="anatomy">
+      <a class="anatomy-item" href="#sesit-01">
+        <img src="img/thumbs/cov01.webp" alt="Sešit 01">
+        <div>
+          <div class="anatomy-num">01</div>
+          <div class="anatomy-name">deník malých okamžiků</div>
+          <div class="anatomy-sub">zápisy a pastelové myšlenky</div>
+        </div>
+      </a>
+      <a class="anatomy-item" href="#sesit-02">
+        <img src="img/thumbs/cov02.webp" alt="Sešit 02">
+        <div>
+          <div class="anatomy-num">02</div>
+          <div class="anatomy-name">úkolovník</div>
+          <div class="anatomy-sub">priority a kolečka</div>
+        </div>
+      </a>
+      <a class="anatomy-item" href="#sesit-03">
+        <img src="img/thumbs/cov03.webp" alt="Sešit 03">
+        <div>
+          <div class="anatomy-num">03</div>
+          <div class="anatomy-name">nedatovaný diář</div>
+          <div class="anatomy-sub">měsíc + volné chlívečky</div>
+        </div>
+      </a>
+      <a class="anatomy-item" href="#sesit-04">
+        <img src="img/thumbs/cov04.webp" alt="Sešit 04">
+        <div>
+          <div class="anatomy-num">04</div>
+          <div class="anatomy-name">volný sešit</div>
+          <div class="anatomy-sub">obsah, tečky, linky, čisto</div>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <!-- 1. PEVNÉ VAZBY -->
+  <section class="chapter" id="pevne">
+    <div class="ch-kicker">01 / Pevné vazby</div>
+    <h2 class="ch-title">Pevné knihařské desky</h2>
+    <p class="ch-intro">Drží tvar jako klasická kniha, takže se do nich pohodlně píše i na klíně nebo večer v posteli. Vlevo vidíte zavřený deník, vpravo jeho otevřenou mechaniku.</p>
+    <div class="binding-grid" id="grid-pevne"></div>
+  </section>
+
+  <!-- 2. GUMIČKOVÉ A MĚKKÉ VAZBY -->
+  <section class="chapter" id="gumickove">
+    <div class="ch-kicker">02 / Gumičkové a měkké vazby</div>
+    <h2 class="ch-title">Lehké ohebné obaly</h2>
+    <p class="ch-intro">Tenčí, měkčí v ruce a lehčí do kabelky. Navrhli jsme čtyři cesty, které řeší slabiny běžných gumičkových obalů: ploché pruženky místo kulatých šňůr, skryté napínání a čisté zavírání mimo rukopis.</p>
+    <div class="binding-grid" id="grid-gumickove"></div>
+  </section>
+
+  <!-- 3. VNITŘKY VŠECH 4 SEŠITŮ -->
+  <section class="chapter" id="vnitrky">
+    <div class="ch-kicker">03 / Vnitřky čtyř sešitů</div>
+    <h2 class="ch-title">Jak vypadají stránky uvnitř</h2>
+    <p class="ch-intro">Všechny čtyři sešity sdílí jednotný klidný rytmus řádků a zrcadlené okraje pro pohodlné psaní až ke hřbetu. Přepínejte mezi dvěma grafickými směry a zvětšete si každý detail.</p>
+
+    <div class="style-bar">
+      <span class="style-bar-label">Grafický styl vnitřků:</span>
+      <button type="button" class="style-pill active" data-style="a">Styl A: Poetický editorial</button>
+      <button type="button" class="style-pill" data-style="b">Styl B: Japonský klid</button>
+    </div>
+
+    <div class="booklet-list">
+      <!-- Sešit 01 -->
+      <article class="booklet-block" id="sesit-01">
+        <div class="booklet-head">
+          <h3>01 / Deník malých okamžiků</h3>
+          <span class="booklet-meta">64 stran, 3 vložené pastelové listy</span>
+        </div>
+        <p class="item-desc">Volný rytmus zápisů bez tlaku na každý den. U každého bloku jen zakroužkujete den v týdnu a dopíšete datum. Vložené pastelové listy (starorůžová, šalvějová, světle modrá) nesou na líci krátkou myšlenku a na rubu jemné rožky na vlepení fotky z Instaxu nebo lístku.</p>
+        <div class="booklet-gallery">
+          <div>
+            <button class="photo-btn" type="button" data-zoom-key="i01" data-zoom-title="Sešit 01 - Deník malých okamžiků (3D na stole)" data-zoom-sub="Zápisový list a vložený starorůžový pastelový list s jemným šitím nití">
+              <img src="img/thumbs/i01.webp" alt="Sešit 01 na dubovém stole" loading="lazy">
+              <span class="zoom-tag">Zvětšit</span>
+            </button>
+            <div class="spread-caption">Otevřený sešit na stole</div>
+          </div>
+          <div class="spread-subgrid style-a-only">
+            <div>
+              <button class="photo-btn" type="button" data-zoom-key="a_01_ruze" data-zoom-title="01 Styl A - Starorůžová myšlenka" data-zoom-sub="Asymetrická knižní sazba bez ozdobných linek">
+                <img src="img/thumbs/a_01_ruze.webp" alt="Starorůžový pastelový list" loading="lazy">
+                <span class="zoom-tag">Zvětšit</span>
+              </button>
+              <div class="spread-caption">Zápis + starorůžová myšlenka</div>
+            </div>
+            <div>
+              <button class="photo-btn" type="button" data-zoom-key="a_01_salvej" data-zoom-title="01 Styl A - Šalvějová + rub na fotku nebo lístek" data-zoom-sub="Rub pastelového listu s jemnými rožky pro Instax Mini">
+                <img src="img/thumbs/a_01_salvej.webp" alt="Šalvějový pastelový list a rub na fotku" loading="lazy">
+                <span class="zoom-tag">Zvětšit</span>
+              </button>
+              <div class="spread-caption">Šalvějová + rub na fotku/lístek</div>
+            </div>
+            <div>
+              <button class="photo-btn" type="button" data-zoom-key="a_01_modra" data-zoom-title="01 Styl A - Světle modrá myšlenka" data-zoom-sub="Vložený modrý list z barveného papíru">
+                <img src="img/thumbs/a_01_modra.webp" alt="Modrý pastelový list" loading="lazy">
+                <span class="zoom-tag">Zvětšit</span>
+              </button>
+              <div class="spread-caption">Zápis + světle modrá myšlenka</div>
+            </div>
+            <div>
+              <button class="photo-btn" type="button" data-zoom-key="a_01_cisty" data-zoom-title="01 Styl A - Čistá dvoustrana záznamů" data-zoom-sub="Dva volné bloky na stránku, 8 řádků s roztečí 7,2 mm">
+                <img src="img/thumbs/a_01_cisty.webp" alt="Čistá dvoustrana deníku" loading="lazy">
+                <span class="zoom-tag">Zvětšit</span>
+              </button>
+              <div class="spread-caption">Čistá dvoustrana k psaní</div>
+            </div>
+          </div>
+          <div class="spread-subgrid style-b-only hidden">
+            <div style="grid-column: 1 / -1;">
+              <button class="photo-btn" type="button" data-zoom-key="b_01" data-zoom-title="01 Styl B - Japonský klid (3 pohyblivé kotvy)" data-zoom-sub="18 plynulých řádků se 3 jemnými křížky na okraji a čistou sazbou v JetBrains Mono">
+                <img src="img/thumbs/b_01.webp" alt="Sešit 01 Japonský klid" loading="lazy">
+                <span class="zoom-tag">Zvětšit</span>
+              </button>
+              <div class="spread-caption">Styl B: 3 nenápadné kotvy pro krátký i dlouhý zápis + čistá sazba myšlenky</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sešit 02 -->
+      <article class="booklet-block" id="sesit-02">
+        <div class="booklet-head">
+          <h3>02 / Úkolovník</h3>
+          <span class="booklet-meta">48 stran, 16 řádků na stránku</span>
+        </div>
+        <p class="item-desc">Tři nejdůležitější úkoly nahoře v jemném zvýrazněném pruhu a pod nimi klidný seznam. Tenká kolečka s tečkou uprostřed na odfajfkování, přesunutí nebo škrtnutí a na pravém okraji jemná ryska na čas nebo den.</p>
+        <div class="booklet-gallery">
+          <div>
+            <button class="photo-btn" type="button" data-zoom-key="i02" data-zoom-title="Sešit 02 - Úkolovník (3D na stole)" data-zoom-sub="Tři priority nahoře a 16 stejně zarovnaných řádků na obou stranách">
+              <img src="img/thumbs/i02.webp" alt="Úkolovník na stole" loading="lazy">
+              <span class="zoom-tag">Zvětšit</span>
+            </button>
+            <div class="spread-caption">Otevřený úkolovník na stole</div>
+          </div>
+          <div>
+            <div class="style-a-only">
+              <button class="photo-btn" type="button" data-zoom-key="a_02" data-zoom-title="02 Styl A - Poetický editorial (Top 3 + 13 řádků)" data-zoom-sub="Ztišený pruh 'na čem záleží nejvíc' s malinovými kolečky">
+                <img src="img/thumbs/a_02.webp" alt="Úkolovník Styl A" loading="lazy">
+                <span class="zoom-tag">Zvětšit</span>
+              </button>
+              <div class="spread-caption">Styl A: jemný pruh tří priorit + 16 zarovnaných řádků</div>
+            </div>
+            <div class="style-b-only hidden">
+              <button class="photo-btn" type="button" data-zoom-key="b_02" data-zoom-title="02 Styl B - Japonský klid (čísla 01-03 + svislá linka)" data-zoom-sub="Architektonický rastr s odděleným levým sloupcem">
+                <img src="img/thumbs/b_02.webp" alt="Úkolovník Styl B" loading="lazy">
+                <span class="zoom-tag">Zvětšit</span>
+              </button>
+              <div class="spread-caption">Styl B: číslované 01 až 03 + čistý levý sloupec</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sešit 03 -->
+      <article class="booklet-block" id="sesit-03">
+        <div class="booklet-head">
+          <h3>03 / Nedatovaný měsíční diář</h3>
+          <span class="booklet-meta">56 stran, 12 měsíců + za každým volná dvoustrana</span>
+        </div>
+        <p class="item-desc">Celý měsíc na jedné dvoustraně bez roku se šesti řádky týdnů (vejde se každý 31denní měsíc). Vlevo pondělí až čtvrtek, vpravo pátek, barevně odlišený víkend a sloupec na poznámky. Hned za každým měsícem je čistá dvoustrana bez předpisu ve dvou variantách k výběru: přesné křížkové chlívečky 1:1 ke kalendáři, nebo 12 velkorysých karet.</p>
+        <div class="booklet-gallery">
+          <div>
+            <button class="photo-btn" type="button" data-zoom-key="i03" data-zoom-title="Sešit 03 - Nedatovaný diář a navazující volná dvoustrana (3D)" data-zoom-sub="Otevřená vzdušná mřížka bez těžkých rámečků">
+              <img src="img/thumbs/i03.webp" alt="Nedatovaný diář na stole" loading="lazy">
+              <span class="zoom-tag">Zvětšit</span>
+            </button>
+            <div class="spread-caption">Měsíční přehled a navazující volná dvoustrana</div>
+          </div>
+          <div class="spread-subgrid">
+            <div class="style-a-only" style="grid-column: 1 / -1;">
+              <button class="photo-btn" type="button" data-zoom-key="a_03_mesic" data-zoom-title="03 Styl A - Otevřená mřížka měsíce bez roku" data-zoom-sub="Po-Čt vlevo, Pá-Ne a 'těším se / poznámky' vpravo">
+                <img src="img/thumbs/a_03_mesic.webp" alt="Diář Styl A měsíc" loading="lazy">
+                <span class="zoom-tag">Zvětšit</span>
+              </button>
+              <div class="spread-caption">Styl A: otevřená měsíční mřížka (6 týdnů)</div>
+            </div>
+            <div class="style-b-only hidden" style="grid-column: 1 / -1;">
+              <button class="photo-btn" type="button" data-zoom-key="b_03" data-zoom-title="03 Styl B - Japonský křížkový kalendář" data-zoom-sub="Velké tenké číslo měsíce a jemné křížky místo čar">
+                <img src="img/thumbs/b_03.webp" alt="Diář Styl B měsíc" loading="lazy">
+                <span class="zoom-tag">Zvětšit</span>
+              </button>
+              <div class="spread-caption">Styl B: velké číslo měsíce a křížkový rastr</div>
+            </div>
+            <div>
+              <button class="photo-btn" type="button" data-zoom-key="a_03_chlivecky" data-zoom-title="03 Navazující dvoustrana - Varianta 1: Chlívečky 1:1" data-zoom-sub="Přesně kopíruje polohu dnů z předchozího měsíce, bez jakéhokoliv textu">
+                <img src="img/thumbs/a_03_chlivecky.webp" alt="Chlívečky 1:1" loading="lazy">
+                <span class="zoom-tag">Zvětšit</span>
+              </button>
+              <div class="spread-caption">Za měsícem: chlívečky 1:1 (pro všech 31 dnů)</div>
+            </div>
+            <div>
+              <button class="photo-btn" type="button" data-zoom-key="a_03_bento" data-zoom-title="03 Navazující dvoustrana - Varianta 2: 12 velkých karet" data-zoom-sub="Šest prostorných polí na každé straně pro větší seznamy nebo poznámky">
+                <img src="img/thumbs/a_03_bento.webp" alt="12 velkých karet" loading="lazy">
+                <span class="zoom-tag">Zvětšit</span>
+              </button>
+              <div class="spread-caption">Za měsícem: 12 velkorysých karet</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sešit 04 -->
+      <article class="booklet-block" id="sesit-04">
+        <div class="booklet-head">
+          <h3>04 / Volný sešit</h3>
+          <span class="booklet-meta">48 stran, číslované rohy, obsah + linky + tečky + čisto</span>
+        </div>
+        <p class="item-desc">Na první straně tichý obsah na 16 položek, potom tři promyšlené části: jemné linky, přesný tečkovaný rastr (každá druhá řada teček lícující s linkou na protější straně) a úplně čistý prostor na skici nebo lepení.</p>
+        <div class="booklet-gallery">
+          <div>
+            <button class="photo-btn" type="button" data-zoom-key="i04" data-zoom-title="Sešit 04 - Volný sešit (3D na stole)" data-zoom-sub="Tečkovaný rastr 3,6 mm přesně navazující na linky 7,2 mm">
+              <img src="img/thumbs/i04.webp" alt="Volný sešit na stole" loading="lazy">
+              <span class="zoom-tag">Zvětšit</span>
+            </button>
+            <div class="spread-caption">Otevřený volný sešit na stole</div>
+          </div>
+          <div class="spread-subgrid">
+            <div class="style-a-only">
+              <button class="photo-btn" type="button" data-zoom-key="a_04_tecky" data-zoom-title="04 Styl A - Tečky a navazující linky" data-zoom-sub="Jemný rastr 3,6 mm vlevo a linky 7,2 mm vpravo">
+                <img src="img/thumbs/a_04_tecky.webp" alt="Tečky a linky" loading="lazy">
+                <span class="zoom-tag">Zvětšit</span>
+              </button>
+              <div class="spread-caption">Tečky + navazující linky</div>
+            </div>
+            <div class="style-b-only hidden">
+              <button class="photo-btn" type="button" data-zoom-key="b_04" data-zoom-title="04 Styl B - Celá tečkovaná dvoustrana" data-zoom-sub="Čistý 3,6mm rastr přes obě strany">
+                <img src="img/thumbs/b_04.webp" alt="Celá tečkovaná dvoustrana" loading="lazy">
+                <span class="zoom-tag">Zvětšit</span>
+              </button>
+              <div class="spread-caption">Styl B: celá tečkovaná dvoustrana</div>
+            </div>
+            <div>
+              <button class="photo-btn" type="button" data-zoom-key="a_04_obsah" data-zoom-title="04 Obsah a úplně čistá stránka" data-zoom-sub="Strana 01 na vlastní rejstřík a zcela prázdný krémový papír">
+                <img src="img/thumbs/a_04_obsah.webp" alt="Obsah a čistá strana" loading="lazy">
+                <span class="zoom-tag">Zvětšit</span>
+              </button>
+              <div class="spread-caption">Obsah (str. 01) + čistý papír</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="style-vote-box">
+      <h4>Který styl vnitřků a zadní dvoustrana diáře vám sedí víc?</h4>
+      <div class="vote-row" id="interior-votes"></div>
+    </div>
+  </section>
+
+  <!-- 4. MATERIÁLY A BAREVNÉ NÁLADY -->
+  <section class="chapter" id="materialy">
+    <div class="ch-kicker">04 / Materiály, barvy a dárkový set</div>
+    <h2 class="ch-title">Jakou může mít obal náladu</h2>
+    <p class="ch-intro">Kromě světlého přírodního lnu jsme otestovali i barevná plátna, kraft z Miščiny původní skici, měkkou kůži, mléčný obal a archivační kazetu na dopsané sešity okamžiků.</p>
+    <div class="mood-grid" id="grid-moods"></div>
+
+    <details class="archive">
+      <summary>Další dříve zkoušené mechaniky (klipy, magnet, ocelová lišta, šrouby, kroužky)</summary>
+      <div class="binding-grid" id="grid-archive"></div>
+    </details>
+  </section>
+</div>
+
+<!-- Floating bottom shortlist bar -->
+<div class="fab-bar">
+  <span class="fab-count" id="fab-count">Vybráno 0 položek</span>
+  <button class="fab-open" id="fab-open" type="button">Poslat výběr</button>
+</div>
+
+<!-- Summary & SMS Share Drawer -->
+<div class="drawer-backdrop" id="drawer-bg">
+  <div class="drawer" role="dialog" aria-modal="true" aria-label="Váš výběr">
+    <div class="drawer-head">
+      <h3>Váš výběr pro další krok</h3>
+      <button class="drawer-close" id="drawer-close" type="button">Zavřít</button>
+    </div>
+    <textarea class="summary-box" id="summary-text" readonly placeholder="Klikněte na 'Líbí se mi' nebo 'Možná' u vazeb, vnitřků nebo materiálů, které se vám líbí..."></textarea>
+    <div class="drawer-actions">
+      <a class="act-primary" id="sms-btn" href="#">Poslat v SMS</a>
+      <button class="act-sec" id="share-btn" type="button">Sdílet</button>
+      <button class="act-sec" id="copy-btn" type="button">Zkopírovat</button>
+      <button class="act-sec" id="reset-btn" type="button">Vymazat</button>
+    </div>
+    <div class="copy-status" id="copy-status"></div>
+  </div>
+</div>
+
+<!-- TRUE FULLSCREEN PINCH-TO-ZOOM LIGHTBOX -->
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <div class="lb-top">
+    <span class="lb-counter" id="lb-counter">1 / 1</span>
+    <div class="lb-top-btns">
+      <button type="button" class="lb-btn" id="lb-z1">1x</button>
+      <button type="button" class="lb-btn" id="lb-z2">2x</button>
+      <button type="button" class="lb-btn" id="lb-z3">3x</button>
+      <button type="button" class="lb-btn" id="lb-close">Zavřít</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lb-stage">
+    <button type="button" class="lb-arrow prev" id="lb-prev" aria-label="Předchozí">&#8249;</button>
+    <img id="lb-img" src="" alt="">
+    <button type="button" class="lb-arrow next" id="lb-next" aria-label="Další">&#8250;</button>
+  </div>
+  <div class="lb-bottom">
+    <div class="lb-cap" id="lb-cap"></div>
+    <button type="button" class="lb-btn" id="lb-like" style="display:none;">Líbí se mi</button>
+  </div>
+</div>
+
+<script>
+const PEVNE = [
+  {
+    id: 'P1', key: 'p1', name: 'Skrytá struna',
+    desc: 'Klasická pevná kniha z čistého lnu, zvenku bez jediného očka nebo gumičky. Uvnitř dutého hřbetu sedí vyjímatelná lněná lišta se čtyřmi plochými strunami a přes ořízku zapadá tenká magnetická klopička.',
+    pro: 'Působí jako poctivá kniha, drží tvar i při psaní na klíně, vnitřní lištu lze po letech vyměnit.',
+    con: 'Malinko silnější hřbet než u měkké gumičkové varianty.'
+  },
+  {
+    id: 'P2', key: 'p2', name: 'Křídlo (čtyři předsádky)',
+    desc: 'Čisté knihařské řemeslo úplně bez gumiček a bez kovu. Uvnitř desek je otočný pevný lněný list, který tvoří čtyři kapsy. Každý sešit se zasune jen jednou obálkou a leží naplocho na pevné ploše.',
+    pro: 'Uprostřed sešitu nic nepřekáží, žádná pruženka se nevytahá, pastelové hrany fungují jako rozřazovače.',
+    con: 'Vyšší celková tloušťka díky čtyřem kapsám.'
+  },
+  {
+    id: 'P3', key: 'p3', name: 'Okno ve hřbetu',
+    desc: 'Stejná chytrá pevná konstrukce se skrytou lištou jako u Skryté struny, ale ve hřbetu je čistý knihařský výsek, kterým prosvítají barevné nití šité hřbety všech čtyř sešitů.',
+    pro: 'Hned z poličky poznáte charakter deníku, zachovává pohodlí skryté lišty bez šroubů.',
+    con: 'Výsek ve hřbetu vyžaduje precizní ruční potahování v knihařství.'
+  },
+  {
+    id: 'P4', key: 'p4', name: 'Zapuštěné mosazné tyčky',
+    desc: 'Čtyři ultratenké 1,5mm mosazné tyčky s plochými hlavičkami zapuštěnými přímo v hřbetu. Nevyčnívají dolů, takže deník stojí rovně na poličce a neškrábe kabelku.',
+    pro: 'Šperkový knihařský detail, který se nikdy nevytahá a nikdo jiný ho nedělá.',
+    con: 'Vyšší nárok na přesnost kovových dílů a zajištění tyček proti vyklouznutí.'
+  }
+];
+
+const GUMICKOVE = [
+  {
+    id: 'G1', key: 'g1', name: 'Čtyři malinové struny v drážce',
+    desc: 'Ohebný lněný obal se čtyřmi plochými saténovými pruženkami v malinové barvě Miščina rukopisu. Pruženky sedí v lisovaných drážkách přes celý hřbet, zavírání je čistá svislá gumička na pravém okraji.',
+    pro: 'Gumička se stává vědomou ozdobou, plochý profil nedělá hrbol uvnitř sešitu, jednoduchá výroba.',
+    con: 'Pruženky jsou viditelné zvenku na hřbetu a po letech používání je třeba je vyměnit.'
+  },
+  {
+    id: 'G2', key: 'g2', name: 'Skryté napínání se stuhou',
+    desc: 'Zvenku naprosto hladký měkký len bez jakýchkoliv gumiček. Středem každého sešitu vede hladká tenká pastelová stuha, která dole zapadá štěrbinou do dutého hřbetu ke skryté pružence.',
+    pro: 'Hladký měkký hřbet zvenku i tenká stuha bez hrbolu uvnitř, barvy stuh odlišují sešity.',
+    con: 'Složitější ušití dutého hřbetu se štěrbinami oproti klasickým gumičkám.'
+  },
+  {
+    id: 'G3', key: 'g3', name: 'Hybrid: zapuštěné kapsy a dvě struny',
+    desc: 'Krajní sešity drží v zapuštěných rohových kapsách jen jednou deskou (takže se otevírají naplocho bez vystouplého švu) a dva prostřední sešity sedí na tenkých plochých strunách.',
+    pro: 'Nulový přesah ořízky, nejjednodušší a nejdostupnější výroba v českém knihařství.',
+    con: 'Když s sebou vezmete jen dva sešity, zůstanou uvnitř dvě prázdné struny.'
+  },
+  {
+    id: 'G4', key: 'g4', name: 'Měkký obal s krátkou klopičkou a stuhou',
+    desc: 'Ohebný obal s krátkou chránící klopičkou jen přes ořízku (ne obří třetí deska) a jemnou tkanou stuhou na zavření mimo rukopis. Po otevření na stole leží klopička klidně naplocho.',
+    pro: 'Chrání hrany stránek v kabelce, žádný tvrdý korálek pod rukou při psaní.',
+    con: 'Při otevření zabere na stole zhruba o 3 cm víc do šířky.'
+  }
+];
+
+const INTERIOR_CHOICES = [
+  {id: 'INT_A', label: 'Vnitřky: Styl A (Poetický editorial)'},
+  {id: 'INT_B', label: 'Vnitřky: Styl B (Japonský klid)'},
+  {id: 'DIAR_1', label: 'Diář za měsícem: Chlívečky 1:1'},
+  {id: 'DIAR_2', label: 'Diář za měsícem: 12 velkých karet'}
+];
+
+const MOODS = [
+  {id: 'M_LEN', key: 'hero', title: 'Ranní přírodní len', sub: 'Světlý len s malinovým rukopisem a 4 pastelovými sešity'},
+  {id: 'M_RUZE', key: 'm_ruze', title: 'Starorůžové plátno', sub: 'Matný starorůžový potah s krémovou ražbou'},
+  {id: 'M_SALVEJ', key: 'm_salvej', title: 'Šalvějová složka', sub: 'Tlumená zelená se slepotiskem a šňůrkou na knoflíky'},
+  {id: 'M_KRAFT', key: 'm_kraft', title: 'Kraft a karmín', sub: 'Omyvatelný kraft podle původní skici a barevné gumičky'},
+  {id: 'M_MODRY', key: 'm_modry', title: 'Modrý archív', sub: 'Poloplátěná vazba s bílým hřbetem a papírovou páskou'},
+  {id: 'M_KONAK', key: 'm_konak', title: 'Koňaková kůže', sub: 'Měkká třísločiněná kůže, která s časem získává patinu'},
+  {id: 'M_TERAKOTA', key: 'm_terakota', title: 'Terakotová kůže', sub: 'Teplý cihlový tón s krémovou ražbou a pastelovou ořízkou'},
+  {id: 'M_CERNY', key: 'm_cerny', title: 'Večerní minimal', sub: 'Matná černá kůže a jemná zlatá ražba'},
+  {id: 'M_MDE', key: 'm_mlecny', title: 'Mléčný poloprůhledný', sub: 'Moderní matný obal, skrz který prosvítají barvy sešitů'},
+  {id: 'M_ARCHIV', key: 'm_archiv', title: 'Archivační kazeta', sub: 'Sladěná krabička na ukládání dopsaných sešitů okamžiků'},
+  {id: 'M_VECER', key: 'm_vecer', title: 'Vínové plátno', sub: 'Hluboká vínová se zlatou ražbou a všemi 4 sešity'}
+];
+
+const ARCHIVE = [
+  {id: 'X_KLIPY', key: 'x_klipy', name: 'Kovové klipy ve hřbetu', desc: 'Rychlé vycvaknutí, ale drát uprostřed překáží ruce a zvětšuje hřbet.', pro: 'Výměna za 2 vteřiny.', con: 'Těžší a techničtější pocit uvnitř.'},
+  {id: 'X_MAGNET', key: 'x_magnet', name: 'Magnetický hřbet', desc: 'Nacvaknutí přes kovový hřbet každého sešitu.', pro: 'Čistý hřbet bez gumiček.', con: 'Drahé náhradní sešity a riziko sesunutí v kabelce.'},
+  {id: 'X_LISTA', key: 'x_lista', name: 'Ocelová pružinová lišta', desc: 'Extrémně tenké a ploché otevření na ocelových drážkách.', pro: 'Nejtenčí profil.', con: 'Speciální kovová mechanika a vlastní výroba hřbetů.'},
+  {id: 'X_SROUBY', key: 'x_srouby', name: 'Knihařské mosazné šrouby', desc: 'Otevřený hřbet stažený dvěma šrouby.', pro: 'Krásný archivní pohled z boku.', con: 'Při výměně jednoho sešitu se rozebírá celý komplet.'},
+  {id: 'X_KROUZKY', key: 'x_krouzky', name: 'Tenké kroužky 11 mm', desc: 'Srovnání s nejtenčí kroužkovou vazbou.', pro: 'Přehazování jednotlivých listů.', con: 'Nedá se vyjmout a archivovat celý šitý sešit.'}
+];
+
+let state = { votes: {}, notes: {} };
+try {
+  const saved = JSON.parse(localStorage.getItem('dmo_share_v2') || 'null');
+  if (saved && saved.votes) state = saved;
+} catch (e) {}
+
+// Decode shared picks from URL hash (#v=...) if present
+try {
+  if (location.hash.startsWith('#v=')) {
+    const raw = decodeURIComponent(location.hash.slice(3));
+    const parsed = JSON.parse(atob(raw));
+    if (parsed && parsed.votes) state = parsed;
+  }
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem('dmo_share_v2', JSON.stringify(state)); } catch (e) {}
+  updateCounters();
+}
+
+function allLabelsMap() {
+  const m = {};
+  PEVNE.forEach(x => m[x.id] = `${x.id} ${x.name} (pevná)`);
+  GUMICKOVE.forEach(x => m[x.id] = `${x.id} ${x.name} (gumičková)`);
+  INTERIOR_CHOICES.forEach(x => m[x.id] = x.label);
+  MOODS.forEach(x => m[x.id] = `Materiál: ${x.title}`);
+  ARCHIVE.forEach(x => m[x.id] = `${x.name} (archiv)`);
+  return m;
+}
+
+function buildBindingCard(item) {
+  const el = document.createElement('article');
+  el.className = 'item';
+  el.innerHTML = `
+    <button class="photo-btn" type="button" data-zoom-key="${item.key}" data-zoom-id="${item.id}" data-zoom-title="${item.id} - ${item.name}" data-zoom-sub="${item.desc}">
+      <img src="img/thumbs/${item.key}.webp" alt="${item.name}" loading="lazy">
+      <span class="zoom-tag">Zvětšit</span>
+    </button>
+    <div class="item-head">
+      <h3 class="item-title"><span class="item-code">${item.id}</span>${item.name}</h3>
+    </div>
+    <p class="item-desc">${item.desc}</p>
+    <div class="pros-cons">
+      <span><b>+</b> ${item.pro}</span>
+      <span><b>-</b> ${item.con}</span>
+    </div>
+    <div class="vote-row">
+      <button type="button" class="vote-btn yes" data-vid="${item.id}" data-val="yes">Líbí se mi</button>
+      <button type="button" class="vote-btn maybe" data-vid="${item.id}" data-val="maybe">Možná</button>
+      <input type="text" class="note-field" data-nid="${item.id}" placeholder="Poznámka...">
+    </div>
+  `;
+  return el;
+}
+
+function mountAll() {
+  const gP = document.getElementById('grid-pevne');
+  PEVNE.forEach(x => gP.appendChild(buildBindingCard(x)));
+
+  const gG = document.getElementById('grid-gumickove');
+  GUMICKOVE.forEach(x => gG.appendChild(buildBindingCard(x)));
+
+  const gA = document.getElementById('grid-archive');
+  ARCHIVE.forEach(x => gA.appendChild(buildBindingCard(x)));
+
+  const gM = document.getElementById('grid-moods');
+  MOODS.forEach(m => {
+    const el = document.createElement('article');
+    el.className = 'item';
+    el.innerHTML = `
+      <button class="photo-btn" type="button" data-zoom-key="${m.key}" data-zoom-id="${m.id}" data-zoom-title="${m.title}" data-zoom-sub="${m.sub}">
+        <img src="img/thumbs/${m.key}.webp" alt="${m.title}" loading="lazy">
+        <span class="zoom-tag">Zvětšit</span>
+      </button>
+      <div>
+        <h3 class="mood-title">${m.title}</h3>
+        <p class="mood-sub">${m.sub}</p>
+        <div class="vote-row">
+          <button type="button" class="vote-btn yes" data-vid="${m.id}" data-val="yes">Líbí se mi</button>
+          <button type="button" class="vote-btn maybe" data-vid="${m.id}" data-val="maybe">Možná</button>
+        </div>
+      </div>
+    `;
+    gM.appendChild(el);
+  });
+
+  const iv = document.getElementById('interior-votes');
+  INTERIOR_CHOICES.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'vote-btn yes';
+    b.dataset.vid = c.id;
+    b.dataset.val = 'yes';
+    b.textContent = c.label;
+    iv.appendChild(b);
+  });
+
+  syncControls();
+}
+
+function syncControls() {
+  document.querySelectorAll('.vote-btn').forEach(btn => {
+    const cur = state.votes[btn.dataset.vid];
+    btn.classList.toggle('active', cur === btn.dataset.val);
+  });
+  document.querySelectorAll('.note-field').forEach(inp => {
+    inp.value = state.notes[inp.dataset.nid] || '';
+  });
+  updateCounters();
+}
+
+function updateCounters() {
+  const count = Object.keys(state.votes).length;
+  document.getElementById('nav-pick-btn').textContent = `Můj výběr (${count})`;
+  document.getElementById('fab-count').textContent = count === 1 ? 'Vybrána 1 položka' : (count >= 2 && count <= 4 ? `Vybrány ${count} položky` : `Vybráno ${count} položek`);
+}
+
+document.addEventListener('click', (e) => {
+  const vbtn = e.target.closest('.vote-btn');
+  if (vbtn) {
+    const id = vbtn.dataset.vid;
+    const val = vbtn.dataset.val;
+    if (state.votes[id] === val) delete state.votes[id];
+    else state.votes[id] = val;
+    saveState();
+    syncControls();
+    return;
+  }
+  const pbtn = e.target.closest('.photo-btn');
+  if (pbtn) {
+    openLightboxFromButton(pbtn);
+    return;
+  }
+});
+
+document.addEventListener('input', (e) => {
+  if (e.target.matches('.note-field')) {
+    const id = e.target.dataset.nid;
+    const txt = e.target.value.trim();
+    if (txt) state.notes[id] = txt;
+    else delete state.notes[id];
+    saveState();
+  }
+});
+
+// Interior style switcher (A / B)
+document.querySelectorAll('.style-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.style-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    const isB = pill.dataset.style === 'b';
+    document.querySelectorAll('.style-a-only').forEach(el => el.classList.toggle('hidden', isB));
+    document.querySelectorAll('.style-b-only').forEach(el => el.classList.toggle('hidden', !isB));
+  });
+});
+
+// Summary drawer & SMS export
+function buildSharePayload() {
+  const labels = allLabelsMap();
+  const favs = [];
+  const maybes = [];
+  for (const [id, val] of Object.entries(state.votes)) {
+    const note = state.notes[id] ? ` (${state.notes[id]})` : '';
+    const line = `${labels[id] || id}${note}`;
+    if (val === 'yes') favs.push(line);
+    else maybes.push(line);
+  }
+  const lines = ['Deník malých okamžiků - můj výběr:'];
+  if (favs.length) lines.push('Líbí se mi: ' + favs.join(', '));
+  if (maybes.length) lines.push('Možná: ' + maybes.join(', '));
+  if (!favs.length && !maybes.length) return { text: '', url: location.href.split('#')[0] };
+
+  let shareUrl = location.href.split('#')[0];
+  try {
+    const encoded = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(state)))));
+    if (shareUrl.startsWith('http')) shareUrl += '#v=' + encoded;
+  } catch (e) {}
+  lines.push(shareUrl);
+  return { text: lines.join('\n'), url: shareUrl };
+}
+
+function openDrawer() {
+  const { text } = buildSharePayload();
+  const box = document.getElementById('summary-text');
+  box.value = text;
+  document.getElementById('copy-status').textContent = '';
+  const smsBtn = document.getElementById('sms-btn');
+  smsBtn.href = text ? `sms:&body=${encodeURIComponent(text)}` : '#';
+  document.getElementById('drawer-bg').classList.add('open');
+}
+
+document.getElementById('fab-open').addEventListener('click', openDrawer);
+document.getElementById('nav-pick-btn').addEventListener('click', openDrawer);
+document.getElementById('drawer-close').addEventListener('click', () => document.getElementById('drawer-bg').classList.remove('open'));
+document.getElementById('drawer-bg').addEventListener('click', (e) => {
+  if (e.target.id === 'drawer-bg') document.getElementById('drawer-bg').classList.remove('open');
+});
+
+document.getElementById('share-btn').addEventListener('click', async () => {
+  const { text } = buildSharePayload();
+  if (!text) return;
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Deník malých okamžiků - výběr', text }); return; } catch (e) {}
+  }
+  copySummary();
+});
+
+function copySummary() {
+  const box = document.getElementById('summary-text');
+  const status = document.getElementById('copy-status');
+  if (!box.value) { status.textContent = 'Nejdřív vyberte aspoň jednu položku.'; return; }
+  box.focus({ preventScroll: true });
+  box.select();
+  box.setSelectionRange(0, box.value.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  if (ok) {
+    status.textContent = 'Výběr je zkopírovaný, stačí vložit do SMS.';
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(box.value).then(() => {
+      status.textContent = 'Výběr je zkopírovaný, stačí vložit do SMS.';
+    }).catch(() => {
+      status.textContent = 'Označte text výše a zkopírujte ho ručně.';
+    });
+  } else {
+    status.textContent = 'Označte text výše a zkopírujte ho ručně.';
+  }
+}
+document.getElementById('copy-btn').addEventListener('click', copySummary);
+
+document.getElementById('reset-btn').addEventListener('click', () => {
+  state = { votes: {}, notes: {} };
+  saveState();
+  syncControls();
+  document.getElementById('summary-text').value = '';
+  document.getElementById('copy-status').textContent = 'Výběr vymazán.';
+});
+
+/* ================= TRUE FULLSCREEN PINCH-TO-ZOOM LIGHTBOX ================= */
+const lb = document.getElementById('lb');
+const lbStage = document.getElementById('lb-stage');
+const lbImg = document.getElementById('lb-img');
+const lbCounter = document.getElementById('lb-counter');
+const lbCap = document.getElementById('lb-cap');
+const lbLike = document.getElementById('lb-like');
+
+let lbItems = [];
+let lbIdx = 0;
+let scale = 1, tx = 0, ty = 0;
+let pointers = new Map();
+let pinchStartDist = 0, pinchStartScale = 1;
+let dragStart = null, swipeStart = null, lastTap = 0;
+
+function collectVisiblePhotos() {
+  return Array.from(document.querySelectorAll('.photo-btn')).filter(b => b.offsetParent !== null).map(b => ({
+    key: b.dataset.zoomKey,
+    id: b.dataset.zoomId || '',
+    title: b.dataset.zoomTitle || '',
+    sub: b.dataset.zoomSub || ''
+  }));
+}
+
+function applyLbTransform(animate) {
+  const maxX = (lbStage.clientWidth * Math.max(0, scale - 1)) / 2 + 40;
+  const maxY = (lbStage.clientHeight * Math.max(0, scale - 1)) / 2 + 40;
+  if (scale <= 1.02) { scale = 1; tx = 0; ty = 0; }
+  else {
+    tx = Math.max(-maxX, Math.min(maxX, tx));
+    ty = Math.max(-maxY, Math.min(maxY, ty));
+  }
+  lbImg.style.transition = animate ? 'transform 0.16s ease-out' : 'none';
+  lbImg.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+  document.getElementById('lb-z1').classList.toggle('active', scale < 1.5);
+  document.getElementById('lb-z2').classList.toggle('active', scale >= 1.5 && scale < 2.5);
+  document.getElementById('lb-z3').classList.toggle('active', scale >= 2.5);
+}
+
+function renderLbSlide() {
+  const item = lbItems[lbIdx];
+  scale = 1; tx = 0; ty = 0;
+  applyLbTransform(false);
+  lbImg.src = `img/full/${item.key}.webp`;
+  lbImg.alt = item.title;
+  lbCounter.textContent = `${lbIdx + 1} / ${lbItems.length}`;
+  lbCap.innerHTML = `${item.title}<small>${item.sub}</small>`;
+  if (item.id) {
+    lbLike.style.display = 'inline-block';
+    const liked = state.votes[item.id] === 'yes';
+    lbLike.classList.toggle('active', liked);
+    lbLike.textContent = liked ? 'Vybráno' : 'Líbí se mi';
+  } else {
+    lbLike.style.display = 'none';
+  }
+}
+
+function openLightboxFromButton(btn) {
+  lbItems = collectVisiblePhotos();
+  lbIdx = Math.max(0, lbItems.findIndex(x => x.key === btn.dataset.zoomKey));
+  renderLbSlide();
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  try { history.pushState({ lb: true }, ''); } catch (e) {}
+}
+
+function closeLightbox(fromPop) {
+  if (!lb.classList.contains('open')) return;
+  lb.classList.remove('open');
+  document.body.style.overflow = '';
+  pointers.clear();
+  if (!fromPop && history.state && history.state.lb) {
+    try { history.back(); } catch (e) {}
+  }
+}
+
+window.addEventListener('popstate', () => {
+  if (lb.classList.contains('open')) closeLightbox(true);
+});
+
+document.getElementById('lb-close').addEventListener('click', () => closeLightbox(false));
+document.getElementById('lb-prev').addEventListener('click', () => { lbIdx = (lbIdx - 1 + lbItems.length) % lbItems.length; renderLbSlide(); });
+document.getElementById('lb-next').addEventListener('click', () => { lbIdx = (lbIdx + 1) % lbItems.length; renderLbSlide(); });
+document.getElementById('lb-z1').addEventListener('click', () => { scale = 1; tx = 0; ty = 0; applyLbTransform(true); });
+document.getElementById('lb-z2').addEventListener('click', () => { scale = 2.1; applyLbTransform(true); });
+document.getElementById('lb-z3').addEventListener('click', () => { scale = 3.2; applyLbTransform(true); });
+
+lbLike.addEventListener('click', () => {
+  const id = lbItems[lbIdx].id;
+  if (!id) return;
+  if (state.votes[id] === 'yes') delete state.votes[id];
+  else state.votes[id] = 'yes';
+  saveState();
+  syncControls();
+  renderLbSlide();
+});
+
+// Pointer pinch-zoom, double-tap, 1-finger pan, swipe left/right & swipe-down to close
+lbStage.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('.lb-arrow')) return;
+  lbStage.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+  if (pointers.size === 2) {
+    const pts = Array.from(pointers.values());
+    pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    pinchStartScale = scale;
+    dragStart = null;
+    swipeStart = null;
+  } else if (pointers.size === 1) {
+    const now = Date.now();
+    if (now - lastTap < 300) {
+      lastTap = 0;
+      if (scale > 1.2) { scale = 1; tx = 0; ty = 0; }
+      else {
+        const rect = lbStage.getBoundingClientRect();
+        scale = 2.4;
+        tx = -(e.clientX - (rect.left + rect.width / 2)) * 1.1;
+        ty = -(e.clientY - (rect.top + rect.height / 2)) * 1.1;
+      }
+      applyLbTransform(true);
+      return;
+    }
+    lastTap = now;
+    if (scale > 1.05) {
+      dragStart = { x: e.clientX - tx, y: e.clientY - ty };
+    } else {
+      swipeStart = { x: e.clientX, y: e.clientY };
+    }
+  }
+});
+
+lbStage.addEventListener('pointermove', (e) => {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+  if (pointers.size === 2) {
+    const pts = Array.from(pointers.values());
+    const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    if (pinchStartDist > 10) {
+      scale = Math.max(1, Math.min(4.5, pinchStartScale * (dist / pinchStartDist)));
+      applyLbTransform(false);
+    }
+  } else if (pointers.size === 1 && dragStart && scale > 1.05) {
+    tx = e.clientX - dragStart.x;
+    ty = e.clientY - dragStart.y;
+    applyLbTransform(false);
+  }
+});
+
+lbStage.addEventListener('pointerup', (e) => {
+  if (pointers.size === 1 && swipeStart && scale <= 1.05) {
+    const dx = e.clientX - swipeStart.x;
+    const dy = e.clientY - swipeStart.y;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      lbIdx = dx < 0 ? (lbIdx + 1) % lbItems.length : (lbIdx - 1 + lbItems.length) % lbItems.length;
+      renderLbSlide();
+    } else if (dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.4) {
+      closeLightbox(false);
+    }
+  }
+  pointers.delete(e.pointerId);
+  if (pointers.size === 0) { dragStart = null; swipeStart = null; }
+});
+
+lbStage.addEventListener('pointercancel', (e) => { pointers.delete(e.pointerId); });
+
+lbStage.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 1.18 : 0.85;
+  scale = Math.max(1, Math.min(4.5, scale * factor));
+  applyLbTransform(false);
+}, { passive: false });
+
+document.addEventListener('keydown', (e) => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox(false);
+  if (e.key === 'ArrowLeft') { lbIdx = (lbIdx - 1 + lbItems.length) % lbItems.length; renderLbSlide(); }
+  if (e.key === 'ArrowRight') { lbIdx = (lbIdx + 1) % lbItems.length; renderLbSlide(); }
+});
+
+mountAll();
+</script>
+</body>
+</html>
