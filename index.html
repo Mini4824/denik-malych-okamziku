@@ -91,7 +91,7 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
 #selection.filled #count { background: var(--berry); color: #FFFFFF; }
 .steps {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   position: sticky;
   top: 0;
   z-index: 2;
@@ -221,6 +221,40 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
   margin-top: 6px;
 }
 .production-box b { font-weight: 500; color: var(--ink); }
+.m04-spec {
+  margin-top: 38px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.m04-card {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 20px 22px;
+  background: var(--subtle);
+}
+.m04-card h3 {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 12px;
+}
+.m04-card p { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+.m04-card b { font-weight: 500; color: var(--ink); }
+.table-wrap { overflow-x: auto; margin-top: 10px; }
+.cost-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 440px; }
+.cost-table th, .cost-table td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.cost-table th { font-weight: 500; color: var(--ink); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+.cost-table td { color: var(--muted); }
+.cost-table tr.total td { color: var(--ink); font-weight: 500; border-top: 1px solid var(--line-strong); }
+@media (max-width: 820px) {
+  .m04-spec { grid-template-columns: 1fr; }
+}
 footer { margin-top: 44px; border-top: 1px solid var(--line); padding: 24px 0 48px; }
 #pending {
   position: fixed;
@@ -586,8 +620,17 @@ const books = {
 const styles = {a: 'Poetický editorial', b: 'Japonský klid'};
 const layouts = {chlivecky: 'Chlívečky 1:1', bento: '12 velkých karet'};
 
-const steps = {vazby: 'Vazby (mléčné)', vnitrky: 'Vnitřky'};
-const routes = {vazby: 'vazby/vse', vnitrky: 'vnitrky/01'};
+const m04Shots = [
+  {key: 'm04_01', title: '01 / Izometrický pohled', caption: 'Architektonický 3/4 pohled na tmavém olejovaném dubu: okno ve hřbetu, 4 pastelové šité hřbety, střídavá 3,8mm mosazná mikroočka a čistý mléčný obal.'},
+  {key: 'm04_02', title: '02 / Makro detail hřbetu a oček', caption: 'Pohled 1:1 na zkosenou hranu výsekového okna v 0,8mm Priplaku, barevné nitě sešitů, opletené pastelové gumičky a střídavě posunutá mikroočka.'},
+  {key: 'm04_03', title: '03 / Přední a zadní strana s ořízkou', caption: 'Vlevo líc s malinovým rukopisem a pastelovou ořízkou, vpravo čistý mléčný rub s modrým sešitem 04 a dvěma oválnými očky pro krémovou zavírací gumičku.'},
+  {key: 'm04_04', title: '04 / Otevřený při psaní (180 stupňů)', caption: 'Sešit 01 otevřený naplocho na lince a myšlence. Růžová gumička vede podél šití ve skladu a nepřekáží ruce.'},
+  {key: 'm04_05', title: '05 / Jak funguje výměna sešitu', caption: 'Sešit 02 úkolovník je vysunutý mimo deník, krémová gumička zůstává napnutá přes otevřené okno a zbylé tři sešity drží na svých místech.'},
+  {key: 'm04_06', title: '06 / Nízký boční pohled a tloušťka', caption: 'Celková tloušťka cca 20 mm. Gumičky zapadají do mělkých zářezů na hraně hřbetu, nic zespodu nevyčnívá a u sešitu 01 prosvítají 3 pastelové listy.'}
+];
+
+const steps = {m04: 'Detail M04', vazby: 'Vazby (10)', vnitrky: 'Vnitřky'};
+const routes = {m04: 'm04', vazby: 'vazby/vse', vnitrky: 'vnitrky/01'};
 const choices = {vazby: {}, vnitrky: {}};
 const photos = {};
 const main = document.querySelector('main');
@@ -608,6 +651,10 @@ for (const item of bindings) {
   item.id = item.key.toUpperCase();
   item.code = item.id;
   register('vazby', item.key, item.id, `${item.code} ${item.name}`);
+}
+
+for (const shot of m04Shots) {
+  photos[shot.key] = {key: shot.key, id: 'M04', label: `M04 - ${shot.title}`};
 }
 
 for (const [number, book] of Object.entries(books)) {
@@ -842,11 +889,63 @@ function showBook(number, style, variant) {
     </div>`;
 }
 
+function showM04Detail() {
+  gallery = m04Shots.map(shot => shot.key);
+  route = 'm04';
+  main.innerHTML = `
+    <div class="toolbar">
+      <h2>M04 - Okno ve hřbetu (detail a kalkulace)</h2>
+      ${link('vazby/vse', 'Všech 10 variant', false, 'pill')}
+    </div>
+    <p class="description" style="margin-bottom:24px; max-width:74ch;">Rozpracování favorita M04 na tmavém olejovaném dubu ze všech stran včetně izometrie, makra hřbetu a reálné výměny sešitu. Kliknutím na libovolnou fotku otevřete plné rozlišení 2560 px s přiblížením.</p>
+    <div class="grid bindings">
+      ${m04Shots.map(shot => `<article>
+        ${photo(shot.key)}
+        <div class="caption"><h3>${shot.title}</h3></div>
+        <p class="description">${shot.caption}</p>
+      </article>`).join('')}
+    </div>
+    <div class="m04-spec">
+      <section class="m04-card">
+        <h3>Jak funguje a co hlídat ve výrobě</h3>
+        <p><b>Princip výměny:</b> čtyři samostatné barevné pruženky (1,6 mm) vedou vnitřkem každého sešitu, nad a pod oknem procházejí mikroočky, přes mělký zářez na okraji se vracejí dovnitř a končí v mosazné koncovce. Při výměně sešitu jen rozevřete jeho střed, natáhnete příslušnou gumičku o ~5 mm a nasadíte nový sešit. Ostatní tři sešity zůstávají netknuté.</p>
+        <p><b>Konstrukce okna v 0,8mm PP:</b> hřbet má šířku ~20 mm, oválné okno ~14,4 x 116 mm nechává u obou rýhovaných ohybů pevný okraj ~2,8 až 3,5 mm. Vyžaduje teplé rýhování (nikdy naříznutí nožem), aby PP v ohybu nepraskal.</p>
+        <p><b>Klíčový detail kování:</b> běžná 7,5mm očka Waldes se při rozteči 4,4 mm vedle sebe nevejdou. Řešením jsou buď střídavě (cik-cak) posunutá 3,8mm kaletnická mikroočka (na fotkách výše), nebo jednodušší varianta bez oček s katalogovými gumičkami se závlačkami (SPRINTIS / Hasslers) orientovanými svisle.</p>
+        <p><b>Krycí přední list:</b> za přední mléčnou deskou je vložený čistý starorůžový předsádkový list, aby se tisk 1. sešitu nebil s Miščiným malinovým sítotiskem.</p>
+      </section>
+      <section class="m04-card">
+        <h3>Orientační výrobní cena v ČR (bez DPH / 1 ks)</h3>
+        <div class="table-wrap">
+          <table class="cost-table">
+            <thead>
+              <tr><th>Položka</th><th>100 ks</th><th>300 ks</th><th>500 ks</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Mléčný PP Priplak 0,8 mm + výsek + rýhování</td><td>55 Kč</td><td>32 Kč</td><td>24 Kč</td></tr>
+              <tr><td>1bar. malinový sítotisk na PP + příprava</td><td>34 Kč</td><td>18 Kč</td><td>13 Kč</td></tr>
+              <tr><td>5 gumiček (4 barvy + zavírací) + očka / závlačky</td><td>26 Kč</td><td>19 Kč</td><td>16 Kč</td></tr>
+              <tr><td>Ruční osazení oček / navlečení a kompletace</td><td>35 Kč</td><td>24 Kč</td><td>19 Kč</td></tr>
+              <tr class="total"><td>Samotný obal M04 (komplet)</td><td>150 Kč</td><td>93 Kč</td><td>72 Kč</td></tr>
+              <tr><td>4x šitý B6 sešit (100g krémový + 3 pastely + nit)</td><td>215 Kč</td><td>150 Kč</td><td>125 Kč</td></tr>
+              <tr><td>Krycí růžový list + jednoduchý přebal / sáček</td><td>15 Kč</td><td>12 Kč</td><td>10 Kč</td></tr>
+              <tr class="total"><td>Celý deník (obal M04 + 4 sešity)</td><td>380 Kč</td><td>255 Kč</td><td>207 Kč</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Jednorázové fixní náklady rozpočítané v tabulce: výseková forma ~3 500 Kč, sítotisková šablona ~900 Kč. Ceny jsou orientační odhady podle českých ceníků (SPRINTIS, tiskárny V1/Singer, výsek PP) před finální poptávkou.</p>
+        <p><b>Doporučená prodejní cena:</b> 790 až 890 Kč s DPH (náhradní jednotlivý sešit 129 až 149 Kč). Ekonomicky dává dobrý smysl série od 300 ks výš.</p>
+      </section>
+    </div>
+    <div style="margin-top:26px;">
+      ${controls('m04')}
+    </div>`;
+}
+
 function renderPage() {
   const [path, token] = location.hash.slice(1).replace(/^v=/, '?v=').split('?v=');
   const current = path.replace(/^sesit-/, 'vnitrky/');
   const [step, group, variant, detail] = current.split('/');
-  const section = Object.hasOwn(steps, step) ? step : 'vazby';
+  const section = Object.hasOwn(steps, step) ? step : 'm04';
 
   if (!state || shared !== token) {
     shared = token;
@@ -864,6 +963,8 @@ function renderPage() {
 
   if (comparing) {
     showComparison(pair);
+  } else if (section === 'm04') {
+    showM04Detail();
   } else if (section === 'vazby') {
     showBindings(Object.hasOwn(groups, group) ? group : 'vse');
   } else {
@@ -873,8 +974,9 @@ function renderPage() {
   routes[section] = route;
   document.querySelector('.steps').innerHTML = Object.entries(steps).map(([key, name], index) =>
     link(routes[key], `<span>${index + 1}.</span> ${name}`, key === section)).join('');
-  const footer = section === 'vazby' ? link(routes.vnitrky, 'Dál na vnitřky', false, 'pill') : link(routes.vazby, 'Zpět na vazby', false, 'pill');
-  document.querySelector('footer').innerHTML = footer + '<button class="primary" data-summary>Poslat výběr</button>';
+  const nextMap = {m04: ['vazby', 'Všech 10 vazeb'], vazby: ['vnitrky', 'Dál na vnitřky'], vnitrky: ['m04', 'Zpět na detail M04']};
+  const [nextKey, nextLabel] = nextMap[section];
+  document.querySelector('footer').innerHTML = link(routes[nextKey], nextLabel, false, 'pill') + '<button class="primary" data-summary>Poslat výběr</button>';
 
   for (const input of document.querySelectorAll('.note')) {
     input.value = state.notes[input.dataset.id] || '';
