@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Deník malých okamžiků - 120 x 155 mm</title>
-<meta name="description" content="Mléčný gumičkový obal M04 ve formátu 120 x 155 mm, 12 minimalistických variant vnitřků v JetBrains Mono a 10 variant gumiček.">
+<meta name="description" content="32 nových návrhů Rukopis + Mono s Miščiným písmem, 12 čistých JetBrains Mono variant, mléčný obal M04 ve formátu 120 x 155 mm a 10 variant gumiček.">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:site_name" content="Deník malých okamžiků">
 <meta property="og:url" content="https://mini4824.github.io/denik-malych-okamziku/">
-<meta property="og:title" content="Deník malých okamžiků - M04 120 x 155 mm a 12 variant vnitřků">
-<meta property="og:description" content="Detail mléčné vazby M04 ve formátu 120 x 155 mm a dvanáct minimalistických variant vnitřků pro čtyři sešity.">
+<meta property="og:title" content="Deník malých okamžiků - 32 návrhů Rukopis + Mono a obal M04">
+<meta property="og:description" content="32 originálních návrhů s Miščiným rukopisem a JetBrains Mono, 12 čistých mono variant a detail mléčné vazby M04.">
 <meta property="og:image" content="https://mini4824.github.io/denik-malych-okamziku/img/og-preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -91,7 +91,7 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
 #selection.filled #count { background: var(--berry); color: #FFFFFF; }
 .steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   position: sticky;
   top: 0;
   z-index: 3;
@@ -102,14 +102,14 @@ header p { color: var(--muted); font: 300 12.5px/1.5 var(--mono); letter-spacing
 }
 .steps a {
   text-align: center;
-  padding: 15px 8px 13px;
-  font: 400 12.5px/1.2 var(--mono);
-  letter-spacing: .05em;
+  padding: 15px 6px 13px;
+  font: 400 12px/1.2 var(--mono);
+  letter-spacing: .04em;
   text-transform: uppercase;
   color: var(--muted);
   position: relative;
 }
-.steps span { font: 300 11px var(--mono); color: var(--muted); margin-right: 6px; }
+.steps span { font: 300 11px var(--mono); color: var(--muted); margin-right: 5px; }
 [aria-current] { color: var(--ink); }
 .steps [aria-current] { color: var(--ink); font-weight: 500; }
 .steps [aria-current] span { color: var(--berry); }
@@ -398,11 +398,13 @@ dialog::backdrop { background: rgba(14, 14, 14, 0.62); }
   header { flex-wrap: wrap; padding: 12px 0; gap: 6px; }
   h1 { width: 108px; }
   header p { order: 1; font-size: 11.5px; flex-basis: 100%; }
-  .steps a { font-size: 11px; letter-spacing: .03em; padding: 12px 4px 10px; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .steps a { font-size: 11px; letter-spacing: .03em; padding: 11px 4px 10px; border-bottom: 1px solid var(--line); }
   .steps span { font-size: 10px; margin-right: 3px; }
   .toolbar { flex-direction: column; gap: 12px; align-items: stretch; margin: 18px 0 14px; }
   .subbar { padding: 8px; }
   .segment { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; }
+  .segment.creators-seg a:first-child:nth-last-child(5) { grid-column: 1 / -1; }
   .segment.pages-seg { grid-template-columns: repeat(2, 1fr); }
   .segment a, .segment button { padding: 7px 6px; text-align: center; font-size: 11px; min-width: 0; }
   .grid { grid-template-columns: 1fr; row-gap: 32px; }
@@ -444,7 +446,7 @@ dialog::backdrop { background: rgba(14, 14, 14, 0.62); }
 <div class="wrap">
   <header>
     <h1><img src="img/miska-titulek.png" alt="Deník malých okamžiků" width="920" height="484" style="height:auto"></h1>
-    <p>Formát 120 x 155 mm. Mléčný obal M04, 12 minimalistických variant vnitřků a 10 variant gumiček.</p>
+    <p>Formát 120 x 155 mm. 32 nových nápadů Rukopis + Mono, 12 čistých mono variant a mléčný obal M04.</p>
     <button class="pill" id="selection"><span>Můj výběr</span><span id="count" aria-live="polite">0</span></button>
   </header>
   <nav class="steps" aria-label="Kroky výběru"></nav>
@@ -494,7 +496,9 @@ dialog::backdrop { background: rgba(14, 14, 14, 0.62); }
   </div>
 </dialog>
 <script>
-const interiors = [{"code": "A1", "key": "a1", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v3/astra/a1", "name": "Hladina", "paper": "#FDFDFC", "paperLabel": "#FDFDFC", "idea": "Slunce na čtyřech obálkách postupuje zleva doprava po jedné hladině.", "booklets": {"01": "Slunce u prvního ze čtyř zápisů se vrací nad dvojverším na růžovém listu.", "02": "Pod místem na vlastní nadpis mají první tři úkoly z šestnácti teplejší kolečka a malý odstup.", "03": "Šest týdnů na krátkých linkách má za nedělí stejně široké místo na poznámky.", "04": "Pod společnou hladinou navazuje každá druhá řada teček vlevo na linku vpravo."}, "score": 9.73, "scores": {"opus": 9.6, "astra": 9.8, "neon": 9.8}}, {"code": "A4", "key": "a4", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v3/astra/a4", "name": "Mezi listy", "paper": "#F8F6F1", "paperLabel": "#F8F6F1", "idea": "Čtyři botanické kresby mají uvnitř každého sešitu drobný protějšek v přirozené pauze před psaním.", "booklets": {"01": "Vlevo je místo pro delší vzpomínku, vpravo pro dvě kratší. Na růžovém listu přistává javorová vrtulka.", "02": "Pod stéblem ovsa je místo na vlastní téma, čtyři samostatné úkoly a dalších jedenáct řádků.", "03": "Šest týdnů oddělují mezery mezi řadami a na další dvoustraně z polí zůstávají jen rohy.", "04": "Vlevo jsou jemné tečky po 3,5 mm, na čisté pravé stránce je jen větvička bambusu."}, "score": 9.73, "scores": {"opus": 9.6, "astra": 9.8, "neon": 9.8}}, {"code": "O4", "key": "o4", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v3/opus/o4", "name": "Rohy", "paper": "#F8F6F1", "paperLabel": "#F8F6F1", "idea": "Místo rámečků jen čtyři malé rohy, které vymezí prázdné místo, a vše leží na modulu 3,5 mm. Na obálce rohy drží název a jejich tvar odpovídá sešitu: nízké pole pro okamžik, úzký sloupec pro úkoly, široký pás pro diář a celá plocha pro volný sešit.", "booklets": {"01": "Na stránce jsou dvě pole, vlevo dvě stejná a vpravo krátké s dlouhým, tečkované řádky vedou přes celou šířku 98 mm.", "02": "Čtyři rohy ohraničí první tři důležité úkoly a pod nimi je třináct dalších tečkovaných řádků, kolečka i řádky lícují s hranou rohů.", "03": "Měsíc vyznačují jen křížky v průsečících a rohy na krajích, šest týdnů má 18,7 mm výšky, víkend má bledé šalvějové pole a další dvoustrana opakuje stejné značky beze slov.", "04": "Vlevo je prázdná stránka se čtyřmi rohy, vpravo stejné rohy s bledými křížky po 7 mm, které ustoupí tužce."}, "score": 9.71, "scores": {"opus": 9.7, "astra": 9.73, "neon": 9.7}}, {"code": "A3", "key": "a3", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v3/astra/a3", "name": "Stehy", "paper": "#FFFFFF", "paperLabel": "#FFFFFF", "idea": "Čtyři vzory inspirované japonskou výšivkou sašiko se uvnitř rozpadají na jednotlivé stehy.", "booklets": {"01": "Na každé stránce jsou tři zápisy po pěti tečkovaných řádcích. První na dvoustraně označuje křížek.", "02": "Tři skupiny po pěti úkolech dělí volný řádek. První pětice má barvu medové nitě.", "03": "Křížky vyznačují rohy dnů a víkend spojuje souvislá plocha v barvě šalvěje.", "04": "Po osmi tečkách se opakuje drobný steh ve stejném odstínu."}, "score": 9.7, "scores": {"opus": 9.6, "astra": 9.8, "neon": 9.7}}, {"code": "N4", "key": "n4", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v3/neon/n4", "name": "Kaze / Tichá obloha", "paper": "#F8F6F1", "paperLabel": "#F8F6F1 (teplý přírodní papír washi)", "idea": "Sjednocený klidný horní prostor (Ma) napříč všemi čtyřmi sešity, spodně ukotvené obálky bez duplicitního číslování a posílený tiskový kontrast na teplém papíru.", "booklets": {"01": "Dva vzdušné 6řádkové bloky pod tichou horní oblohou, čistá linka českého data se dvěma tečkami, dny 2,80 mm a zjednodušená dvouřádková myšlenka o chlebu na starorůžovém listu.", "02": "15 řádků pod tichou horní linkou na obou stranách s čistou pauzou a teplou barvou obálky 02 u prvních tří priorit bez nadbytečné pomlčky.", "03": "Zvýšené 6týdenní pásy v šalvějové paletě obálky 03 bez spodního pruhu (spodní okraj 12,4 mm), jemně odlišený 8. sloupec na poznámky a zřetelná beztextová tečková dvoustrana.", "04": "Klidná horní obloha navazující na ostatní sešity, 4,0mm čtvercový rastr s křížky výhradně na přesných polovinách a třetinách a velkorysým odstupem čísla strany."}, "score": 9.7, "scores": {"opus": 9.6, "astra": 9.8, "neon": 9.7}}, {"code": "O2", "key": "o2", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v3/opus/o2", "name": "Obzor", "paper": "#FAF8F4", "paperLabel": "#FAF8F4", "idea": "Vodorovná linka zhruba ve čtvrtině výšky je obzor, nad ním zůstává prázdná obloha a pod ním se píše. Před hřbetem na obou stranách končí. Na obálkách kruh postupně vychází, stoupá a na čtvrtém sešitu z něj zbude jen obrys.", "booklets": {"01": "Dny i datum sedí přímo na obzoru a pod ním je patnáct linek. Prostřední linka nese plné zkratky dnů i místo na datum, takže tam může začít druhý zápis, nebo se přes ni prostě píše dál.", "02": "Větší teplé kolečko hned pod obzorem patří hlavnímu úkolu, pod ním je čtrnáct běžných řádků, celkem tedy patnáct na stránku.", "03": "Šest týdnů po 18,6 mm tvoří jen vodorovné linky s krátkými ryskami mezi dny, prosinec je klidný na obloze a na další dvoustraně zůstane stejná osnova beze slov.", "04": "Nad obzorem jsou světlé tečky na kreslení a pod ním čtrnáct linek na psaní, tečky i linky drží stejný rytmus."}, "score": 9.7, "scores": {"opus": 9.6, "astra": 9.7, "neon": 9.8}}, {"code": "O3", "key": "o3", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v3/opus/o3", "name": "Hrana", "paper": "#FDFDFC", "paperLabel": "#FDFDFC", "idea": "Orientace je přenesená na vnější hranu papíru, kde jsou jen krátké rysky a barevné proužky až do ořízky. Pruhy na čtyřech obálkách dohromady pokryjí celou hranu.", "booklets": {"01": "Na stránce jsou dva zápisy po sedmi linkách. Dny stojí dvanáct milimetrů od okraje a každý blok na hraně jemně vymezuje jen horní a dolní ryska.", "02": "Patnáct úkolů je ve třech skupinách po pěti a každou skupinu drží na hraně jeden bledý proužek.", "03": "Každý den otevírá jediný roh jako japonská uvozovka a celý měsíc zavírá roh vpravo dole. Rejstřík dvanácti měsíců je jen na hraně měsíční dvoustrany, další dvoustrana má stejné rohy a nic dalšího.", "04": "Vlevo linky, vpravo tečky po 3,5 mm, obojí končí před okrajem. Na hraně zůstává pět krátkých rysek pro vlastní rejstřík témat."}, "score": 9.7, "scores": {"opus": 9.6, "astra": 9.7, "neon": 9.8}}, {"code": "A2", "key": "a2", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v3/astra/a2", "name": "Záložka", "paper": "#FAF8F4", "paperLabel": "#FAF8F4", "idea": "Zalomený okraj v barvě sešitu klesá s každým dalším číslem o stejný krok.", "booklets": {"01": "Tři data s výběrem dne leží ve vnějších okrajích vedle souvislých řádků pro libovolně dlouhý zápis.", "02": "První tři úkoly z patnácti mají medová kolečka. Vedle každého řádku je místo na termín.", "03": "Čtyři sloupce na každé straně nechávají za nedělí volný pruh na poznámky k týdnu.", "04": "Vlevo je celá stránka teček, vpravo zůstává volné místo na kresbu."}, "score": 9.63, "scores": {"opus": 9.5, "astra": 9.7, "neon": 9.7}}, {"code": "N1", "key": "n1", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v3/neon/n1", "name": "Ma / Křížová osnova", "paper": "#FFFFFF", "paperLabel": "#FFFFFF (čistá galerijní bílá)", "idea": "Architektonická osnova z tichých křížků (+) bez těžkých rámečků, dýchající obálky bez podtitulu a přesně zrcadlené tiskové proporce.", "booklets": {"01": "Dva vzdušné nedatované bloky po 7 linkách s výrazným rozestupem mezi bloky, dny 2,85 mm, dvěma českými tečkami data a starorůžovým listem se dvěma klidnými řádky o kávě.", "02": "15 řádků sjednocených horní linkou na obou stranách, čistá prázdná kolečka s top 3 v teplé hnědo-taupe obálky 02 a jemnou pauzou bez nadbytečné svislice.", "03": "Nedatovaný 6řádkový měsíc z křížků v čisté šalvějové paletě obálky 03, tečkovaný 8. sloupec na poznámky a silnější beztextová křížková dvoustrana.", "04": "Bez horního nápisu, 3,5mm tečkovaný rastr s křížky přesně na polovinách a třetinách a přesnou návazností na 7,0mm linky vpravo."}, "score": 9.6, "scores": {"opus": 9.6, "astra": 9.6, "neon": 9.6}}, {"code": "N3", "key": "n3", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v3/neon/n3", "name": "Shiori / Hmatový okraj", "paper": "#FDFDFC", "paperLabel": "#FDFDFC (čistá minerální bílá)", "idea": "Klidná středová monografie s jemným 2mm ořízkovým proužkem, výraznějšími tečkovanými linkami a vyváženou 12měsíční stupnicí na obou vnějších okrajích diáře.", "booklets": {"01": "Dva bloky s čistou linkou pro české datum (dvě tečky), dny 2,80 mm, jemným 2mm ořízkovým proužkem a starorůžovým pastelovým listem bez rohového čísla.", "02": "14 vzdušných tečkovaných řádků s teplým béžovým okrajem z obálky 02, top 3 prioritami v teplé hnědé a sjednocenou horní linkou obou stran.", "03": "Čistě šalvějová otevřená mřížka bez nadbytečných vnitřních linek se symetrickou 12měsíční stupnicí na obou okrajích a vzdušnou beztextovou dvoustranou jen s levým horním a pravým dolním rohem buňky.", "04": "Vzdušná 5,0mm japonská přerušovaná síť s krátkými jemnými úsečkami vlevo a čistá strana s rohovými značkami a přesnými středovými ryskami vpravo."}, "score": 9.59, "scores": {"opus": 9.5, "astra": 9.58, "neon": 9.7}}, {"code": "N2", "key": "n2", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v3/neon/n2", "name": "Sen / Vertikální osa", "paper": "#FAF8F4", "paperLabel": "#FAF8F4 (jemně teplá bavlněná bílá)", "idea": "Jedna průběžná vertikální osa odděluje tichá metadata (české datum se dvěma tečkami, dny, kolečka, týdenní poznámky) od pohodlné 75mm plochy na psaní.", "booklets": {"01": "Sjednocený 10mm vnější okraj, zrcadlený 19,5mm sloupec metadat s 6,8mm linkami data, zkratky dnů 2,75 mm na přesném 7,0mm účaří psacích linek (šířka 75 mm) a starorůžový pastelový list podle obálky 01.", "02": "15 řádků rozdělených svislou osou s top 3 prioritami v teplé barvě obálky 02 a psacími linkami začínajícími až za osou.", "03": "Rozvržení 3 + 4 s tichým levým pomocným sloupcem, šalvějovým víkendem a beztextovou dvoustranou se sjednocenými výraznými svislými předěly a shodnou šířkou buněk.", "04": "Osy posunuté o 10,5 mm k ořízce, vlevo čistá plocha jen s tichou středovou ryskou, vpravo rozšířený 3,5mm tečkovaný rastr (80,5 mm)."}, "score": 9.58, "scores": {"opus": 9.6, "astra": 9.55, "neon": 9.6}}, {"code": "O1", "key": "o1", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v3/opus/o1", "name": "Osa", "paper": "#FFFFFF", "paperLabel": "#FFFFFF", "idea": "Jedna svislá linka vede od horní k dolní ořízce, uvnitř vždy při vnějším okraji a na pravé straně zrcadlově, takže celých 80 mm směrem ke hřbetu zůstává na psaní. Drobné kroužky na ní jsou jako korálky na niti.", "booklets": {"01": "Den se vybírá vybarvením korálku na ose, datum má vlastní řádek nad zápisem, vlevo jsou dva krátké zápisy a vpravo jeden dlouhý.", "02": "Šestnáct koleček na ose, první tři mají teplou barvu obálky a vedle sebe krátkou linku na termín, takže je jasné, co je dnes nejdřív.", "03": "Měsíc drží jen svislice s korálkem pro každý den a 6mm vodorovnými ryskami, které drží týdny ve stejné výšce i přes hřbet. Prosinec visí nahoře na první niti stejně jako název na obálce, víkend je bledá šalvějová plocha přes so a ne a na další dvoustraně zůstanou jen nitě a korálky.", "04": "Osa ustoupí až k okraji a korálky jsou řídké po 14 mm. Vlevo je díky tomu skoro celá stránka čistá, vpravo mají linky 89 mm."}, "score": 9.57, "scores": {"opus": 9.5, "astra": 9.6, "neon": 9.6}}];
+const v4Interiors = [{"series": "rukopis", "prefix": "v4", "code": "RO1", "key": "ro1", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v4/opus/ro1", "name": "Dopis", "paper": "#FBF9F5", "paperLabel": "#FBF9F5", "idea": "Každý den je dopis: záhlaví Miščiným rukopisem, poštovní razítko na datum, oslovení a dovětek pod čarou. Obálky sešitů jsou čtyři zadní strany dopisních obálek, každá s jinou klopou.", "booklets": {"01": "Dopisní list s razítkem na datum, oslovením \"milý dni,\" a dovětkem \"a ještě\". Pastel je vnitřek klopy.", "02": "Útržek za perforací nese tři hlavní úkoly v krémové, pod ním dvanáct běžných řádků.", "03": "Měsíc jako arch známek s perforací, víkendové známky v šalvějové. Volná dvoustrana má linky a prázdné známky.", "04": "Vlevo obsah, vpravo list složený na třetiny: čistá, linky, tečky."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RO2", "key": "ro2", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v4/opus/ro2", "name": "Oblouk dne", "paper": "#FFFFFF", "paperLabel": "#FFFFFF", "idea": "Slunce jde přes celou sadu: na čtyřech obálkách vyjde, vystoupá, klesá a zapadne za jeden společný obzor. Stejný oblouk drží i vnitřek jako časová osa od 6 do 21 hodin.", "booklets": {"01": "Oblouk s hodinami přes dvoustranu, pod ním ráno, poledne, odpoledne a večer s políčkem na čas.", "02": "Čtyři hlavní úkoly leží nad obzorem v krémovém slunci, jedenáct běžných pod ním.", "03": "Šest týdnů jako šest oblouků přes hřbet, na nich kolečka pro datum, víkend je šalvějový. Volná dvoustrana má oblouk, linky a velký kruh.", "04": "Vlevo ciferník 24 hodin, vpravo linky nad obzorem a tečky pod ním."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RO3", "key": "ro3", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v4/opus/ro3", "name": "Herbář", "paper": "#FAF8F4", "paperLabel": "#FAF8F4", "idea": "Okamžik se tu vylisuje jako květina: arch na kresbu nebo úlomek dne a pod ním štítek kdy, kde, s kým a co voní. Každý sešit má svou perokresbu: šípek, oves, šalvěj a len.", "booklets": {"01": "Vlevo herbářový arch s růžky a štítkem, vpravo řádky \"nechám si\" s větvičkou šípku.", "02": "Úkoly rostou jako bobule na stonku, čtyři horní jsou větší a okrové.", "03": "Týdny jsou sloupce a dny řádky, takže týden nikdy nepřechází přes hřbet. Volná dvoustrana má šalvěj, linky a čistý arch s růžky.", "04": "Len, tečkovaný arch, čtverečky a linky."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RO4", "key": "ro4", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v4/opus/ro4", "name": "Osnova", "paper": "#FFFFFF", "paperLabel": "#FFFFFF", "idea": "Řádky jsou notová osnova. Každý okamžik dostane pět linek, taktovou čáru a klín od něžně po nahlas. Na obálkách teče přes celou sadu pět linek, které se rozestoupí kolem slova.", "booklets": {"01": "Tři osnovy na stranu, u každé číslo, datum a klín hlasitosti místo smajlíků.", "02": "Patnáct úkolů ve třech osnovách: hlavní hlas v okrové a dvakrát doprovod.", "03": "Každý týden je jedna osnova, každý den jeden takt, víkendové takty jsou šalvějové. Volná dvoustrana má osnovy a pole, které se rozestoupí pro kresbu.", "04": "Vlevo skutečný notový papír, vpravo řádky na slova a tečky."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RO5", "key": "ro5", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v4/opus/ro5", "name": "Kontakt", "paper": "#FDFDFC", "paperLabel": "#FDFDFC", "idea": "Archový kontakt z temné komory: okamžiky jsou malá políčka filmu s číslem a jedním řádkem popisku, ten nejhezčí se vpravo zvětší. Počet políček na obálce je číslo sešitu a jedno je zakroužkované tužkou.", "booklets": {"01": "Šest políček s popiskem vlevo, zvětšenina a řádky vpravo.", "02": "Tři hlavní úkoly v krémových políčkách filmu, dvanáct běžných řádků pod nimi.", "03": "Týden je jeden pás: sedm políček pro dny a osmé čárkované na poznámku. Volná dvoustrana má tři panoramata a velké políčko s linkami.", "04": "Vlevo scénář ze čtyř políček s řádky, vpravo velké pole s tečkami."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RO6", "key": "ro6", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v4/opus/ro6", "name": "Osm smyslů", "paper": "#FFFFFF", "paperLabel": "#FFFFFF", "idea": "Švýcarský modul s jemným vtipem: velká tenká čísla a osm malých polí pro oči, uši, nos, jazyk, dlaně, nohy, hlavu a srdce. Na obálce leží psané slovo přes obří číslici.", "booklets": {"01": "Osm modulů na dvoustranu, každý pro jeden smysl, s číslem, slovem a šesti krátkými řádky.", "02": "Tři hlavní úkoly s velkými tenkými číslicemi v okrové, pod nimi dvanáct tichých řádků.", "03": "Každý den má jen horní linku, víkend silnější šalvějovou. Vpravo nahoře jsou čísla 1 až 12 pro zakroužkování měsíce. Volná dvoustrana má prázdné moduly a sloupec s linkami.", "04": "Vlevo čtyři papíry na jedné straně (čistý, tečky, linky, mřížka), vpravo stránka s úzkým sloupcem na okraj."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RO7", "key": "ro7", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v4/opus/ro7", "name": "Červená nit", "paper": "#F8F6F1", "paperLabel": "#F8F6F1", "idea": "Z posledního tahu Miščina podpisu vybíhá červená nit, projde knoflíkem na úkolovníku, udělá sedm oček na diáři a skončí v jehle na volném sešitu. Uvnitř drží stránky stehy a křížky, stejně jako je sešit ušitý.", "booklets": {"01": "Dva okamžiky na stranu, každý začíná nití s očkem a pokračuje sedmi řádky.", "02": "Čtyři hlavní úkoly na přišité krémové záplatě, jedenáct běžných pod ní.", "03": "Měsíc drží jen stehy a křížky v rozích polí, víkend je šalvějový. Volná dvoustrana má nit, linky a prošitý čistý list.", "04": "Vlevo mřížka na křížkový vzor s číslováním a barvami, vpravo řádky a tečky."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RO8", "key": "ro8", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v4/opus/ro8", "name": "Kartotéka", "paper": "#F6F4EF", "paperLabel": "#F6F4EF", "idea": "Čtyři sešity jsou čtyři rozřaďovače: každá obálka má ouško na jiném místě, takže v hromádce tvoří schod. Uvnitř jsou knihovní lístky s ouškem, svislou linkou a dírkou na tyčku.", "booklets": {"01": "Čtyři katalogové lístky na dvoustranu, ouška se posouvají po stránce, v levém sloupci je kde a s kým.", "02": "Výpůjční tabulka: kolečko, úkol a sloupec \"do\" na termín, první čtyři řádky v krémové.", "03": "Měsíc jako skříň se zásuvkami, každá má štítek na datum. Víkend je šalvějový. Volná dvoustrana má linkovaný lístek a čistý lístek.", "04": "Vlevo rejstřík od A do Ž, vpravo lístky s tečkami, linkami a čistým polem."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RA1", "key": "ra1", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v4/astra/ra1", "name": "Na niti", "paper": "#FDFDFC", "paperLabel": "#FDFDFC", "idea": "Počet uzlíků na niti odpovídá číslu sešitu. Dva konce stehu se potkávají po obou stranách vazby.", "booklets": {"01": "Dva zápisy na stránce uzavírá volná smyčka.", "02": "Čtyři věci nejdřív, jedenáct potom.", "03": "Týdny spojené krátkým stehem, sloupec navíc. Za měsícem linky proti tečkám.", "04": "Volná kresba vlevo, tečkovaná opora vpravo."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RA2", "key": "ra2", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v4/astra/ra2", "name": "Čtvrtky", "paper": "#FFFFFF", "paperLabel": "#FFFFFF", "idea": "Čtyři dílky jedné značky mění pořadí podle sešitu i podle polohy zápisu. Velká tenká čísla nechávají podpisu samostatný pruh.", "booklets": {"01": "Čtyři zápisy po třech řádcích.", "02": "Čtyři čtveřice, první na krémovém poli.", "03": "Šest očíslovaných týdnů se střídáním podtisku. Mřížka a čtyři volná pole.", "04": "Obsah s čísly stran a protější čtverečkovaná strana."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RA3", "key": "ra3", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v4/astra/ra3", "name": "Herbář", "paper": "#FBF9F5", "paperLabel": "#FBF9F5", "idea": "Mák, kopretina, větvička a len. Kresby rostou z dolního okraje k malému podpisu.", "booklets": {"01": "Jeden dlouhý zápis a krátký dodatek vedle máku.", "02": "Trojice vedle kopretin a dvanáct dalších míst.", "03": "Otevřené sloupce a dvojice lístků u hřbetu. Za měsícem místo na náčrt s popiskem.", "04": "Rohy pro kresbu, na protější straně místo, datum a terénní poznámky."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RA4", "key": "ra4", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v4/astra/ra4", "name": "Do vlastních rukou", "paper": "#FAF8F4", "paperLabel": "#FAF8F4", "idea": "Název zastupuje adresáta. Číslo patří na známku, přes kterou přechází poštovní razítko.", "booklets": {"01": "Dopis s oslovením a dvěma řádky na P. S.", "02": "Tři věci nepočkají, dvanáct počká.", "03": "Svislá perforace mezi dny a místo na vzkaz. Za měsícem dopis a rub pohlednice.", "04": "Adresář na čtyři kontakty vedle tečkovaného listu."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RA5", "key": "ra5", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v4/astra/ra5", "name": "Modrá hodina", "paper": "#F8F6F1", "paperLabel": "#F8F6F1", "idea": "Měsíc nad třemi kopci dorůstá s každým sešitem. Podpis leží mezi oblohou a obzorem.", "booklets": {"01": "Jedno datum pro ráno a večer.", "02": "Čtyři věci na dnešek, deset na později.", "03": "Kroužky na datum, měsíc pod kalendářem. Volné listy uzavírají nízké kopce.", "04": "Dva malé oblouky pro obrázky proti jednomu velkému s tečkami."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RA6", "key": "ra6", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v4/astra/ra6", "name": "Přesýpací hodiny", "paper": "#FDFDFC", "paperLabel": "#FDFDFC", "idea": "Svazek tenkých křivek se s každým číslem vychyluje. Písmo se obrací podél delší hrany.", "booklets": {"01": "Tři zápisy, dny ve svislém sloupku při vnějším okraji.", "02": "Tři číslované pětice podél osy.", "03": "Název měsíce na výšku a párová čísla týdnů u hřbetu. Volný okraj na poznámky.", "04": "Po otočení sešitu naležato jsou nahoře linky a dole tečky."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RA7", "key": "ra7", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v4/astra/ra7", "name": "Film na okně", "paper": "#FFFFFF", "paperLabel": "#FFFFFF", "idea": "Čtyři záběry z jednoho bytu. Na stejném parapetu se střídají hrnek, váza, kočka a kniha.", "booklets": {"01": "Dvě místa na malou fotku nebo kresbu vedle zápisu.", "02": "Čtyři hlavní řádky v rozích hledáčku, pod nimi dvanáct dalších.", "03": "Šest pásů s políčky pro dny a výběr týdne. Tři široké rámy naproti řádkům.", "04": "Čtyři obrázky spojuje číslo s poznámkami na pravé straně."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RA8", "key": "ra8", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v4/astra/ra8", "name": "Ubrus", "paper": "#FBF9F5", "paperLabel": "#FBF9F5", "idea": "Obálky mají tkané káro a oválnou etiketu. Uvnitř zůstane z ubrusu jen úzký proužek.", "booklets": {"01": "Delší a kratší zápis dělí pruh kára.", "02": "Čtyři úkoly u lemu, dalších jedenáct pod kvítkem.", "03": "Proužek nad dny a společný prostor pro každý týden. Mřížka proti dvěma volným plochám.", "04": "Recept na dvoustraně se sloupcem pro množství a místem na obrázek."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RN1", "key": "rn1", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v4/neon/rn1", "name": "Tichá kaligrafie", "paper": "#FAF8F4", "paperLabel": "#FAF8F4", "idea": "Wabi-sabi minimalismus s asymetrickou svislou osou, vzdušným WindSong a tenkým JetBrains Mono Thin 100.", "booklets": {"01": "Jeden tichý záznam na stranu s linkami 7,4 mm a starorůžovým listem se středovou myšlenkou.", "02": "15 řádků s krémovým zvýrazněním pro 4 hlavní úkoly a čistými otevřenými kolečky.", "03": "Otevřené týdenní police 4+3 s poznámkovou lištou a párovanými čísly týdnů u hřbetu; volný list křížky + linky.", "04": "Ruční obsah s 15 indexovými řádky vlevo a 5mm tečkovaná plocha s rohovými značkami vpravo."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RN2", "key": "rn2", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v4/neon/rn2", "name": "Švýcarská redakce", "paper": "#FFFFFF", "paperLabel": "#FFFFFF", "idea": "Galerijní editorial s monumentálními číslicemi JetBrains Mono Thin 100 a přesnou 24mm mřížkou v kontrastu s rukopisem.", "booklets": {"01": "Dva kratší záznamy na každé straně (2 x 7 řádků) a galerijní starorůžový list s výraznou typografií.", "02": "16 kompaktních řádků s orámovaným krémovým blokem P1-P3 pro hlavní tři priority.", "03": "Sloupec cílů + 3 dny vlevo a 4 dny vpravo v identické šířce 24 mm; volná dvoustrana 4,8mm čtverce + 4sloupcové linky.", "04": "Čisté galerijní pole s měřítkem na skici vlevo a 5mm holubí tečkovaná mřížka vpravo."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RN3", "key": "rn3", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v4/neon/rn3", "name": "Poštovní lístek", "paper": "#F8F6F1", "paperLabel": "#F8F6F1", "idea": "Korespondenční estetika s dvojitým rámečkem, perforovanou známkou a rukopisem jako dopisem psaným perem.", "booklets": {"01": "Dopisní hlavička se čtvercem na nálepku či počasí a 14 linkami se svislými zarážkami; pastelová pohlednice vpravo.", "02": "15 řádků se svislým krémovým pruhem pro 5 priorit a jemnou perforovanou dělicí linkou.", "03": "Poštovní 6týdenní přehled 4+3 s datovými čtverečky v rozích polí; volný list s dvojitým rámem (linky + tečky).", "04": "Cornell glosář se svislou dvojlinkou vlevo a čistý list s fotorůžky na vlepky či kresbu vpravo."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RN4", "key": "rn4", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v4/neon/rn4", "name": "Ateliérový skicář", "paper": "#FBF9F5", "paperLabel": "#FBF9F5", "idea": "Herbářové štítky na obálkách, elegantní kaligrafie Allura s jemným JetBrains Mono ExtraLight 200 a otevřené týdenní pásy.", "booklets": {"01": "Asymetrický vnější poznámkový pruh + 15 linek a starorůžový list se světlou herbářovou kartičkou.", "02": "15 řádků s boční krémovou svorkou pro 4 hlavní priority a otevřenými kroužky.", "03": "Otevřené horizontální týdenní pásy bez svislých mříží; volná dvoustrana 4mm čtverce + čistý akvarelový rám.", "04": "Čtyři skicovací okénka s popisky vlevo a 5mm tečkovaná plocha s tichým okrajem vpravo."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RN5", "key": "rn5", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v4/neon/rn5", "name": "Kinetický rukopis", "paper": "#FDFDFC", "paperLabel": "#FDFDFC", "idea": "Uvolněný kaligrafický spád samostatně kaskádovaných slov Miščina rukopisu na obálce a rytmus zvýrazněné první linky.", "booklets": {"01": "15 vzdušných řádků s první růžovou linkou pro nadpis okamžiku a kaskádovou myšlenkou na starorůžovém listu.", "02": "14 velkorysých 7,4mm řádků s medově krémovým zvýrazněním pro 3 hlavní úkoly.", "03": "Otevřený 6týdenní kalendář 4+3 s rámečky pro týdenní cíl; volný list s akcentovanou první linkou a 3zónovými tečkami.", "04": "Široké linky 7,4 mm s holubí nadpisovou linkou vlevo a zcela čistý prostor se středovými značkami vpravo."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RN6", "key": "rn6", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v4/neon/rn6", "name": "Architektonický index", "paper": "#F6F4EF", "paperLabel": "#F6F4EF", "idea": "Knižní katalog s pravou schodkovou lištou obálek 01-04 a číslovanými archivačními řádky zjemněnými rukopisem.", "booklets": {"01": "Katalogové záhlaví a 15 číslovaných řádků (01-15); starorůžový archivní list se svislou linkou.", "02": "16 číslovaných úkolových řádků rozdělených dvojlinkou na krémových 01-05 a běžných 06-16.", "03": "Architektonický 6týdenní kalendář se šalvějovými štítky 01-06 u hřbetu; volný list technická 5/20mm mřížka.", "04": "Číslovaný obsah s poli pro čísla stran vlevo a 5mm mřížka s nadpisovým boxem vpravo."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RN7", "key": "rn7", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v4/neon/rn7", "name": "Komorní kniha", "paper": "#FAF8F4", "paperLabel": "#FAF8F4", "idea": "Klasická středová knižní symetrie s kaligrafií Allura, jemnými rohovými čtverečky a vyváženou zrcadlovou sazbou.", "booklets": {"01": "Středové knižní záhlaví s širokým prostorem pro zakroužkování dnů, 14 klidných linek a orámovaná pastelová stránka.", "02": "15 řádků se středovým nadpisem a krémově podbarvenou horní trojicí priorit.", "03": "Zrcadlově souměrný 6týdenní měsíc 4+3 s kaligrafickým prosincem; volná dvoustrana symetrické linky + tečky.", "04": "Dvojitý holubí rám na kresbu či památku vlevo a knižní linkovaný list s volným záhlavím vpravo."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RN8", "key": "rn8", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v4/neon/rn8", "name": "Rytmus linky", "paper": "#FFFFFF", "paperLabel": "#FFFFFF", "idea": "Seversky čistý systém s bílou obálkovou páskou, řádkovým rukopisem miska_inline a jemnými pastelovými záhlavími.", "booklets": {"01": "Jemný růžový záhlavní pruh, 15 linek s pětibodovým rytmem a bílý pás přes starorůžový myšlenkový list.", "02": "15 řádků s ovesným záhlavím a měkkým podbarvením pro 4 hlavní úkoly.", "03": "Vzdušný 6týdenní přehled s tečkovanými svislicemi a týdenními pilulkami 01-06; volný list tichý pruh + tečky/linky.", "04": "Kombinovaný list se skicovacím rámem nad 5mm tečkami vlevo a celotečkovaná strana s pruhem vpravo."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RC1", "key": "rc1", "creator": "carbon", "creatorLabel": "Carbon", "dir": "renders/interiors_v4/carbon/rc1", "name": "Švýcarská pasparta", "paper": "#FAF8F4", "paperLabel": "#FAF8F4", "idea": "Dvojitý paspartový rám s velkou architektonickou číslicí JetBrains Mono Thin, dvěma kartami okamžiků na stránce a křížkovou mřížkou.", "booklets": {"01": "Dvě otevřené paspartové karty na stranu (01-04), každá s českým datem, dny k zakroužkování a 6 linkami.", "02": "15 řádků v paspartě: horní tónovaný box pro 4 hlavní priority (01-04) a 11 běžných úkolů s termínovým sloupkem.", "03": "Švýcarská 6týdenní tabulka se šalvějovým víkendem a čísly týdnů u hřbetu; za měsícem tichá 3komorová pasparta a křížková mřížka bez textu.", "04": "Číslovaný obsah (01-05) se skicovacím oknem vlevo a 5mm křížkovou matricí v paspartě vpravo."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RC2", "key": "rc2", "creator": "carbon", "creatorLabel": "Carbon", "dir": "renders/interiors_v4/carbon/rc2", "name": "Okrajová glosa", "paper": "#FDFDFC", "paperLabel": "#FDFDFC", "idea": "Knihařský hřbetní pás s pravítkem na obálkách a zrcadlový sloupec okrajových glos (marginalií) pro data, dny a poznámky.", "booklets": {"01": "Zrcadlový vnější sloupec glos se 3 kotvami pro datum a dny vedle plynulého bloku 16 linek.", "02": "16 řádků se zrcadlovým okrajem: horní 3 hlavní úkoly zvýrazněné teplou okrovou lištou a podbarvením.", "03": "Účetní rozvrh měsíce s postranním sloupkem fokusů, týdny T1-T6 u hřbetu a tichá zrcadlová dvoustrana glos bez textu.", "04": "Zettelkasten zápisník: vlevo linky se 4 tematickými okrajovými bloky, vpravo 5mm tečkované pole s glosářem."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RC3", "key": "rc3", "creator": "carbon", "creatorLabel": "Carbon", "dir": "renders/interiors_v4/carbon/rc3", "name": "Herbářový štítek", "paper": "#F8F6F1", "paperLabel": "#F8F6F1", "idea": "Zaoblené botanické etikety s perforovanou vnitřní linkou, jednořádkovým podpisem Mišky a kartotékovým rytmem.", "booklets": {"01": "Tři samostatné zaoblené herbářové lístky na stranu ([01]-[06]) se 4 linkami a perforovaným záhlavím.", "02": "14 položek: horní krémová karta pro 4 hlavní úkoly a spodní archivační karta s 10 jemně čárkovanými řádky.", "03": "42 samostatných zaoblených denních dlaždic se šalvějovým víkendem a tichý 6dílný herbářový rastr za měsícem.", "04": "Terénní dvoustrana se dvěma pozorovacími okny (kresba + 5mm mřížka) vlevo a linkovanou kartou s datem vpravo."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RC4", "key": "rc4", "creator": "carbon", "creatorLabel": "Carbon", "dir": "renders/interiors_v4/carbon/rc4", "name": "Noční horizont", "paper": "#FFFFFF", "paperLabel": "#FFFFFF", "idea": "Nízká galerijní linka horizontu, kaligrafické písmo Allura v kontrastu s JetBrains Mono Thin a vzdušná otevřená obloha nad zápisem.", "booklets": {"01": "Celostránkový denní zápis pod výraznou linkou horizontu s jemným číslováním každého 5. řádku.", "02": "15 řádků rozdělených teplým horizontem na 4 podbarvené priority nahoře a 11 denních úkolů dole.", "03": "Bezrámečkový kalendář z vodorovných horizontálních nosníků se šalvějovými pruhy víkendu a tichou otevřenou oblohou za měsícem.", "04": "Poloviční skicář na obou stranách: horní čistá plocha s rohovými značkami, pod modrým horizontem linky vlevo a 5mm mřížka vpravo."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RC5", "key": "rc5", "creator": "carbon", "creatorLabel": "Carbon", "dir": "renders/interiors_v4/carbon/rc5", "name": "Japonské sloupce", "paper": "#FBF9F5", "paperLabel": "#FBF9F5", "idea": "Kjótský svislý papírový pás obi na obálkách, dvojité linky tatami a jemná mřížka inspirovaná japonským papírnictvím.", "booklets": {"01": "Tři vodorovné pásy po 4 linkách oddělené dvojitou tatami lištou s čtvercovým indexem, datem a dny.", "02": "15 řádků s 5 hlavními úkoly ve čtvercových krémových odznacích (P1-P5) a pravým štítkovým sloupkem.", "03": "Mřížka šódži s dvojitým vnějším rámem a šalvějovými záhlavími víkendu; za měsícem asymetrické komory šódži a 5mm washi mřížka.", "04": "Jemná 5mm čtvercová washi mřížka se záhlavím na datum vlevo a 16 linkami v dvojitém tatami rámu vpravo."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RC6", "key": "rc6", "creator": "carbon", "creatorLabel": "Carbon", "dir": "renders/interiors_v4/carbon/rc6", "name": "Časová osa", "paper": "#F6F4EF", "paperLabel": "#F6F4EF", "idea": "Průběžná svislá časová osa s krokovým aktivním uzlem 01 až 04 napříč obálkami a milníkovými kroužky uvnitř sešitů.", "booklets": {"01": "Svislá osa po levé straně se 2 milníkovými uzly na stránku a 7 odsazenými linkami pro každý záznam.", "02": "15 úkolů navlečených na svislé ose: horních 5 priorit spojených okrovou kolejnicí na krémovém poli, pod nimi 10 samostatných bodů.", "03": "6týdenní měsíc se svislou osou očíslovaných uzlů 1-6 po obou stranách hřbetu a tichá milníková osa s tečkami za měsícem.", "04": "Projektová osa s 5 milníky na 16 linkách vlevo a tečkované pole s horním desetidílným měřítkem 01-10 vpravo."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RC7", "key": "rc7", "creator": "carbon", "creatorLabel": "Carbon", "dir": "renders/interiors_v4/carbon/rc7", "name": "Typografický střih", "paper": "#FAF8F4", "paperLabel": "#FAF8F4", "idea": "Redakční knižní obálka s horní tiráží, přerostlou tenkou číslicí v rohu, písmem Allura a krátkými akcentními tahy.", "booklets": {"01": "Magazínová hlavička a 2 záznamy na stranu uvozené krátkou 18mm akcentní linkou, datem a dny.", "02": "16 řádků ve dvoustupňové redakční sazbě: 3 hlavní priority pod silnou okrovou linkou a 13 dalších položek.", "03": "Redakční kalendář s velkou číslovkou 12 v pozadí, šalvějovou lištou víkendu a tichým 4dílným bento rastrem za měsícem.", "04": "Plnohodnotný 16řádkový číslovaný obsah se sloupcem stran vlevo a dvousloupcový zápisník (linky + tečky) vpravo."}, "score": null, "scores": null}, {"series": "rukopis", "prefix": "v4", "code": "RC8", "key": "rc8", "creator": "carbon", "creatorLabel": "Carbon", "dir": "renders/interiors_v4/carbon/rc8", "name": "Ateliérový oblouk", "paper": "#FAF8F4", "paperLabel": "#FAF8F4", "idea": "Středové obloukové okno rámující Miščin rukopis na obálkách a měkké pilulkové a obloukové pavilony uvnitř sešitů.", "booklets": {"01": "Zaoblená pilulková hlavička s datem a dny nad 15 linkami s jemným středovým kroužkem pro volitelné půlení strany.", "02": "15 řádků: horní 4 hlavní úkoly uzavřené v krémové obloukové kapsli a 11 čistých řádků pod ní.", "03": "Dvojice obloukových pavilonů pro 6 týdnů s pilulkovými štítky týdnů u hřbetu; za měsícem dvě tichá oblouková okna a tečky.", "04": "Celostránkové obloukové skicovací okno vlevo a 15 linek se záhlavím na datum a pilulkovou paginací vpravo."}, "score": null, "scores": null}];
+const v3Interiors = [{"series": "mono", "prefix": "v3", "code": "A1", "key": "a1", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v3/astra/a1", "name": "Hladina", "paper": "#FDFDFC", "paperLabel": "#FDFDFC", "idea": "Slunce na čtyřech obálkách postupuje zleva doprava po jedné hladině.", "booklets": {"01": "Slunce u prvního ze čtyř zápisů se vrací nad dvojverším na růžovém listu.", "02": "Pod místem na vlastní nadpis mají první tři úkoly z šestnácti teplejší kolečka a malý odstup.", "03": "Šest týdnů na krátkých linkách má za nedělí stejně široké místo na poznámky.", "04": "Pod společnou hladinou navazuje každá druhá řada teček vlevo na linku vpravo."}, "score": 9.73, "scores": {"opus": 9.6, "astra": 9.8, "neon": 9.8}}, {"series": "mono", "prefix": "v3", "code": "A4", "key": "a4", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v3/astra/a4", "name": "Mezi listy", "paper": "#F8F6F1", "paperLabel": "#F8F6F1", "idea": "Čtyři botanické kresby mají uvnitř každého sešitu drobný protějšek v přirozené pauze před psaním.", "booklets": {"01": "Vlevo je místo pro delší vzpomínku, vpravo pro dvě kratší. Na růžovém listu přistává javorová vrtulka.", "02": "Pod stéblem ovsa je místo na vlastní téma, čtyři samostatné úkoly a dalších jedenáct řádků.", "03": "Šest týdnů oddělují mezery mezi řadami a na další dvoustraně z polí zůstávají jen rohy.", "04": "Vlevo jsou jemné tečky po 3,5 mm, na čisté pravé stránce je jen větvička bambusu."}, "score": 9.73, "scores": {"opus": 9.6, "astra": 9.8, "neon": 9.8}}, {"series": "mono", "prefix": "v3", "code": "O4", "key": "o4", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v3/opus/o4", "name": "Rohy", "paper": "#F8F6F1", "paperLabel": "#F8F6F1", "idea": "Místo rámečků jen čtyři malé rohy, které vymezí prázdné místo, a vše leží na modulu 3,5 mm. Na obálce rohy drží název a jejich tvar odpovídá sešitu: nízké pole pro okamžik, úzký sloupec pro úkoly, široký pás pro diář a celá plocha pro volný sešit.", "booklets": {"01": "Na stránce jsou dvě pole, vlevo dvě stejná a vpravo krátké s dlouhým, tečkované řádky vedou přes celou šířku 98 mm.", "02": "Čtyři rohy ohraničí první tři důležité úkoly a pod nimi je třináct dalších tečkovaných řádků, kolečka i řádky lícují s hranou rohů.", "03": "Měsíc vyznačují jen křížky v průsečících a rohy na krajích, šest týdnů má 18,7 mm výšky, víkend má bledé šalvějové pole a další dvoustrana opakuje stejné značky beze slov.", "04": "Vlevo je prázdná stránka se čtyřmi rohy, vpravo stejné rohy s bledými křížky po 7 mm, které ustoupí tužce."}, "score": 9.71, "scores": {"opus": 9.7, "astra": 9.73, "neon": 9.7}}, {"series": "mono", "prefix": "v3", "code": "A3", "key": "a3", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v3/astra/a3", "name": "Stehy", "paper": "#FFFFFF", "paperLabel": "#FFFFFF", "idea": "Čtyři vzory inspirované japonskou výšivkou sašiko se uvnitř rozpadají na jednotlivé stehy.", "booklets": {"01": "Na každé stránce jsou tři zápisy po pěti tečkovaných řádcích. První na dvoustraně označuje křížek.", "02": "Tři skupiny po pěti úkolech dělí volný řádek. První pětice má barvu medové nitě.", "03": "Křížky vyznačují rohy dnů a víkend spojuje souvislá plocha v barvě šalvěje.", "04": "Po osmi tečkách se opakuje drobný steh ve stejném odstínu."}, "score": 9.7, "scores": {"opus": 9.6, "astra": 9.8, "neon": 9.7}}, {"series": "mono", "prefix": "v3", "code": "N4", "key": "n4", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v3/neon/n4", "name": "Kaze / Tichá obloha", "paper": "#F8F6F1", "paperLabel": "#F8F6F1 (teplý přírodní papír washi)", "idea": "Sjednocený klidný horní prostor (Ma) napříč všemi čtyřmi sešity, spodně ukotvené obálky bez duplicitního číslování a posílený tiskový kontrast na teplém papíru.", "booklets": {"01": "Dva vzdušné 6řádkové bloky pod tichou horní oblohou, čistá linka českého data se dvěma tečkami, dny 2,80 mm a zjednodušená dvouřádková myšlenka o chlebu na starorůžovém listu.", "02": "15 řádků pod tichou horní linkou na obou stranách s čistou pauzou a teplou barvou obálky 02 u prvních tří priorit bez nadbytečné pomlčky.", "03": "Zvýšené 6týdenní pásy v šalvějové paletě obálky 03 bez spodního pruhu (spodní okraj 12,4 mm), jemně odlišený 8. sloupec na poznámky a zřetelná beztextová tečková dvoustrana.", "04": "Klidná horní obloha navazující na ostatní sešity, 4,0mm čtvercový rastr s křížky výhradně na přesných polovinách a třetinách a velkorysým odstupem čísla strany."}, "score": 9.7, "scores": {"opus": 9.6, "astra": 9.8, "neon": 9.7}}, {"series": "mono", "prefix": "v3", "code": "O2", "key": "o2", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v3/opus/o2", "name": "Obzor", "paper": "#FAF8F4", "paperLabel": "#FAF8F4", "idea": "Vodorovná linka zhruba ve čtvrtině výšky je obzor, nad ním zůstává prázdná obloha a pod ním se píše. Před hřbetem na obou stranách končí. Na obálkách kruh postupně vychází, stoupá a na čtvrtém sešitu z něj zbude jen obrys.", "booklets": {"01": "Dny i datum sedí přímo na obzoru a pod ním je patnáct linek. Prostřední linka nese plné zkratky dnů i místo na datum, takže tam může začít druhý zápis, nebo se přes ni prostě píše dál.", "02": "Větší teplé kolečko hned pod obzorem patří hlavnímu úkolu, pod ním je čtrnáct běžných řádků, celkem tedy patnáct na stránku.", "03": "Šest týdnů po 18,6 mm tvoří jen vodorovné linky s krátkými ryskami mezi dny, prosinec je klidný na obloze a na další dvoustraně zůstane stejná osnova beze slov.", "04": "Nad obzorem jsou světlé tečky na kreslení a pod ním čtrnáct linek na psaní, tečky i linky drží stejný rytmus."}, "score": 9.7, "scores": {"opus": 9.6, "astra": 9.7, "neon": 9.8}}, {"series": "mono", "prefix": "v3", "code": "O3", "key": "o3", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v3/opus/o3", "name": "Hrana", "paper": "#FDFDFC", "paperLabel": "#FDFDFC", "idea": "Orientace je přenesená na vnější hranu papíru, kde jsou jen krátké rysky a barevné proužky až do ořízky. Pruhy na čtyřech obálkách dohromady pokryjí celou hranu.", "booklets": {"01": "Na stránce jsou dva zápisy po sedmi linkách. Dny stojí dvanáct milimetrů od okraje a každý blok na hraně jemně vymezuje jen horní a dolní ryska.", "02": "Patnáct úkolů je ve třech skupinách po pěti a každou skupinu drží na hraně jeden bledý proužek.", "03": "Každý den otevírá jediný roh jako japonská uvozovka a celý měsíc zavírá roh vpravo dole. Rejstřík dvanácti měsíců je jen na hraně měsíční dvoustrany, další dvoustrana má stejné rohy a nic dalšího.", "04": "Vlevo linky, vpravo tečky po 3,5 mm, obojí končí před okrajem. Na hraně zůstává pět krátkých rysek pro vlastní rejstřík témat."}, "score": 9.7, "scores": {"opus": 9.6, "astra": 9.7, "neon": 9.8}}, {"series": "mono", "prefix": "v3", "code": "A2", "key": "a2", "creator": "astra", "creatorLabel": "Astra 6.3", "dir": "renders/interiors_v3/astra/a2", "name": "Záložka", "paper": "#FAF8F4", "paperLabel": "#FAF8F4", "idea": "Zalomený okraj v barvě sešitu klesá s každým dalším číslem o stejný krok.", "booklets": {"01": "Tři data s výběrem dne leží ve vnějších okrajích vedle souvislých řádků pro libovolně dlouhý zápis.", "02": "První tři úkoly z patnácti mají medová kolečka. Vedle každého řádku je místo na termín.", "03": "Čtyři sloupce na každé straně nechávají za nedělí volný pruh na poznámky k týdnu.", "04": "Vlevo je celá stránka teček, vpravo zůstává volné místo na kresbu."}, "score": 9.63, "scores": {"opus": 9.5, "astra": 9.7, "neon": 9.7}}, {"series": "mono", "prefix": "v3", "code": "N1", "key": "n1", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v3/neon/n1", "name": "Ma / Křížová osnova", "paper": "#FFFFFF", "paperLabel": "#FFFFFF (čistá galerijní bílá)", "idea": "Architektonická osnova z tichých křížků (+) bez těžkých rámečků, dýchající obálky bez podtitulu a přesně zrcadlené tiskové proporce.", "booklets": {"01": "Dva vzdušné nedatované bloky po 7 linkách s výrazným rozestupem mezi bloky, dny 2,85 mm, dvěma českými tečkami data a starorůžovým listem se dvěma klidnými řádky o kávě.", "02": "15 řádků sjednocených horní linkou na obou stranách, čistá prázdná kolečka s top 3 v teplé hnědo-taupe obálky 02 a jemnou pauzou bez nadbytečné svislice.", "03": "Nedatovaný 6řádkový měsíc z křížků v čisté šalvějové paletě obálky 03, tečkovaný 8. sloupec na poznámky a silnější beztextová křížková dvoustrana.", "04": "Bez horního nápisu, 3,5mm tečkovaný rastr s křížky přesně na polovinách a třetinách a přesnou návazností na 7,0mm linky vpravo."}, "score": 9.6, "scores": {"opus": 9.6, "astra": 9.6, "neon": 9.6}}, {"series": "mono", "prefix": "v3", "code": "N3", "key": "n3", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v3/neon/n3", "name": "Shiori / Hmatový okraj", "paper": "#FDFDFC", "paperLabel": "#FDFDFC (čistá minerální bílá)", "idea": "Klidná středová monografie s jemným 2mm ořízkovým proužkem, výraznějšími tečkovanými linkami a vyváženou 12měsíční stupnicí na obou vnějších okrajích diáře.", "booklets": {"01": "Dva bloky s čistou linkou pro české datum (dvě tečky), dny 2,80 mm, jemným 2mm ořízkovým proužkem a starorůžovým pastelovým listem bez rohového čísla.", "02": "14 vzdušných tečkovaných řádků s teplým béžovým okrajem z obálky 02, top 3 prioritami v teplé hnědé a sjednocenou horní linkou obou stran.", "03": "Čistě šalvějová otevřená mřížka bez nadbytečných vnitřních linek se symetrickou 12měsíční stupnicí na obou okrajích a vzdušnou beztextovou dvoustranou jen s levým horním a pravým dolním rohem buňky.", "04": "Vzdušná 5,0mm japonská přerušovaná síť s krátkými jemnými úsečkami vlevo a čistá strana s rohovými značkami a přesnými středovými ryskami vpravo."}, "score": 9.59, "scores": {"opus": 9.5, "astra": 9.58, "neon": 9.7}}, {"series": "mono", "prefix": "v3", "code": "N2", "key": "n2", "creator": "neon", "creatorLabel": "Neon", "dir": "renders/interiors_v3/neon/n2", "name": "Sen / Vertikální osa", "paper": "#FAF8F4", "paperLabel": "#FAF8F4 (jemně teplá bavlněná bílá)", "idea": "Jedna průběžná vertikální osa odděluje tichá metadata (české datum se dvěma tečkami, dny, kolečka, týdenní poznámky) od pohodlné 75mm plochy na psaní.", "booklets": {"01": "Sjednocený 10mm vnější okraj, zrcadlený 19,5mm sloupec metadat s 6,8mm linkami data, zkratky dnů 2,75 mm na přesném 7,0mm účaří psacích linek (šířka 75 mm) a starorůžový pastelový list podle obálky 01.", "02": "15 řádků rozdělených svislou osou s top 3 prioritami v teplé barvě obálky 02 a psacími linkami začínajícími až za osou.", "03": "Rozvržení 3 + 4 s tichým levým pomocným sloupcem, šalvějovým víkendem a beztextovou dvoustranou se sjednocenými výraznými svislými předěly a shodnou šířkou buněk.", "04": "Osy posunuté o 10,5 mm k ořízce, vlevo čistá plocha jen s tichou středovou ryskou, vpravo rozšířený 3,5mm tečkovaný rastr (80,5 mm)."}, "score": 9.58, "scores": {"opus": 9.6, "astra": 9.55, "neon": 9.6}}, {"series": "mono", "prefix": "v3", "code": "O1", "key": "o1", "creator": "opus", "creatorLabel": "Opus 5.6", "dir": "renders/interiors_v3/opus/o1", "name": "Osa", "paper": "#FFFFFF", "paperLabel": "#FFFFFF", "idea": "Jedna svislá linka vede od horní k dolní ořízce, uvnitř vždy při vnějším okraji a na pravé straně zrcadlově, takže celých 80 mm směrem ke hřbetu zůstává na psaní. Drobné kroužky na ní jsou jako korálky na niti.", "booklets": {"01": "Den se vybírá vybarvením korálku na ose, datum má vlastní řádek nad zápisem, vlevo jsou dva krátké zápisy a vpravo jeden dlouhý.", "02": "Šestnáct koleček na ose, první tři mají teplou barvu obálky a vedle sebe krátkou linku na termín, takže je jasné, co je dnes nejdřív.", "03": "Měsíc drží jen svislice s korálkem pro každý den a 6mm vodorovnými ryskami, které drží týdny ve stejné výšce i přes hřbet. Prosinec visí nahoře na první niti stejně jako název na obálce, víkend je bledá šalvějová plocha přes so a ne a na další dvoustraně zůstanou jen nitě a korálky.", "04": "Osa ustoupí až k okraji a korálky jsou řídké po 14 mm. Vlevo je díky tomu skoro celá stránka čistá, vpravo mají linky 89 mm."}, "score": 9.57, "scores": {"opus": 9.5, "astra": 9.6, "neon": 9.6}}];
+const allInteriors = [...v4Interiors, ...v3Interiors];
 
 const interiorPages = [
   {key: 'sheet', label: 'Přehled', kind: 'sheet'},
@@ -523,11 +527,19 @@ const coverLabels = [
   {key: 'cov_04', title: '04 / volný sešit'}
 ];
 
-const creatorTabs = {
-  vse: 'Vše (12)',
-  astra: 'Astra (4)',
-  opus: 'Opus (4)',
-  neon: 'Neon (4)'
+const seriesConfig = {
+  rukopis: {
+    title: 'Rukopis + Mono (120 x 155 mm)',
+    intro: '32 úplně nových nápadů od čtyř modelů (Opus 5.6, Astra 6.3, Neon, Carbon) kombinujících pravý Miščin rukopis, český psací font WindSong / Allura a JetBrains Mono pro čísla a popisky. Můžete srovnávat libovolné dvojice i napříč oběma sadami a vybírat prvky do finální kombinace.',
+    items: v4Interiors,
+    creators: {vse: `Vše (${v4Interiors.length})`, opus: 'Opus (8)', astra: 'Astra (8)', neon: 'Neon (8)', carbon: 'Carbon (8)'}
+  },
+  mono: {
+    title: 'Čisté Mono - Japonský klid (120 x 155 mm)',
+    intro: 'Původní dvanáctka čistě v JetBrains Mono, kde každá ze 12 variant i všech 48 sešitů prošla 4 koly Councilu (Opus 5.6, Astra 6.3, Neon) s výsledky 9,57 až 9,73 z 10.',
+    items: v3Interiors,
+    creators: {vse: 'Vše (12)', astra: 'Astra (4)', opus: 'Opus (4)', neon: 'Neon (4)'}
+  }
 };
 
 const groups = {
@@ -619,9 +631,19 @@ const m04Shots = [
   {key: 'm04_06', title: '06 / Nízký boční pohled a tloušťka', caption: 'Celková tloušťka ~20 mm při kapesních rozměrech 125 x 162 mm. Pletené gumičky zapadají do mělkých zářezů a u sešitu 01 prosvítají 3 pastelové listy.'}
 ];
 
-const steps = {m04: 'Detail M04', vnitrky: 'Vnitřky (12)', vazby: 'Vazby (10)'};
-const routes = {m04: 'm04', vnitrky: 'vnitrky/vse/sheet', vazby: 'vazby/vse'};
-const choices = {vazby: {}, vnitrky: {}};
+const steps = {
+  rukopis: `Rukopis + Mono (${v4Interiors.length})`,
+  mono: `Čisté Mono (${v3Interiors.length})`,
+  m04: 'Detail M04',
+  vazby: 'Vazby (10)'
+};
+const routes = {
+  rukopis: 'rukopis/vse/sheet',
+  mono: 'mono/vse/sheet',
+  m04: 'm04',
+  vazby: 'vazby/vse'
+};
+const choices = {rukopis: {}, mono: {}, vazby: {}};
 const photos = {};
 const main = document.querySelector('main');
 const pending = document.querySelector('#pending');
@@ -640,28 +662,36 @@ function formatJudge(value) {
   return value.toFixed(1).replace('.', ',');
 }
 
-function register(section, key, id, label) {
-  choices[section][id] = label;
-  photos[key] = {key, id, label};
+function photoKeyFor(item, pageKey) {
+  return `${item.prefix}_${item.key}_${pageKey}`;
 }
 
 for (const item of bindings) {
   item.id = item.key.toUpperCase();
   item.code = item.id;
-  register('vazby', item.key, item.id, `${item.code} ${item.name}`);
+  choices.vazby[item.id] = `${item.code} ${item.name}`;
+  photos[item.key] = {key: item.key, id: item.id, label: `${item.code} ${item.name}`};
 }
 
 for (const shot of m04Shots) {
   photos[shot.key] = {key: shot.key, id: 'M04', label: `M04 - ${shot.title}`};
 }
 
-for (const item of interiors) {
-  choices.vnitrky[item.code] = `${item.code} ${item.name} (${item.creatorLabel}, ${formatScore(item.score)})`;
+const allPageMeta = [
+  ...interiorPages,
+  {key: 'cov_02', label: 'Obálka 02'},
+  {key: 'cov_03', label: 'Obálka 03'},
+  {key: 'cov_04', label: 'Obálka 04'}
+];
 
-  for (const page of [...interiorPages, {key: 'cov_02', label: 'Obálka 02'}, {key: 'cov_03', label: 'Obálka 03'}, {key: 'cov_04', label: 'Obálka 04'}]) {
-    const photoKey = `v3_${item.key}_${page.key}`;
-    photos[photoKey] = {
-      key: photoKey,
+for (const item of allInteriors) {
+  const scorePart = item.score ? `, ${formatScore(item.score)}` : '';
+  choices[item.series][item.code] = `${item.code} ${item.name} (${item.creatorLabel}${scorePart})`;
+
+  for (const page of allPageMeta) {
+    const pKey = photoKeyFor(item, page.key);
+    photos[pKey] = {
+      key: pKey,
       id: item.code,
       label: `${item.code} ${item.name} - ${page.label}`
     };
@@ -706,7 +736,7 @@ function controls(key, extraHtml = '') {
       <button class="link" data-note="${id}" aria-controls="note-${id}" aria-expanded="${!!state.notes[id]}">Poznámka</button>
       ${extraHtml}
     </div>
-    <input class="note" type="text" id="note-${id}" data-id="${id}" placeholder="Co byste změnili?" aria-label="Poznámka - ${label}" ${state.notes[id] ? '' : 'hidden'}>
+    <input class="note" type="text" id="note-${id}" data-id="${id}" placeholder="Co byste změnili nebo zkombinovali?" aria-label="Poznámka - ${label}" ${state.notes[id] ? '' : 'hidden'}>
   </div>`;
 }
 
@@ -715,15 +745,177 @@ function tabs(items, selected, path, label, className = '') {
     Object.entries(items).map(([key, name]) => link(path(key), name, key === selected)).join('') + '</nav>';
 }
 
+function showInteriorSeries(seriesKey, creator, pageKey) {
+  const config = seriesConfig[seriesKey];
+  const activeCreator = Object.hasOwn(config.creators, creator) ? creator : 'vse';
+  const activePage = interiorPages.find(page => page.key === pageKey) || interiorPages[0];
+  const items = activeCreator === 'vse' ? config.items : config.items.filter(item => item.creator === activeCreator);
+  gallery = items.map(item => photoKeyFor(item, activePage.key));
+  route = `${seriesKey}/${activeCreator}/${activePage.key}`;
+  const pageMap = Object.fromEntries(interiorPages.map(page => [page.key, page.label]));
+
+  main.innerHTML = `
+    <div class="toolbar">
+      <h2>${config.title}</h2>
+      ${tabs(config.creators, activeCreator, key => `${seriesKey}/${key}/${activePage.key}`, 'Filtr podle modelu', 'creators-seg')}
+    </div>
+    <p class="description" style="margin:-8px 0 18px; max-width:78ch;">${config.intro}</p>
+    <div class="subbar">
+      <span class="subbar-label">Strana na kartách</span>
+      ${tabs(pageMap, activePage.key, key => `${seriesKey}/${activeCreator}/${key}`, 'Zobrazená stránka', 'pages-seg')}
+    </div>
+    <div class="grid interiors-grid">
+      ${items.map(item => {
+        const pKey = photoKeyFor(item, activePage.key);
+        const badge = item.score ? `<span class="score-pill">${formatScore(item.score)} / 10</span>` : `<span class="score-pill">${item.creatorLabel}</span>`;
+        const councilMeta = item.scores
+          ? `<span>Council: Opus ${formatJudge(item.scores.opus)} / Astra ${formatJudge(item.scores.astra)} / Neon ${formatJudge(item.scores.neon)}</span>`
+          : `<span>Rukopis + JetBrains Mono</span>`;
+        return `<article>
+          ${photo(pKey, activePage.kind)}
+          <div class="caption">
+            <h3>
+              <span class="code">${item.code}</span>
+              <span>${item.name}</span>
+              ${badge}
+            </h3>
+            <label class="compare"><input type="checkbox" data-kind="interior" value="${item.key}" aria-label="Srovnat - ${item.code} ${item.name}">Srovnat</label>
+          </div>
+          <div class="meta-row">
+            <span>${item.creatorLabel}</span>
+            <span><i class="swatch" style="background:${item.paper}"></i>${item.paper}</span>
+            ${councilMeta}
+          </div>
+          <p class="description">${item.idea}</p>
+          ${controls(pKey, link(`${seriesKey}/detail/${item.key}`, 'Všech 10 stran', false, 'pill'))}
+        </article>`;
+      }).join('')}
+    </div>`;
+  updateComparison();
+}
+
+function showInteriorDetail(seriesKey, variantKey) {
+  const list = seriesConfig[seriesKey].items;
+  const item = list.find(entry => entry.key === variantKey) || allInteriors.find(entry => entry.key === variantKey) || list[0];
+  const ownSeries = item.series;
+  const ownList = seriesConfig[ownSeries].items;
+  const index = ownList.indexOf(item);
+  const prevItem = ownList[(index - 1 + ownList.length) % ownList.length];
+  const nextItem = ownList[(index + 1) % ownList.length];
+  gallery = [
+    ...coverLabels.map(cover => photoKeyFor(item, cover.key)),
+    ...detailSpreads.map(spread => photoKeyFor(item, spread.key)),
+    photoKeyFor(item, 'sheet')
+  ];
+  route = `${ownSeries}/detail/${item.key}`;
+
+  const badge = item.score ? `<span class="score-pill">${formatScore(item.score)} / 10</span>` : `<span class="score-pill">Rukopis + Mono</span>`;
+  const councilMeta = item.scores
+    ? `<span>Council: Opus ${formatJudge(item.scores.opus)} / Astra ${formatJudge(item.scores.astra)} / Neon ${formatJudge(item.scores.neon)}</span>`
+    : '';
+
+  main.innerHTML = `
+    <div class="toolbar">
+      <h2><span class="code" style="margin-right:10px">${item.code}</span>${item.name}</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        ${link(`${ownSeries}/detail/${prevItem.key}`, prevItem.code, false, 'pill')}
+        ${link(`${ownSeries}/detail/${nextItem.key}`, nextItem.code, false, 'pill')}
+        ${link(`${ownSeries}/vse/sheet`, `Zpět na ${ownSeries === 'rukopis' ? 'Rukopis + Mono' : 'Čisté Mono'}`, false, 'pill')}
+      </div>
+    </div>
+    <div class="detail-head">
+      <div class="meta-row" style="margin-top:0">
+        ${badge}
+        <span>${item.creatorLabel}</span>
+        <span><i class="swatch" style="background:${item.paper}"></i>Papír ${item.paperLabel}</span>
+        ${councilMeta}
+      </div>
+      <p class="description" style="margin-top:8px; color:var(--ink);">${item.idea}</p>
+      ${controls(photoKeyFor(item, 'sheet'))}
+    </div>
+    <h3 class="section-label">Vnitřní obálky 4 sešitů (120 x 155 mm)</h3>
+    <div class="covers-grid">
+      ${coverLabels.map(cover => `<div>
+        ${photo(photoKeyFor(item, cover.key), 'cover')}
+        <p class="description" style="font-size:11.5px; margin-top:7px;">${cover.title}</p>
+      </div>`).join('')}
+    </div>
+    <h3 class="section-label">Dvoustrany všech 4 sešitů (240 x 155 mm, 300 DPI)</h3>
+    <div class="grid">
+      ${detailSpreads.map(spread => `<article>
+        ${photo(photoKeyFor(item, spread.key), 'spread')}
+        <div class="caption"><h3>${spread.title}</h3></div>
+        <p class="description">${item.booklets[spread.book]}</p>
+      </article>`).join('')}
+    </div>
+    <h3 class="section-label">Kompletní kontaktní arch</h3>
+    <div style="max-width:680px;">
+      ${photo(photoKeyFor(item, 'sheet'), 'sheet')}
+    </div>`;
+}
+
+function interiorOptions(excluded, selected) {
+  const sections = [
+    ['Rukopis + Mono (32)', v4Interiors],
+    ['Čisté Mono (12)', v3Interiors]
+  ];
+  return sections.map(([label, list]) => {
+    const opts = list.filter(option => option.key !== excluded).map(option => {
+      const extra = option.score ? ` (${formatScore(option.score)})` : ` (${option.creatorLabel})`;
+      return `<option value="${option.key}" ${option.key === selected ? 'selected' : ''}>${option.code} ${option.name}${extra}</option>`;
+    }).join('');
+    return `<optgroup label="${label}">${opts}</optgroup>`;
+  }).join('');
+}
+
+function showInteriorComparison(seriesKey, pair, pageKey) {
+  const activePage = interiorPages.find(page => page.key === pageKey) || interiorPages[1];
+  gallery = pair.map(item => photoKeyFor(item, activePage.key));
+  route = `${seriesKey}/srovnani/${pair[0].key}/${pair[1].key}/${activePage.key}`;
+  const pageMap = Object.fromEntries(interiorPages.map(page => [page.key, page.label]));
+
+  main.innerHTML = `
+    <div class="toolbar compare-head">
+      <h2>Srovnání vnitřků 120 x 155 mm</h2>
+      ${link(`${seriesKey}/vse/sheet`, 'Zpět na galerii', false, 'pill')}
+    </div>
+    <div class="subbar">
+      <span class="subbar-label">Porovnávaná strana</span>
+      ${tabs(pageMap, activePage.key, key => `${seriesKey}/srovnani/${pair[0].key}/${pair[1].key}/${key}`, 'Porovnávaná strana', 'pages-seg')}
+    </div>
+    <div class="segment mobile" id="pair" aria-label="Zobrazená varianta">
+      ${pair.map((item, index) => `<button data-side="${index}" aria-pressed="${index === 0}">${index ? 'B' : 'A'} / ${item.code}</button>`).join('')}
+    </div>
+    <div class="grid compare-grid">
+      ${pair.map((item, index) => {
+        const pKey = photoKeyFor(item, activePage.key);
+        const metaText = item.scores
+          ? `${item.creatorLabel} / Council ${formatScore(item.score)} (Opus ${formatJudge(item.scores.opus)}, Astra ${formatJudge(item.scores.astra)}, Neon ${formatJudge(item.scores.neon)})`
+          : `${item.creatorLabel} / Sada Rukopis + Mono`;
+        return `<article class="${index ? '' : 'visible'}">
+          <select data-slot="${index}" data-kind="interior" data-series="${seriesKey}" data-page="${activePage.key}" aria-label="Varianta ${index ? 'B' : 'A'}">
+            ${interiorOptions(pair[1 - index].key, item.key)}
+          </select>
+          ${photo(pKey, activePage.kind)}
+          <p class="fact"><b>Model a sada</b>${metaText}</p>
+          <p class="fact"><b>Koncept a papír</b>${item.idea} Papír ${item.paperLabel}.</p>
+          <p class="fact"><b>01 Deník a 02 Úkolovník</b>${item.booklets['01']} ${item.booklets['02']}</p>
+          <p class="fact"><b>03 Diář a 04 Volný sešit</b>${item.booklets['03']} ${item.booklets['04']}</p>
+          ${controls(pKey, link(`${item.series}/detail/${item.key}`, 'Detail varianty', false, 'pill'))}
+        </article>`;
+      }).join('')}
+    </div>`;
+}
+
 function showM04Detail() {
   gallery = m04Shots.map(shot => shot.key);
   route = 'm04';
   main.innerHTML = `
     <div class="toolbar">
       <h2>M04 - Okno ve hřbetu (120 x 155 mm)</h2>
-      ${link('vnitrky/vse/sheet', 'Projít 12 vnitřků', false, 'primary')}
+      ${link('rukopis/vse/sheet', `Projít ${v4Interiors.length} návrhů Rukopis + Mono`, false, 'primary')}
     </div>
-    <p class="description" style="margin-bottom:24px; max-width:76ch;">Vítězná mléčná vazba M04 přerenderovaná do nového kapesního formátu 120 x 155 mm (vnější mléčné desky 125 x 162 mm) na tmavém olejovaném dubu s novými čistými JetBrains Mono vnitřky A1 Hladina. Kliknutím na libovolnou fotku otevřete plné rozlišení 2560 px s přiblížením.</p>
+    <p class="description" style="margin-bottom:24px; max-width:76ch;">Vítězná mléčná vazba M04 ve finálním kapesním formátu 120 x 155 mm (vnější mléčné desky 125 x 162 mm) na tmavém olejovaném dubu s vnitřky A1 Hladina. Kliknutím na libovolnou fotku otevřete plné rozlišení 2560 px s přiblížením.</p>
     <div class="grid bindings">
       ${m04Shots.map(shot => `<article>
         ${photo(shot.key)}
@@ -764,141 +956,6 @@ function showM04Detail() {
     </div>
     <div style="margin-top:26px;">
       ${controls('m04')}
-    </div>`;
-}
-
-function showInteriors(creator, pageKey) {
-  const activeCreator = Object.hasOwn(creatorTabs, creator) ? creator : 'vse';
-  const activePage = interiorPages.find(page => page.key === pageKey) || interiorPages[0];
-  const items = activeCreator === 'vse' ? interiors : interiors.filter(item => item.creator === activeCreator);
-  gallery = items.map(item => `v3_${item.key}_${activePage.key}`);
-  route = `vnitrky/${activeCreator}/${activePage.key}`;
-  const pageMap = Object.fromEntries(interiorPages.map(page => [page.key, page.label]));
-
-  main.innerHTML = `
-    <div class="toolbar">
-      <h2>Vnitřky 120 x 155 mm - Japonský klid</h2>
-      ${tabs(creatorTabs, activeCreator, key => `vnitrky/${key}/${activePage.key}`, 'Filtr podle tvůrce')}
-    </div>
-    <p class="description" style="margin:-8px 0 18px; max-width:78ch;">Všech 12 variant (100 % JetBrains Mono, čistě bílý až jemně teplý papír) prošlo 4 koly tříčlenného Councilu (Opus 5.6, Astra 6.3, Neon) s hodnocením 9,57 až 9,73 z 10 na každém sešitu. Přepněte níže libovolnou dvoustranu pro přímé srovnání všech 12 návrhů najednou.</p>
-    <div class="subbar">
-      <span class="subbar-label">Strana na kartách</span>
-      ${tabs(pageMap, activePage.key, key => `vnitrky/${activeCreator}/${key}`, 'Zobrazená stránka', 'pages-seg')}
-    </div>
-    <div class="grid interiors-grid">
-      ${items.map(item => {
-        const photoKey = `v3_${item.key}_${activePage.key}`;
-        return `<article>
-          ${photo(photoKey, activePage.kind)}
-          <div class="caption">
-            <h3>
-              <span class="code">${item.code}</span>
-              <span>${item.name}</span>
-              <span class="score-pill">${formatScore(item.score)} / 10</span>
-            </h3>
-            <label class="compare"><input type="checkbox" data-kind="vnitrky" value="${item.key}" aria-label="Srovnat - ${item.code} ${item.name}">Srovnat</label>
-          </div>
-          <div class="meta-row">
-            <span>${item.creatorLabel}</span>
-            <span><i class="swatch" style="background:${item.paper}"></i>${item.paper}</span>
-            <span>Council: Opus ${formatJudge(item.scores.opus)} / Astra ${formatJudge(item.scores.astra)} / Neon ${formatJudge(item.scores.neon)}</span>
-          </div>
-          <p class="description">${item.idea}</p>
-          ${controls(photoKey, link(`vnitrky/detail/${item.key}`, 'Všech 10 stran', false, 'pill'))}
-        </article>`;
-      }).join('')}
-    </div>`;
-  updateComparison();
-}
-
-function showInteriorDetail(variantKey) {
-  const item = interiors.find(entry => entry.key === variantKey) || interiors[0];
-  const index = interiors.indexOf(item);
-  const prevItem = interiors[(index - 1 + interiors.length) % interiors.length];
-  const nextItem = interiors[(index + 1) % interiors.length];
-  gallery = [
-    ...coverLabels.map(cover => `v3_${item.key}_${cover.key}`),
-    ...detailSpreads.map(spread => `v3_${item.key}_${spread.key}`),
-    `v3_${item.key}_sheet`
-  ];
-  route = `vnitrky/detail/${item.key}`;
-
-  main.innerHTML = `
-    <div class="toolbar">
-      <h2><span class="code" style="margin-right:10px">${item.code}</span>${item.name}</h2>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        ${link(`vnitrky/detail/${prevItem.key}`, prevItem.code, false, 'pill')}
-        ${link(`vnitrky/detail/${nextItem.key}`, nextItem.code, false, 'pill')}
-        ${link('vnitrky/vse/sheet', 'Všech 12 vnitřků', false, 'pill')}
-      </div>
-    </div>
-    <div class="detail-head">
-      <div class="meta-row" style="margin-top:0">
-        <span class="score-pill">${formatScore(item.score)} / 10</span>
-        <span>${item.creatorLabel}</span>
-        <span><i class="swatch" style="background:${item.paper}"></i>Papír ${item.paperLabel}</span>
-        <span>Council: Opus ${formatJudge(item.scores.opus)} / Astra ${formatJudge(item.scores.astra)} / Neon ${formatJudge(item.scores.neon)}</span>
-      </div>
-      <p class="description" style="margin-top:8px; color:var(--ink);">${item.idea}</p>
-      ${controls(`v3_${item.key}_sheet`)}
-    </div>
-    <h3 class="section-label">Vnitřní obálky 4 sešitů (120 x 155 mm)</h3>
-    <div class="covers-grid">
-      ${coverLabels.map(cover => `<div>
-        ${photo(`v3_${item.key}_${cover.key}`, 'cover')}
-        <p class="description" style="font-size:11.5px; margin-top:7px;">${cover.title}</p>
-      </div>`).join('')}
-    </div>
-    <h3 class="section-label">Dvoustrany všech 4 sešitů (240 x 155 mm, 300 DPI)</h3>
-    <div class="grid">
-      ${detailSpreads.map(spread => `<article>
-        ${photo(`v3_${item.key}_${spread.key}`, 'spread')}
-        <div class="caption"><h3>${spread.title}</h3></div>
-        <p class="description">${item.booklets[spread.book]}</p>
-      </article>`).join('')}
-    </div>
-    <h3 class="section-label">Kompletní kontaktní arch</h3>
-    <div style="max-width:680px;">
-      ${photo(`v3_${item.key}_sheet`, 'sheet')}
-    </div>`;
-}
-
-function interiorOptions(excluded, selected) {
-  return interiors.filter(option => option.key !== excluded).map(option =>
-    `<option value="${option.key}" ${option.key === selected ? 'selected' : ''}>${option.code} ${option.name} (${formatScore(option.score)})</option>`
-  ).join('');
-}
-
-function showInteriorComparison(pair, pageKey) {
-  const activePage = interiorPages.find(page => page.key === pageKey) || interiorPages[1];
-  gallery = pair.map(item => `v3_${item.key}_${activePage.key}`);
-  route = `vnitrky/srovnani/${pair[0].key}/${pair[1].key}/${activePage.key}`;
-  const pageMap = Object.fromEntries(interiorPages.map(page => [page.key, page.label]));
-
-  main.innerHTML = `
-    <div class="toolbar compare-head">
-      <h2>Srovnání vnitřků 120 x 155 mm</h2>
-      ${link('vnitrky/vse/sheet', 'Zpět na vnitřky', false, 'pill')}
-    </div>
-    <div class="subbar">
-      <span class="subbar-label">Porovnávaná strana</span>
-      ${tabs(pageMap, activePage.key, key => `vnitrky/srovnani/${pair[0].key}/${pair[1].key}/${key}`, 'Porovnávaná strana', 'pages-seg')}
-    </div>
-    <div class="segment mobile" id="pair" aria-label="Zobrazená varianta">
-      ${pair.map((item, index) => `<button data-side="${index}" aria-pressed="${index === 0}">${index ? 'B' : 'A'} / ${item.code}</button>`).join('')}
-    </div>
-    <div class="grid compare-grid">
-      ${pair.map((item, index) => `<article class="${index ? '' : 'visible'}">
-        <select data-slot="${index}" data-kind="vnitrky" data-page="${activePage.key}" aria-label="Varianta ${index ? 'B' : 'A'}">
-          ${interiorOptions(pair[1 - index].key, item.key)}
-        </select>
-        ${photo(`v3_${item.key}_${activePage.key}`, activePage.kind)}
-        <p class="fact"><b>Hodnocení Councilu</b>${formatScore(item.score)} / 10 (Opus ${formatJudge(item.scores.opus)} / Astra ${formatJudge(item.scores.astra)} / Neon ${formatJudge(item.scores.neon)})</p>
-        <p class="fact"><b>Koncept a papír</b>${item.idea} Papír ${item.paperLabel}.</p>
-        <p class="fact"><b>01 Deník a 02 Úkolovník</b>${item.booklets['01']} ${item.booklets['02']}</p>
-        <p class="fact"><b>03 Diář a 04 Volný sešit</b>${item.booklets['03']} ${item.booklets['04']}</p>
-        ${controls(`v3_${item.key}_${activePage.key}`, link(`vnitrky/detail/${item.key}`, 'Detail varianty', false, 'pill'))}
-      </article>`).join('')}
     </div>`;
 }
 
@@ -951,9 +1008,9 @@ function updateComparison() {
       pending.querySelector('span').textContent = photos[pendingCompare.key].label;
       pending.querySelector('select').innerHTML = '<option value="" disabled selected>Vyberte druhou vazbu</option>' + bindingOptions(pendingCompare.key);
     } else {
-      const item = interiors.find(entry => entry.key === pendingCompare.key);
+      const item = allInteriors.find(entry => entry.key === pendingCompare.key);
       pending.querySelector('span').textContent = `${item.code} ${item.name}`;
-      pending.querySelector('select').innerHTML = '<option value="" disabled selected>Vyberte druhou variantu vnitřků</option>' + interiorOptions(pendingCompare.key);
+      pending.querySelector('select').innerHTML = '<option value="" disabled selected>Vyberte druhou variantu vnitřků (i z druhé sady)</option>' + interiorOptions(pendingCompare.key);
     }
   }
 
@@ -1004,8 +1061,10 @@ pending.querySelector('select').onchange = event => {
   if (pendingCompare.kind === 'vazby') {
     location.hash = getHash(`vazby/srovnani/${pendingCompare.key}/${event.target.value}`);
   } else {
-    const activePage = route.split('/')[2] || '01_okamziky';
-    location.hash = getHash(`vnitrky/srovnani/${pendingCompare.key}/${event.target.value}/${activePage}`);
+    const parts = route.split('/');
+    const series = parts[0] === 'mono' ? 'mono' : 'rukopis';
+    const activePage = parts[2] || '01_okamziky';
+    location.hash = getHash(`${series}/srovnani/${pendingCompare.key}/${event.target.value}/${activePage}`);
   }
 };
 
@@ -1024,8 +1083,10 @@ main.addEventListener('change', event => {
       if (kind === 'vazby') {
         location.hash = getHash(`vazby/srovnani/${pendingCompare.key}/${input.value}`);
       } else {
-        const activePage = route.split('/')[2] || '01_okamziky';
-        location.hash = getHash(`vnitrky/srovnani/${pendingCompare.key}/${input.value}/${activePage}`);
+        const parts = route.split('/');
+        const series = parts[0] === 'mono' ? 'mono' : 'rukopis';
+        const activePage = parts[2] || '01_okamziky';
+        location.hash = getHash(`${series}/srovnani/${pendingCompare.key}/${input.value}/${activePage}`);
       }
     } else {
       pendingCompare = input.checked ? {kind, key: input.value} : null;
@@ -1044,15 +1105,16 @@ main.addEventListener('change', event => {
       const parts = route.split('/');
       const pair = [parts[2], parts[3]];
       pair[input.dataset.slot] = input.value;
-      location.hash = getHash(`vnitrky/srovnani/${pair[0]}/${pair[1]}/${input.dataset.page}`);
+      location.hash = getHash(`${input.dataset.series}/srovnani/${pair[0]}/${pair[1]}/${input.dataset.page}`);
     }
   }
 });
 
 function renderPage() {
-  const [path, token] = location.hash.slice(1).replace(/^v=/, '?v=').split('?v=');
+  const [rawPath, token] = location.hash.slice(1).replace(/^v=/, '?v=').split('?v=');
+  const path = rawPath.replace(/^vnitrky(?=\/|$)/, 'mono');
   const [step, a, b, c, d] = path.split('/');
-  const section = Object.hasOwn(steps, step) ? step : 'm04';
+  const section = Object.hasOwn(steps, step) ? step : 'rukopis';
 
   if (!state || shared !== token) {
     shared = token;
@@ -1064,10 +1126,10 @@ function renderPage() {
   const bindingPair = [b, c].map(key => bindings.find(item => item.key === key));
   const comparingBindings = section === 'vazby' && a === 'srovnani' && bindingPair.every(Boolean) && b !== c;
 
-  const interiorPair = [b, c].map(key => interiors.find(item => item.key === key));
-  const comparingInteriors = section === 'vnitrky' && a === 'srovnani' && interiorPair.every(Boolean) && b !== c;
+  const interiorPair = [b, c].map(key => allInteriors.find(item => item.key === key));
+  const comparingInteriors = (section === 'rukopis' || section === 'mono') && a === 'srovnani' && interiorPair.every(Boolean) && b !== c;
 
-  if (comparingBindings || comparingInteriors || section === 'm04' || (section === 'vnitrky' && a === 'detail')) {
+  if (comparingBindings || comparingInteriors || section === 'm04' || a === 'detail') {
     pendingCompare = null;
     updateComparison();
   }
@@ -1075,24 +1137,25 @@ function renderPage() {
   if (comparingBindings) {
     showBindingComparison(bindingPair);
   } else if (comparingInteriors) {
-    showInteriorComparison(interiorPair, d);
+    showInteriorComparison(section, interiorPair, d);
   } else if (section === 'm04') {
     showM04Detail();
   } else if (section === 'vazby') {
     showBindings(Object.hasOwn(groups, a) ? a : 'vse');
   } else if (a === 'detail') {
-    showInteriorDetail(b);
+    showInteriorDetail(section, b);
   } else {
-    showInteriors(a, b);
+    showInteriorSeries(section, a, b);
   }
 
   routes[section] = route;
   document.querySelector('.steps').innerHTML = Object.entries(steps).map(([key, name], index) =>
     link(routes[key], `<span>${index + 1}.</span> ${name}`, key === section)).join('');
   const nextMap = {
-    m04: ['vnitrky', 'Dál na 12 vnitřků'],
-    vnitrky: ['vazby', 'Všech 10 vazeb'],
-    vazby: ['m04', 'Zpět na detail M04']
+    rukopis: ['mono', 'Dál na Čisté Mono (12)'],
+    mono: ['m04', 'Dál na detail M04'],
+    m04: ['vazby', 'Všech 10 vazeb'],
+    vazby: ['rukopis', `Zpět na Rukopis + Mono (${v4Interiors.length})`]
   };
   const [nextKey, nextLabel] = nextMap[section];
   document.querySelector('footer').innerHTML = link(routes[nextKey], nextLabel, false, 'pill') + '<button class="primary" data-summary>Poslat výběr</button>';
@@ -1115,7 +1178,8 @@ function loadSelection(token) {
       saved = JSON.parse(new TextDecoder().decode(bytes));
     } else {
       saved = JSON.parse(
-        localStorage.getItem('dmo_share_v4')
+        localStorage.getItem('dmo_share_v5')
+        || localStorage.getItem('dmo_share_v4')
         || localStorage.getItem('dmo_share_v3')
         || localStorage.getItem('dmo_share_v2')
       );
@@ -1146,7 +1210,7 @@ function loadSelection(token) {
 function saveSelection() {
   if (!shared) {
     try {
-      localStorage.setItem('dmo_share_v4', JSON.stringify(state));
+      localStorage.setItem('dmo_share_v5', JSON.stringify(state));
     } catch {
       document.querySelector('#selection span').textContent = 'Výběr do zavření';
     }
@@ -1183,7 +1247,11 @@ function showSummary() {
   const hasSelection = Object.keys(state.votes).length || Object.keys(state.notes).length;
 
   if (hasSelection) {
-    const sectionTitles = {vnitrky: 'Vnitřky (12 variant)', vazby: 'Vazby'};
+    const sectionTitles = {
+      rukopis: `Rukopis + Mono (${v4Interiors.length})`,
+      mono: `Čisté Mono (${v3Interiors.length})`,
+      vazby: 'Vazby'
+    };
 
     for (const [section, items] of Object.entries(choices)) {
       const rows = [];
